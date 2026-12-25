@@ -79,9 +79,9 @@
       '    <script type="application/ld+json">' + ld + '</script>\n' +
       '    <link rel="preconnect" href="https://fonts.googleapis.com" />\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
       '    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />\n' +
-      '    <link rel="stylesheet" href="style.css" />\n  </head>\n';
+      '    <link rel="stylesheet" href="style.css" />\n    <link rel="stylesheet" href="simple.css" />\n  </head>\n';
   }
-  var NAV = '  <body>\n    <script>\n      (function () {\n        try {\n          var t = localStorage.getItem(\'theme\'), l = localStorage.getItem(\'lang\');\n          if (t === \'light\') document.body.classList.add(\'light-mode\');\n          if (l === \'en\') { document.documentElement.lang = \'en\'; document.documentElement.dir = \'ltr\'; document.body.dir = \'ltr\'; }\n        } catch (e) {}\n      })();\n    </script>\n' +
+  var NAV = '  <body class="simple inner">\n    <script>\n      (function () {\n        try {\n          var t = localStorage.getItem(\'theme\'), l = localStorage.getItem(\'lang\');\n          if (t !== \'dark\') document.body.classList.add(\'light-mode\');\n          if (l === \'en\') { document.documentElement.lang = \'en\'; document.documentElement.dir = \'ltr\'; document.body.dir = \'ltr\'; }\n        } catch (e) {}\n      })();\n    </script>\n' +
     '    <nav id="navbar">\n      <a href="index.html" class="nav-logo"><img src="image/logoo.png" alt="Mr PowerPoint" class="logo-img" /></a>\n      <div style="display: flex; align-items: center; gap: 10px">\n' +
     '        <button class="lang-toggle" onclick="toggleLang()"><span class="lang-text lang-ar">عربي</span><span class="lang-sep">|</span><span class="lang-text lang-en">EN</span></button>\n' +
     '        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><span class="theme-icon"></span></button>\n' +

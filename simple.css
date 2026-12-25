@@ -149,3 +149,55 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
   .simple .strip-num { font-size: 27px; }
   .simple .wk-card, .simple .service-card { padding: 22px 18px; }
 }
+
+/* ═════════ الصفحات الداخلية: <body class="simple inner"> (القوالب، صفحة القالب، المدونة، المقالات، التقييم، القانونية) ═════════ */
+.simple.inner section:not(#home):not(#stats) { padding: 0; }
+.inner .tpl-stats .strip-num { font-size: 30px; }
+.inner h1, .inner h2, .inner h3 { font-weight: 700; color: var(--ink); text-wrap: balance; }
+.inner .bl-head h1 { font-size: clamp(27px, 3.6vw, 40px); }
+
+/* صفحة كل القوالب */
+.inner .tpl-q, .inner .tpl-sel { border: 1px solid var(--line); border-radius: 12px; background-color: var(--card); font-size: 16px; }
+.inner .tpl-chip, .inner .bl-chip { border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 15px; font-weight: 600; }
+.inner .tpl-chip:hover, .inner .bl-chip:hover { border-color: var(--rt); background: var(--card); color: var(--rt); }
+.inner .tpl-chip[aria-pressed="true"], .inner .bl-chip.on { border-color: #d91110; background: #d91110; color: #fff; }
+.inner .tpl-count { font-size: 15px; color: var(--mute); opacity: 1; }
+.inner .tpl-cell { display: flex; }
+.inner .tpl-cell[hidden] { display: none; }
+.inner .tpl-cell .tl-card { flex: 1; min-width: 0; }
+.inner .tpl-cell .tl-cm ~ .tl-cm { display: none; }
+.inner .tpl-index summary { font-weight: 700; }
+.inner .tpl-index-g a, .inner .tp-rc { border: 1px solid var(--line); background: var(--card); }
+
+/* صفحة القالب */
+.inner .bl-tag { padding: 3px 12px; border: 0; border-radius: 8px; background: var(--tint); color: var(--rt); font-size: 14px; font-weight: 700; }
+.inner .bl-crumb { font-size: 15px; color: var(--mute); opacity: 1; }
+.inner .tp-fig { border: 1px solid var(--line); border-radius: 16px; box-shadow: none; }
+.inner .tp-desc, .inner .tp-text { font-size: 17px; font-weight: 400; line-height: 1.9; color: var(--mute); }
+.inner .tp-line { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.inner .tp-sh { border: 1px solid var(--line); background: var(--card); }
+.inner .tp-sh:hover { border-color: var(--rt); color: var(--rt); }
+.inner .tp-text, .inner .tp-cm { margin-top: 40px; }
+.inner .tp-rc { border-radius: 16px; }
+.inner .tp-rc:hover { border-color: var(--rt); transform: none; }
+.inner .tp-cm .cm-i { border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.inner .tp-cm .cm-form { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: none; }
+
+/* المدونة والمقالات */
+.inner .bl-meta { font-size: 15px; color: var(--mute); opacity: 1; }
+.inner .bl-cm, .simple .bl-cm { font-size: 14px; color: var(--mute); opacity: 1; }
+.inner .bl-body { font-size: 18px; font-weight: 400; line-height: 1.95; }
+.inner .bl-body strong { font-weight: 700; }
+.inner .bl-body h2, .inner .bl-body h3 { font-weight: 700; }
+.inner .bl-body blockquote { border: 0; border-radius: 12px; background: var(--tint); }
+.inner .bl-body a, .inner .bl-share a, .inner .tp-gift { color: var(--rt); }
+.inner .bl-cta { border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.inner .bl-cta p { font-size: 17px; color: var(--mute); opacity: 1; }
+
+/* صفحة التقييم + الصفحات القانونية */
+.inner .rvp-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: none; }
+.inner .rvp-sub { font-size: 17px; color: var(--mute); opacity: 1; }
+.inner .privacy-content { color: var(--mute); }
+.inner .privacy-content a { color: var(--rt); }
+.inner .privacy-content h2 { margin: 32px 0 8px; font-size: 22px; line-height: 1.6; }
+.inner .privacy-content ul { margin: 8px 0 12px; }

@@ -179,10 +179,10 @@
   // ── لمحة تعليقات داخل البطاقة: أوضح 3 تعليقات معتمدة + زر يفتح الباقي. تُجلب عند اقتراب البطاقة وتُخزَّن ساعة ──
   var PK = 'mr_peek', peeks = [];
   function peekStore() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } }
-  function peekInto(card, t) {
+  function peekInto(card, t, hideEmpty) { // hideEmpty: بلا تعليقات = بلا صندوق
     if (!card || !window.MrFS || !MrFS.ok) return;
     var box = document.createElement('div'); box.className = 'tl-cms'; box.hidden = true; card.appendChild(box);
-    var p = { box: box, d: null }; peeks.push(p);
+    var p = { box: box, d: null, he: hideEmpty }; peeks.push(p);
     var load = function () {
       var c = peekStore()[t.name];
       if (c && Date.now() - c.t < 36e5) { p.d = c; peekDraw(p); return; }
@@ -200,7 +200,7 @@
     o.observe(card);
   }
   function peekDraw(p) {
-    var d = p.d; if (!d) return;
+    var d = p.d; if (!d || (p.he && !d.l.length)) return;
     p.box.hidden = false; p.box.innerHTML = '';
     var add = function (par, tag, cls, txt) { var e = document.createElement(tag); e.className = cls; if (txt != null) e.textContent = txt; par.appendChild(e); return e; };
     var hd = add(p.box, 'div', 'tl-cmh'); add(hd, 'b', '', EN() ? 'What people said' : 'قالوا عن هذا القالب');
@@ -252,6 +252,7 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } });
     }, { threshold: 0.12 });
     grid.querySelectorAll('.tpl-cell').forEach(function (c) { io2.observe(c); });
+    grid.querySelectorAll('.tl-card').forEach(function (c, i) { peekInto(c, fullList[i], true); });
     initTools(grid);
     var idx = document.createElement('details');
     idx.className = 'tpl-index';
