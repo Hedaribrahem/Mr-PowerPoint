@@ -5,13 +5,13 @@
   var host = document.getElementById('siteReviews');
   var FS = window.MrFS;
   if (!host || !FS || !FS.ok) return;
-  var KEY = 'r_site', PAGE = 6;
+  var KEY = 'r_site', MIN = 3; // أقل من 3 آراء: بطاقات ثابتة بدل الشريط حتى لا يتكرر الشخص نفسه
   var EN = function () { return document.documentElement.lang === 'en'; };
   var S = {
     ar: {
       title: 'آراء زوار الموقع', sub: 'جرّبت خدماتنا أو قوالبنا أو دروسنا؟ شاركنا رأيك، ويظهر بعد مراجعته.',
       add: 'أضف رأيك', cancel: 'إغلاق', name: 'اسمك', text: 'اكتب رأيك بصدق…', rate: 'تقييمك', send: 'إرسال الرأي',
-      more: 'إظهار المزيد', empty: 'كن أول من يشارك رأيه هنا.', reviews: 'رأي',
+      empty: 'كن أول من يشارك رأيه هنا.', reviews: 'رأي',
       eName: 'اكتب اسماً (حرفان على الأقل).', eRate: 'اختر عدد النجوم.', eText: 'اكتب رأياً من 10 أحرف على الأقل.',
       wait: 'انتظر لحظة ثم أعد المحاولة.', limit: 'وصلت إلى الحد اليومي، جرّب غداً.', fail: 'تعذّر الإرسال الآن، حاول لاحقاً.',
       ok: 'شكراً لك! وصل رأيك وسيظهر بعد مراجعته.', star: 'نجوم', reply: 'رد Mr PowerPoint'
@@ -19,7 +19,7 @@
     en: {
       title: 'Visitor reviews', sub: 'Tried our services, templates or lessons? Share your opinion. It appears after review.',
       add: 'Add your review', cancel: 'Close', name: 'Your name', text: 'Write your honest opinion…', rate: 'Your rating', send: 'Send review',
-      more: 'Show more', empty: 'Be the first to share your opinion here.', reviews: 'reviews',
+      empty: 'Be the first to share your opinion here.', reviews: 'reviews',
       eName: 'Enter a name (2+ characters).', eRate: 'Choose a star rating.', eText: 'Write at least 10 characters.',
       wait: 'Please wait a moment and try again.', limit: "You've reached the daily limit, try again tomorrow.", fail: "Couldn't send right now, try again later.",
       ok: 'Thank you! Your review was received and will appear after review.', star: 'stars', reply: 'Mr PowerPoint replied'
@@ -31,7 +31,7 @@
   function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function stars(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
 
-  var data = null, shown = PAGE, formOpen = false, loaded = false, grade = 0, justSent = false, t0 = Date.now();
+  var data = null, formOpen = false, loaded = false, grade = 0, justSent = false, t0 = Date.now();
 
   /* ───────── الرسم ───────── */
   function render() {
@@ -68,30 +68,42 @@
     if (formOpen) wrap.appendChild(buildForm(keep));
 
     if (data && data.length) {
-      var grid = h('div', 'rv-grid');
-      data.slice(0, shown).forEach(function (d) {
-        var c = h('article', 'rv-card');
-        var top = h('div', 'rv-top');
-        top.appendChild(h('span', 'rv-av', (d.n || '?').trim().charAt(0).toUpperCase()));
-        var nm = h('div', 'rv-nm'); nm.appendChild(h('b', '', d.n));
-        if (d.c) nm.appendChild(h('time', '', new Date(d.c).toLocaleDateString(EN() ? 'en-GB' : 'ar', { year: 'numeric', month: 'short' })));
-        top.appendChild(nm);
-        c.appendChild(top);
-        if (d.g) { var st = h('div', 'rv-stars', stars(d.g)); st.setAttribute('role', 'img'); st.setAttribute('aria-label', d.g + ' ' + s.star); c.appendChild(st); }
-        c.appendChild(h('p', 'rv-tx', d.t));
-        if (d.r) { var r = h('div', 'rv-rp'); r.appendChild(h('b', '', s.reply)); r.appendChild(h('p', '', d.r)); c.appendChild(r); }
-        grid.appendChild(c);
-      });
-      wrap.appendChild(grid);
-      if (data.length > shown) {
-        var m = h('button', 'btn-outline rv-more', s.more); m.type = 'button';
-        m.addEventListener('click', function () { shown += PAGE; render(); });
-        wrap.appendChild(m);
-      }
+      wrap.appendChild(cards());
     } else if (loaded && !formOpen) {
       wrap.appendChild(h('p', 'rv-empty', s.empty));
     }
     host.appendChild(wrap);
+    if (strip && !strip.on && strip.loop) { // main.js يُحمَّل بعد هذا الملف
+      strip.on = true;
+      var go = function (st) { return function () { if (window.mrLoop) window.mrLoop(st.el, st.el.firstChild, 1); }; }(strip);
+      if (window.mrLoop) go(); else window.addEventListener('load', go);
+    }
+  }
+
+  /* بطاقات بشكل آراء العملاء، في شريط يمشي بالاتجاه المعاكس. تُبنى مرة لكل لغة وبيانات، فلا يعود الشريط لبدايته عند فتح النموذج */
+  var strip = null;
+  function cards() {
+    if (strip && strip.d === data && strip.en === EN()) return strip.el;
+    var s = L(), loop = data.length >= MIN;
+    var el = h('div', loop ? 'testi-loop-wrap rv-loop' : 'rv-loop rv-few'), track = h('div', 'testi-loop-track');
+    data.forEach(function (d) {
+      var c = h('article', 'testimonial-card');
+      if (d.g) {
+        var st = h('div', 'testimonial-stars', new Array(d.g + 1).join('⭐'));
+        st.setAttribute('role', 'img'); st.setAttribute('aria-label', EN() ? d.g + ' out of 5 stars' : d.g + ' من 5 نجوم');
+        c.appendChild(st);
+      }
+      var tx = h('p', 'testimonial-text', '"' + d.t + '"'); tx.dir = 'auto'; c.appendChild(tx);
+      if (d.r) { var r = h('div', 'rv-rp'); r.appendChild(h('b', '', s.reply)); r.appendChild(h('p', '', d.r)); c.appendChild(r); }
+      var au = h('div', 'testimonial-author');
+      au.appendChild(h('div', 'author-avatar', (d.n || '?').trim().slice(0, 2)));
+      var who = h('div'); who.appendChild(h('div', 'author-name', d.n));
+      if (d.c) who.appendChild(h('time', 'author-role', new Date(d.c).toLocaleDateString(EN() ? 'en-GB' : 'ar', { year: 'numeric', month: 'short' })));
+      au.appendChild(who); c.appendChild(au); track.appendChild(c);
+    });
+    el.appendChild(track);
+    strip = { el: el, d: data, en: EN(), loop: loop, on: false };
+    return el;
   }
 
   function buildForm(keep) {

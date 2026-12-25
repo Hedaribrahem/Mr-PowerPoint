@@ -708,7 +708,7 @@ function updateA11yLabels() {
   if (ham) ham.setAttribute('aria-label', en ? 'Menu' : 'القائمة');
   const th = document.querySelector('.theme-toggle');
   if (th) th.setAttribute('aria-label', en ? 'Toggle theme' : 'تبديل الوضع');
-  document.querySelectorAll('.testimonial-stars').forEach((el) => {
+  document.querySelectorAll('#testiTrack .testimonial-stars').forEach((el) => {
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', en ? '5 out of 5 stars' : '5 من 5 نجوم');
   });
@@ -900,15 +900,14 @@ document.head.appendChild(styleEl);
 
 //
 // ── Testimonials Infinite Loop ──
-(function () {
-  const wrap = document.getElementById('testiWrap');
-  const track = document.getElementById('testiTrack');
-  if (!wrap || !track) return;
+// شريط لا نهائي قابل للسحب. dir = -1 يمشي يساراً (آراء العملاء)، 1 يمشي يميناً (آراء الزوار في reviews.js)
+window.mrLoop = function (wrap, track, dir) {
+  if (!wrap || !track || !track.children.length) return;
 
   // عدد البطاقات الأصلية يُحسب تلقائياً، والنسخ المكررة تُخفى عن قارئ الشاشة
   const originals = Array.from(track.children);
   const CARDS_PER_SET = originals.length;
-  const COPIES = 4;
+  const COPIES = Math.ceil(4000 / (304 * CARDS_PER_SET)) + 1; // يكفي أعرض الشاشات مهما قلّ عدد البطاقات
   for (let i = 1; i < COPIES; i++) {
     originals.forEach((c) => {
       const cl = c.cloneNode(true);
@@ -926,12 +925,20 @@ document.head.appendChild(styleEl);
     if (!first) return;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     SET_WIDTH = (first.getBoundingClientRect().width + gap) * CARDS_PER_SET;
-    if (SET_WIDTH && Math.abs(x) >= SET_WIDTH) x = x % SET_WIDTH;
+    norm();
+  }
+  // الإزاحة تبقى دائماً بين -عرض الدفعة و0، فلا يظهر فراغ في أي اتجاه
+  function norm() {
+    if (!SET_WIDTH) return;
+    x = x % SET_WIDTH;
+    if (x > 0) x -= SET_WIDTH;
   }
 
   const SPEED = 0.6;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = false;
+  let onScreen = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }, { rootMargin: '80px' }).observe(wrap);
   measure();
   window.addEventListener('resize', measure);
 
@@ -958,9 +965,7 @@ document.head.appendChild(styleEl);
     if (!isDragging) return;
     const delta = clientX - dragStartX;
     x = dragStartOffset + delta;
-    if (SET_WIDTH && Math.abs(x) >= SET_WIDTH) {
-      x += Math.sign(x) * SET_WIDTH * -1;
-    }
+    norm();
     track.style.transform = `translateX(${x}px)`;
   }
 
@@ -991,16 +996,17 @@ document.head.appendChild(styleEl);
   wrap.addEventListener('pointercancel', endDrag);
 
   function tick() {
-    if (!paused && !reduceMotion) {
-      x -= SPEED;
-      if (SET_WIDTH && Math.abs(x) >= SET_WIDTH) x += SET_WIDTH;
+    if (!paused && !reduceMotion && onScreen) {
+      x += SPEED * dir;
+      norm();
       track.style.transform = `translateX(${x}px)`;
     }
     requestAnimationFrame(tick);
   }
 
   requestAnimationFrame(() => requestAnimationFrame(tick));
-})();
+};
+window.mrLoop(document.getElementById('testiWrap'), document.getElementById('testiTrack'), -1);
 
 // إظهار شريط التمرير أثناء التمرير فقط
 (function () {
