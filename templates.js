@@ -171,9 +171,48 @@
     var c = e.target.closest('.tl-card');
     if (!c || dl) return;
     openFromCard(c);
+    if (e.target.closest('.tl-cma')) setCm(true); // «كل التعليقات»: يفتح المعاينة على لوحة التعليقات
   });
 
   window.openImagePreview = openPreview; // معاينة عامة: openImagePreview([{name,img,url?}], index)
+
+  // ── لمحة تعليقات داخل البطاقة: أوضح 3 تعليقات معتمدة + زر يفتح الباقي. تُجلب عند اقتراب البطاقة وتُخزَّن ساعة ──
+  var PK = 'mr_peek', peeks = [];
+  function peekStore() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { return {}; } }
+  function peekInto(card, t) {
+    if (!card || !window.MrFS || !MrFS.ok) return;
+    var box = document.createElement('div'); box.className = 'tl-cms'; box.hidden = true; card.appendChild(box);
+    var p = { box: box, d: null }; peeks.push(p);
+    var load = function () {
+      var c = peekStore()[t.name];
+      if (c && Date.now() - c.t < 36e5) { p.d = c; peekDraw(p); return; }
+      MrFS.fetchComments('t_' + t.name).then(function (all) {
+        var seen = {}, top = all.filter(function (x) {
+          var k = String(x.t || '').trim().toLowerCase(); if (k.length < 4 || seen[k]) return false; return (seen[k] = true);
+        }).sort(function (a, b) { return b.t.length - a.t.length; }).slice(0, 3);
+        p.d = { t: Date.now(), n: all.length, l: top.map(function (x) { return [String(x.n || ''), String(x.t).slice(0, 220)]; }) };
+        try { var s = peekStore(); s[t.name] = p.d; localStorage.setItem(PK, JSON.stringify(s)); } catch (e) {}
+        peekDraw(p);
+      }).catch(function () {}); // فشل الجلب: تبقى البطاقة بلا تعليقات
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' });
+    o.observe(card);
+  }
+  function peekDraw(p) {
+    var d = p.d; if (!d) return;
+    p.box.hidden = false; p.box.innerHTML = '';
+    var add = function (par, tag, cls, txt) { var e = document.createElement(tag); e.className = cls; if (txt != null) e.textContent = txt; par.appendChild(e); return e; };
+    var hd = add(p.box, 'div', 'tl-cmh'); add(hd, 'b', '', EN() ? 'What people said' : 'قالوا عن هذا القالب');
+    add(hd, 'button', 'tl-cma', d.n > 1 ? (EN() ? 'All comments (' + d.n + ')' : 'كل التعليقات (' + d.n + ')') : (EN() ? 'Add a comment' : 'أضف تعليقك')).type = 'button';
+    d.l.forEach(function (c) {
+      var r = add(p.box, 'div', 'tl-cm');
+      add(r, 'span', 'tl-cmv', (c[0].trim().charAt(0) || '?').toUpperCase());
+      var x = add(r, 'p', 'tl-cmt'); add(x, 'b', '', c[0]); add(x, 'span', '', c[1]).dir = 'auto';
+    });
+    if (!d.l.length) add(p.box, 'p', 'tl-cm0', EN() ? 'No comments yet.' : 'لا توجد تعليقات بعد.');
+  }
+  new MutationObserver(function () { peeks.forEach(peekDraw); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   // ── الصفحة الرئيسية: خط زمني لآخر 6 قوالب ──
   var tl = document.getElementById('tlLatest');
@@ -185,6 +224,7 @@
       row.className = 'tl-row';
       row.innerHTML = '<div class="tl-item ' + (i % 2 === 0 ? 'start' : 'end') + '">' + tlCard(t, i === 0) + '</div><span class="tl-dot"></span>';
       tl.appendChild(row);
+      peekInto(row.querySelector('.tl-card'), t);
     });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

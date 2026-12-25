@@ -55,6 +55,42 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 .simple .tl-glass .rt-t, .simple .tl-glass .ct { font-size: 13px; color: var(--mute); text-shadow: none; }
 .simple .tl-badge { border-radius: 8px; background: #d91110; box-shadow: none; font-weight: 700; }
 
+/* تعليقات الناس داخل بطاقة القالب */
+.simple .tl-cms { padding: 12px 16px 14px; border-top: 1px solid var(--line); }
+.simple .tl-cms[hidden] { display: none; }
+.simple .tl-cmh { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 14px; color: var(--mute); }
+.simple .tl-cmh b { font-weight: 600; }
+.simple .tl-cm { display: flex; align-items: flex-start; gap: 10px; }
+.simple .tl-cm + .tl-cm { margin-top: 10px; }
+.simple .tl-cmv { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); color: var(--rt); font-size: 14px; font-weight: 700; }
+.simple .tl-cmt { min-width: 0; margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.simple .tl-cmt b { margin-inline-end: 8px; font-weight: 700; }
+.simple .tl-cmt span { color: var(--mute); }
+.simple .tl-cm0 { margin: 0; font-size: 15px; color: var(--mute); }
+.simple .tl-cma { flex: none; padding: 4px 0; border: 0; background: none; color: var(--rt); font: 700 14px Cairo, sans-serif; cursor: pointer; }
+.simple .tl-cma:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* الكمبيوتر: بطاقة عريضة، الصورة في جهة والتفاصيل والتعليقات في الأخرى، والخط الزمني على الطرف */
+@media (min-width: 1000px) {
+  .simple #tlLatest { max-width: 1120px; margin-inline: auto; }
+  .simple .tl-line { left: auto; inset-inline-start: 14px; transform: none; }
+  .simple .tl-row { grid-template-columns: 30px minmax(0, 1fr); column-gap: 26px; }
+  .simple .tl-row + .tl-row { margin-top: 26px; }
+  .simple .tl-dot { grid-column: 1; }
+  .simple .tl-item.start, .simple .tl-item.end { grid-column: 2; justify-self: stretch; max-width: none; }
+  .simple #tlLatest .tl-card { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .simple #tlLatest .tl-card > img, .simple #tlLatest .tl-clip { grid-column: 1; grid-row: 1 / span 2; align-self: stretch; height: 100%; object-fit: cover; }
+  .simple #tlLatest .tl-clip img { height: 100%; object-fit: cover; }
+  .simple #tlLatest .tl-glass { grid-column: 2; grid-row: 1; padding: 16px 24px 12px; border-top: 0; }
+  .simple #tlLatest .tl-name { font-size: 20px; }
+  .simple #tlLatest .tl-cms { grid-column: 2; grid-row: 2; margin-inline: 24px; padding: 10px 0 12px; }
+  .simple #tlLatest .tl-zoom { inset-inline-end: auto; inset-inline-start: calc(51.9% - 50px); }
+}
+@media (min-width: 1000px) and (max-width: 1199px) { .simple .tl-cm ~ .tl-cm ~ .tl-cm { display: none; } }
+@media (min-width: 769px) and (max-width: 999px) { .simple .tl-row + .tl-row { margin-top: -150px; } .simple .tl-cm ~ .tl-cm { display: none; } }
+@media (min-width: 769px) and (max-width: 1100px) { .simple .nav-links a { font-size: 14px; } }
+@media (min-width: 769px) and (max-width: 960px) { .simple .nav-cta { display: none; } .simple .nav-links { gap: 14px; } }
+
 /* البطاقات: سطح واحد وحد رفيع */
 .simple .wk-card, .simple .service-card, .simple .service-card.featured, .simple .pr-card, .simple .testimonial-card, .simple .rq-card, .simple .fq-panel, .simple .fq-t, .simple .fq-i, .simple .bl-card, .simple .ac-side, .simple .rv-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: none; }
 .simple .fq-panel::before { content: none; }
@@ -83,6 +119,8 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 /* النماذج */
 .simple .cm-name, .simple .cm-text { border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 16px; }
 
+.simple .tpl-lb .cm-name, .simple .tpl-lb .cm-text { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); color: #fff; }
+
 /* الدعوة الأخيرة */
 .simple .cta-orb { display: none; }
 .simple .cta-box { padding: 60px 32px; border: 0; border-radius: 20px; background: #17171c; box-shadow: none; }
@@ -92,11 +130,11 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 .simple .cta-box .btn-outline { background: none; border-color: rgba(255, 255, 255, .4); color: #fff; }
 
 .simple .wk-stack { margin-bottom: 36px; }
-@media (min-width: 769px) { .simple .tl-row + .tl-row { margin-top: -150px; } }
 
 @media (max-width: 768px) {
   .simple section:not(#home):not(#stats) { padding-block: 48px; }
   .simple .tl-row + .tl-row { margin-top: 20px; }
+  .simple .tl-cm ~ .tl-cm ~ .tl-cm { display: none; }
   .simple .tl-glass .ct { display: inline-flex; }
   .simple .strip-num { font-size: 27px; }
   .simple .wk-card, .simple .service-card { padding: 22px 18px; }
