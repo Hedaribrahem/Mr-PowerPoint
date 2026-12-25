@@ -199,6 +199,9 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 .inner .tp-line { border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .inner .tp-sh { border: 1px solid var(--line); background: var(--card); }
 .inner .tp-sh:hover { border-color: var(--rt); color: var(--rt); }
+.inner .tp-yt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute); }
+.inner .tp-yt a { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 44px; font-weight: 700; color: var(--rt); text-decoration: none; }
+.inner .tp-yt a:hover { text-decoration: underline; }
 .inner .tp-text, .inner .tp-cm { margin-top: 40px; }
 .inner .tp-rc { border-radius: 16px; }
 .inner .tp-rc:hover { border-color: var(--rt); transform: none; }

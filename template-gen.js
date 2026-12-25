@@ -5,6 +5,7 @@
 (function (root) {
   var B = root.BlogGen || (typeof require !== 'undefined' ? require('./blog-gen.js') : null);
   var SITE = B.SITE, esc = B.esc;
+  var YT = 'https://www.youtube.com/@Mr.PowerPoint.O';
 
   function slug(t) { return String(t.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function url(t) { return SITE + 'template/' + slug(t) + '.html'; }
@@ -72,6 +73,8 @@
       '            <p class="tp-desc" data-en="' + esc(t.pe || ds[1]) + '">' + esc(t.p || ds[0]) + '</p>\n' +
       '            <div class="tp-line"><div class="tp-rt" id="tpRt"></div><span class="tp-ct" id="tpCt"></span></div>\n' +
       '            <a class="btn-primary tp-dl" id="tpDl" href="' + esc(t.url) + '" target="_blank" rel="noopener" data-en="Download template">تحميل القالب مجاناً</a>\n' +
+      '            <p class="tp-yt"><span data-en="This template is free. Support us by subscribing to the channel.">القالب مجاني، ادعمنا بالاشتراك في القناة</span>' +
+      '<a href="' + YT + '?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg><span data-en="Subscribe">اشترك</span></a></p>\n' +
       '            <div class="tp-share"><a class="tp-sh" href="https://wa.me/?text=' + encodeURIComponent(shareTx) + '" target="_blank" rel="noopener" data-en="Share on WhatsApp">مشاركة عبر واتساب</a>' +
       '<button class="tp-sh" type="button" id="tpCopy" data-en="Copy link">نسخ الرابط</button></div>\n' +
       (g.length ? '            <div class="tp-gifts"><b data-en="Free gifts with this template">هدايا مع هذا القالب</b>' + g.map(function (x, i) {
