@@ -5,7 +5,6 @@ body.simple {
   --btn-grad: #d91110; --btn-rim: 0 0 0 0 transparent; --btn-glow: 0 0 0 0 transparent; --btn-glow-hover: 0 0 0 0 transparent;
 }
 body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --card: #fff; --soft: #f4f4f7; --rt: #c60f0e; --tint: #fdeeee; }
-.simple::before, .simple::after { content: none !important; }
 
 /* الخطوط */
 .simple .section-label { display: none; }
