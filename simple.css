@@ -129,7 +129,17 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 .simple .cta-subtitle { font-size: 17px; font-weight: 400; }
 .simple .cta-box .btn-outline { background: none; border-color: rgba(255, 255, 255, .4); color: #fff; }
 
-.simple .wk-stack { margin-bottom: 36px; }
+/* فرشة الأعمال: أقصى فتح 10 درجات، والمسافة أسفلها نسبة من عرض البطاقة، فلا تخرج عن حدودها بأي مقاس */
+.simple .wk-stack { margin-bottom: 13%; }
+.simple .wk-sheet:nth-child(1) { transform: rotate(calc(1.5deg * var(--s))); }
+.simple .wk-sheet:nth-child(2) { transform: rotate(calc(3deg * var(--s))); }
+.simple .wk-sheet:nth-child(3) { transform: rotate(calc(4.5deg * var(--s))); }
+.simple .wk-sheet:nth-child(4) { transform: rotate(calc(6deg * var(--s))); }
+.simple .wk-card:hover .wk-sheet:nth-child(1), .simple .wk-card:focus-visible .wk-sheet:nth-child(1) { transform: rotate(calc(2.5deg * var(--s))); }
+.simple .wk-card:hover .wk-sheet:nth-child(2), .simple .wk-card:focus-visible .wk-sheet:nth-child(2) { transform: rotate(calc(5deg * var(--s))); }
+.simple .wk-card:hover .wk-sheet:nth-child(3), .simple .wk-card:focus-visible .wk-sheet:nth-child(3) { transform: rotate(calc(7.5deg * var(--s))); }
+.simple .wk-card:hover .wk-sheet:nth-child(4), .simple .wk-card:focus-visible .wk-sheet:nth-child(4) { transform: rotate(calc(10deg * var(--s))); }
+.simple .wk-card:hover .wk-art, .simple .wk-card:focus-visible .wk-art { transform: rotate(calc(-2deg * var(--s))); }
 
 @media (max-width: 768px) {
   .simple section:not(#home):not(#stats) { padding-block: 48px; }
