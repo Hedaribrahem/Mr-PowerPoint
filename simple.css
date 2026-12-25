@@ -321,3 +321,12 @@ html[dir="rtl"] .simple .dlm-rt .rt-s { background-image: linear-gradient(270deg
 .rv-loop .author-role { font-size: 14px; color: var(--mute); }
 .rv-few .testi-loop-track { flex-wrap: wrap; justify-content: center; width: auto; }
 .rv-few .testimonial-card { max-width: 100%; }
+
+/* أحدث المقالات: صف واحد يسحبه الزائر */
+.simple #blog .bl-all { margin: 0; }
+.simple #blog .bl-row { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 18px; max-width: none; padding-block: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.simple #blog .bl-row::-webkit-scrollbar { display: none; }
+.simple #blog .bl-row.drag { cursor: grabbing; scroll-snap-type: none; }
+.simple #blog .bl-row > .bl-card { flex: 0 0 300px; cursor: inherit; }
+.simple #blog .bl-cov { min-height: 76px; }
+@media (max-width: 640px) { .simple #blog .bl-row > .bl-card { flex-basis: 78%; } }
