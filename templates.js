@@ -33,31 +33,33 @@
   }
 
   // ── معاينة كبيرة للصورة + تنقّل + تعليقات ──
-  var lb, lastFocus, touchX = null;
+  var lb, lastFocus, touchX = null, slides = true;
   var CHEV = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function buildLightbox() {
     lb = document.createElement('div');
     lb.className = 'tpl-lb';
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
-    lb.innerHTML = '<button class="tpl-lb-close" type="button" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+    lb.innerHTML = '<figure class="tpl-lb-fig pw"><div class="pw-bar"><i></i><i></i><i></i><div class="tpl-lb-meta"><span class="tpl-lb-name"></span><span class="tpl-lb-desc"></span></div><button class="tpl-lb-close" type="button" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
+      '<div class="pw-body"><div class="pw-rail"></div><div class="pw-stage"><img alt="" />' +
       '<button class="tpl-lb-nav tpl-lb-prev" type="button" aria-label="السابق">' + CHEV + '</button>' +
-      '<button class="tpl-lb-nav tpl-lb-next" type="button" aria-label="التالي">' + CHEV + '</button>' +
-      '<figure class="tpl-lb-fig"><img alt="" /><figcaption><div class="tpl-lb-left"><div class="tpl-lb-meta"><span class="tpl-lb-name"></span><span class="tpl-lb-count"></span></div><p class="tpl-lb-desc"></p>' +
+      '<button class="tpl-lb-nav tpl-lb-next" type="button" aria-label="التالي">' + CHEV + '</button></div></div>' +
+      '<figcaption class="pw-foot"><span class="tpl-lb-count"></span>' +
       '<div class="tpl-lb-line"><div class="tpl-lb-rt rt"></div><span class="tpl-lb-ct"></span><button class="tpl-lb-cmb" type="button" aria-expanded="false">' + CM_ICON + '<span class="tpl-lb-cmt"></span></button>' +
-      '<button class="tpl-lb-sh wa" type="button" data-share="wa">' + WA_ICON + '<span class="sh-l"></span></button><button class="tpl-lb-sh" type="button" data-share="copy">' + LINK_ICON + '<span class="sh-l"></span></button><a class="tpl-lb-sh tpl-lb-page" href="#">' + PAGE_ICON + '<span class="sh-l"></span></a></div></div>' +
-      '<a class="tl-dl" target="_blank" rel="noreferrer noopener">' + DL_ICON + '<span class="tpl-lb-dl"></span></a></figcaption></figure>' +
-      '<div class="tpl-lb-cm" role="region"><button class="tpl-lb-cmx" type="button" aria-label="إغلاق التعليقات"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="tpl-lb-cmh"></div></div>';
+      '<button class="tpl-lb-sh wa" type="button" data-share="wa">' + WA_ICON + '<span class="sh-l"></span></button><button class="tpl-lb-sh" type="button" data-share="copy">' + LINK_ICON + '<span class="sh-l"></span></button><a class="tpl-lb-sh tpl-lb-page" href="#">' + PAGE_ICON + '<span class="sh-l"></span></a></div>' +
+      '<a class="tl-dl" target="_blank" rel="noreferrer noopener">' + DL_ICON + '<span class="tpl-lb-dl"></span></a></figcaption>' +
+      '<div class="tpl-lb-cm" role="region"><button class="tpl-lb-cmx" type="button" aria-label="إغلاق التعليقات"><svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="tpl-lb-cmh"></div></div></figure>';
     document.body.appendChild(lb);
     lb.addEventListener('click', function (e) {
-      if (e.target.closest('.tl-dl') || e.target.closest('.tpl-lb-nav') || e.target.closest('.tpl-lb-line') || e.target.closest('.tpl-lb-cm')) return;
-      closePreview();
+      if (e.target === lb || e.target.closest('.tpl-lb-close')) { closePreview(); return; }
+      var th = e.target.closest('.pw-th');
+      if (th) { curIdx = +th.getAttribute('data-k'); show(); }
     });
     lb.querySelector('.tpl-lb-prev').addEventListener('click', function () { step(-1); });
     lb.querySelector('.tpl-lb-next').addEventListener('click', function () { step(1); });
     lb.querySelector('.tpl-lb-cmb').addEventListener('click', function () { toggleCm(); });
     lb.querySelector('.tpl-lb-cmx').addEventListener('click', function () { setCm(false); });
-    lb.addEventListener('touchstart', function (e) { touchX = e.target.closest('.tpl-lb-cm') ? null : e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchstart', function (e) { touchX = !e.target.closest('.pw-stage') ? null : e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) {
       if (touchX === null) return;
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
@@ -77,13 +79,31 @@
     if (open) loadCm();
   }
   function toggleCm() { setCm(!lb.classList.contains('cm-open')); }
+  // شريط المصغّرات بجانب الشريحة: شرائح القالب، أو كل القوالب إن كان للقالب شريحة واحدة
+  function buildRail() {
+    lb.querySelector('.pw-rail').innerHTML = curList.length < 2 ? '' : curList.map(function (t, k) {
+      return '<button type="button" class="pw-th" data-k="' + k + '"><span>' + (k + 1) + '</span><img loading="lazy" decoding="async" width="1280" height="720" src="' + escH(encodeURI(t.img)) + '" alt="" /></button>';
+    }).join('');
+  }
+  function markRail() {
+    var r = lb.querySelector('.pw-rail'), on = r.children[curIdx];
+    [].forEach.call(r.children, function (b, k) {
+      b.classList.toggle('on', k === curIdx);
+      if (k === curIdx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-label', slides ? (EN() ? 'Slide ' : 'الشريحة ') + (k + 1) : curList[k].name);
+    });
+    if (!on) return;
+    var a = r.getBoundingClientRect(), b = on.getBoundingClientRect();
+    r.scrollBy((b.left + b.width / 2) - (a.left + a.width / 2), (b.top + b.height / 2) - (a.top + a.height / 2));
+  }
   function show() {
-    var t = curList[curIdx], img = lb.querySelector('.tpl-lb-fig img');
+    var t = curList[curIdx], img = lb.querySelector('.pw-stage img');
     img.classList.add('loading');
     img.onload = function () { img.classList.remove('loading'); };
     img.src = encodeURI(t.img); img.alt = t.name;
     lb.querySelector('.tpl-lb-name').textContent = t.name;
-    lb.querySelector('.tpl-lb-count').textContent = (curIdx + 1) + ' / ' + curList.length;
+    lb.querySelector('.tpl-lb-count').textContent = EN() ? (slides ? 'Slide ' : 'Template ') + (curIdx + 1) + ' of ' + curList.length : (slides ? 'الشريحة ' : 'القالب ') + (curIdx + 1) + ' من ' + curList.length;
+    markRail();
     var isT = t.bonus !== undefined, ds = isT ? descOf(t) : (t.desc || ''), dEl = lb.querySelector('.tpl-lb-desc'), line = lb.querySelector('.tpl-lb-line');
     dEl.textContent = ds; dEl.style.display = ds ? '' : 'none';
     line.style.display = isT ? '' : 'none';
@@ -122,8 +142,10 @@
     if (!lb) buildLightbox();
     lastFocus = document.activeElement;
     curList = list; curIdx = idx;
-    show();
+    slides = !(list[0] && list[0].bonus !== undefined && list[1] && list[1].name !== list[0].name);
+    buildRail();
     lb.classList.add('open');
+    show();
     document.body.style.overflow = 'hidden';
     lb.querySelector('.tpl-lb-close').focus();
   }
@@ -148,6 +170,7 @@
       // أثناء الكتابة في التعليقات: لا تنتقل الشرائح ولا تُغلق المعاينة (Esc يغلق لوحة التعليقات فقط)
       if (e.target.closest && e.target.closest('.tpl-lb-cm')) { if (e.key === 'Escape') setCm(false); return; }
       if (e.key === 'Escape') { if (lb.classList.contains('cm-open')) setCm(false); else closePreview(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1); }
       else if (e.key === 'ArrowRight') step(isRTL() ? -1 : 1);
       else if (e.key === 'ArrowLeft') step(isRTL() ? 1 : -1);
       return;

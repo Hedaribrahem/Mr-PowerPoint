@@ -83,11 +83,11 @@
   /* القراءة (عدّاد التحميلات والتقييمات) مسموحة للجميع في القواعد، فنقرأ مباشرة بدون انتظار تفاعل الزائر وتحميل reCAPTCHA (كان هذا سبب تأخر ظهور الأرقام).
      إن رفض الخادم القراءة (بعد تفعيل Enforce في App Check) نتذكر ذلك ونستخدم الرمز تلقائياً. */
   var ENF = 'mr_ac_enf';
-  function fxr(url) {
+  function fxr(url, opt) {
     var f = lsG(ENF, 0);
-    if (f && Date.now() - f < 24 * 3600 * 1000) return fx(url);
-    return fetch(url).then(function (r) {
-      if (r.status === 401 || r.status === 403) { lsS(ENF, Date.now()); return fx(url); }
+    if (f && Date.now() - f < 24 * 3600 * 1000) return fx(url, opt);
+    return fetch(url, opt).then(function (r) {
+      if (r.status === 401 || r.status === 403) { lsS(ENF, Date.now()); return fx(url, opt); }
       return r;
     });
   }
@@ -262,7 +262,7 @@
       { fieldFilter: { field: { fieldPath: 'k' }, op: 'EQUAL', value: { stringValue: k } } },
       { fieldFilter: { field: { fieldPath: 's' }, op: 'EQUAL', value: { stringValue: 'approved' } } }
     ] } }, limit: lim || 100 } };
-    return fx(base + ':runQuery?' + KEY, { method: 'POST', headers: JH, body: JSON.stringify(body) })
+    return fxr(base + ':runQuery?' + KEY, { method: 'POST', headers: JH, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows)) throw 0;

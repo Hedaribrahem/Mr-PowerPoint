@@ -4,13 +4,37 @@
   var name = main.getAttribute('data-name');
   var EN = function () { return document.documentElement.lang === 'en'; };
 
-  /* معرض المعاينات */
-  var mainImg = document.getElementById('tpMain'), th = document.getElementById('tpThumbs');
-  if (th && mainImg) th.addEventListener('click', function (e) {
-    var b = e.target.closest('.tp-th'); if (!b) return;
-    mainImg.src = b.getAttribute('data-src');
-    [].forEach.call(th.children, function (x) { x.classList.toggle('on', x === b); });
-  });
+  /* نافذة المعاينة: المصغّرات بجانب الشريحة */
+  var mainImg = document.getElementById('tpMain'), th = document.getElementById('tpThumbs'), no = document.getElementById('tpNo'), cur = 0;
+  function pick(i) {
+    if (th) {
+      cur = (i + th.children.length) % th.children.length;
+      [].forEach.call(th.children, function (x, k) {
+        x.classList.toggle('on', k === cur);
+        if (k === cur) { x.setAttribute('aria-current', 'true'); mainImg.src = x.getAttribute('data-src'); } else x.removeAttribute('aria-current');
+        x.setAttribute('aria-label', (EN() ? 'Slide ' : 'الشريحة ') + (k + 1));
+      });
+      var a = th.getBoundingClientRect(), b = th.children[cur].getBoundingClientRect();
+      th.scrollBy((b.left + b.width / 2) - (a.left + a.width / 2), (b.top + b.height / 2) - (a.top + a.height / 2));
+    }
+    var n = th ? th.children.length : 1;
+    if (no) no.textContent = EN() ? 'Slide ' + (cur + 1) + ' of ' + n : 'الشريحة ' + (cur + 1) + ' من ' + n;
+  }
+  if (th && mainImg) {
+    th.addEventListener('click', function (e) { var b = e.target.closest('.pw-th'); if (b) pick([].indexOf.call(th.children, b)); });
+    th.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
+      e.preventDefault(); pick(cur + d); th.children[cur].focus({ preventScroll: true });
+    });
+    var sx = null, st = mainImg.parentNode;
+    st.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    st.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) pick(cur + ((dx > 0) === (document.documentElement.dir === 'rtl') ? 1 : -1));
+    }, { passive: true });
+  }
+  pick(0);
 
   /* التقييم والعدّاد والتعليقات */
   if (window.MrRating) MrRating.mount(document.getElementById('tpRt'), 't_' + name);
@@ -43,5 +67,5 @@
   els.forEach(function (e) { e._ar = e.textContent; });
   function lang() { els.forEach(function (e) { var v = EN() ? e.getAttribute('data-en') : e._ar; if (v) e.textContent = v; }); }
   lang();
-  new MutationObserver(function () { lang(); cm(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(function () { lang(); cm(); pick(cur); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

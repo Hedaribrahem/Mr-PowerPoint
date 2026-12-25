@@ -62,10 +62,12 @@
       '      <article class="tp">\n' +
       '        <header class="bl-head"><span class="bl-tag" data-en="' + esc(t.e || '') + '">' + esc(t.d || 'قالب') + '</span><h1 data-en="Ready PowerPoint template: ' + esc(t.e || t.name) + ' (' + esc(t.name) + ')">قالب PowerPoint جاهز: ' + esc(t.d || t.name) + ' (' + esc(t.name) + ')</h1></header>\n' +
       '        <div class="tp-grid">\n' +
-      '          <div class="tp-media"><figure class="tp-fig"><img id="tpMain" src="' + esc(ip(t.img)) + '" alt="' + esc(alt) + '" fetchpriority="high" decoding="async" /></figure>' +
-      (thumbs.length > 1 ? '<div class="tp-thumbs" id="tpThumbs" role="list">' + thumbs.map(function (p, i) {
-        return '<button type="button" class="tp-th' + (i ? '' : ' on') + '" data-src="' + esc(ip(p)) + '" aria-label="معاينة ' + (i + 1) + '"><img loading="lazy" decoding="async" src="' + esc(ip(p)) + '" alt="" /></button>';
-      }).join('') + '</div>' : '') + '</div>\n' +
+      '          <div class="tp-media pw"><div class="pw-bar"><i></i><i></i><i></i><span class="pw-file">' + esc(t.name) + '</span></div><div class="pw-body">' +
+      (thumbs.length > 1 ? '<div class="pw-rail" id="tpThumbs">' + thumbs.map(function (p, i) {
+        return '<button type="button" class="pw-th' + (i ? '"' : ' on" aria-current="true"') + ' data-src="' + esc(ip(p)) + '" aria-label="الشريحة ' + (i + 1) + '"><span>' + (i + 1) + '</span><img loading="lazy" decoding="async" width="1280" height="720" src="' + esc(ip(p)) + '" alt="" /></button>';
+      }).join('') + '</div>' : '') +
+      '<figure class="pw-stage"><img id="tpMain" src="' + esc(ip(t.img)) + '" alt="' + esc(alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" /></figure></div>' +
+      '<div class="pw-foot"><span id="tpNo">الشريحة 1 من ' + thumbs.length + '</span><span dir="ltr">Mr PowerPoint</span></div></div>\n' +
       '          <div class="tp-side">\n' +
       '            <p class="tp-desc" data-en="' + esc(t.pe || ds[1]) + '">' + esc(t.p || ds[0]) + '</p>\n' +
       '            <div class="tp-line"><div class="tp-rt" id="tpRt"></div><span class="tp-ct" id="tpCt"></span></div>\n' +
