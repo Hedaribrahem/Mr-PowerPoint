@@ -77,17 +77,16 @@
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap" /></noscript>
-    <link rel="preload" as="image" href="templates/template030.jpg" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="v2.css" />
+    <link rel="stylesheet" href="simple.css" />
   </head>
-  <body class="v2 light-mode">
+  <body class="simple">
     <script>
-      /* الوضع الفاتح افتراضي، ويُحترم اختيار الزائر المحفوظ */
+      /* تطبيق الثيم واللغة المحفوظين قبل أول رسم لمنع الوميض */
       (function () {
         try {
           var t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
-          if (t === 'dark') document.body.classList.remove('light-mode');
+          if (t !== 'dark') document.body.classList.add('light-mode');
           if (l === 'en') {
             document.documentElement.lang = 'en';
             document.documentElement.dir = 'ltr';
@@ -96,168 +95,929 @@
         } catch (e) {}
       })();
     </script>
+    <!-- NAVBAR -->
+    <nav id="navbar">
+      <a href="#" class="nav-logo">
+        <img src="image/logoo.png" alt="شعار الموقع" class="logo-img" width="360" height="240" fetchpriority="high" />
+      </a>
 
-    <header class="hd">
-      <div class="in hd-in">
-        <a href="index.html" class="hd-logo"><img src="image/logo.png" alt="Mr PowerPoint" class="logo-img" width="360" height="240" /></a>
-        <div class="hd-nav" role="navigation" aria-label="القائمة الرئيسية"><ul><li><a href="templates.html" data-translate="v_tpl">القوالب</a></li><li><a href="#services" data-translate="v_srv">الخدمات</a></li><li><a href="#works" data-translate="v_wrk">أعمالنا</a></li><li><a href="#academy" data-translate="v_acd">الدروس</a></li><li><a href="blog.html" data-translate="v_blg">المدونة</a></li></ul></div>
-        <form class="hd-q" action="templates.html" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="m13.500 13.500 3.500 3.500"/></svg><input type="search" name="q" autocomplete="off" placeholder="ابحث عن قالب" aria-label="ابحث عن قالب" data-translate-placeholder="v_search" /></form>
-        <button class="lang-toggle" type="button" onclick="toggleLang()"><span class="lang-text lang-ar">عربي</span><span class="lang-sep">|</span><span class="lang-text lang-en">EN</span></button>
-        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع"><span class="theme-icon"></span></button>
-        <a href="#request" class="bt bt-r hd-cta" data-translate="v_cta">اطلب تصميماً</a>
-        <button class="nav-hamburger" id="hamburger" type="button" onclick="toggleMobileMenu()" aria-label="القائمة" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="#" data-translate="nav_home">الرئيسية</a></li>
+        <li><a href="#templates" data-translate="nav_templates">القوالب</a></li>
+        <li><a href="#works" data-translate="nav_works">الأعمال</a></li>
+        <li><a href="#services" data-translate="nav_services">الخدمات</a></li>
+        <li><a href="#testimonials" data-translate="nav_testimonials">الآراء</a></li>
+        <li><a href="#academy" data-translate="nav_academy">الأكاديمية</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button class="lang-toggle" onclick="toggleLang()">
+          <span class="lang-text lang-ar">عربي</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-text lang-en">EN</span>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <a
+          href="https://wa.me/963935919037"
+          target="_blank"
+          class="nav-cta"
+          data-translate="nav_cta"
+        >
+         تواصل معنا
+        </a>
+        <button
+          class="nav-hamburger"
+          id="hamburger"
+          onclick="toggleMobileMenu()"
+          aria-label="القائمة"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </header>
+    </nav>
+
+    <!-- MOBILE MENU -->
     <div class="mobile-menu" id="mobileMenu">
-      <form class="hd-q" action="templates.html" role="search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.500"/><path d="m13.500 13.500 3.500 3.500"/></svg><input type="search" name="q" autocomplete="off" placeholder="ابحث عن قالب" aria-label="ابحث عن قالب" data-translate-placeholder="v_search" /></form>
-      <ul><li><a href="templates.html" onclick="closeMobileMenu()" data-translate="v_tpl">القوالب</a></li><li><a href="#services" onclick="closeMobileMenu()" data-translate="v_srv">الخدمات</a></li><li><a href="#works" onclick="closeMobileMenu()" data-translate="v_wrk">أعمالنا</a></li><li><a href="#academy" onclick="closeMobileMenu()" data-translate="v_acd">الدروس</a></li><li><a href="blog.html" onclick="closeMobileMenu()" data-translate="v_blg">المدونة</a></li></ul>
-      <a href="#request" class="bt bt-r" onclick="closeMobileMenu()" data-translate="v_cta">اطلب تصميماً</a>
+      <ul>
+        <li><a href="#" onclick="closeMobileMenu()" data-translate="nav_home">الرئيسية</a></li>
+        <li><a href="#templates" onclick="closeMobileMenu()" data-translate="nav_templates">القوالب</a></li>
+        <li><a href="#works" onclick="closeMobileMenu()" data-translate="nav_works">الأعمال</a></li>
+        <li><a href="#services" onclick="closeMobileMenu()" data-translate="nav_services">الخدمات</a></li>
+        <li><a href="#testimonials" onclick="closeMobileMenu()" data-translate="nav_testimonials">الآراء</a></li>
+        <li><a href="#academy" onclick="closeMobileMenu()" data-translate="nav_academy">الأكاديمية</a></li>
+      </ul>
+      <div class="mobile-menu-footer">
+        <a
+          href="https://wa.me/963935919037"
+          target="_blank"
+          class="btn-primary"
+          onclick="closeMobileMenu()"
+          style="font-size: 14px; padding: 11px 24px"
+          data-translate="nav_cta"
+        >
+          تواصل معنا
+        </a>
+      </div>
     </div>
 
-    <main>
-      <section class="hero" id="top">
-        <div class="in">
-          <h1><span data-translate="v_h1a">عروض PowerPoint</span> <em data-translate="v_h1b">تليق بفكرتك</em></h1>
-          <p class="hero-p" data-translate="v_sub">حمّل قالباً جاهزاً مجاناً وعدّله بنفسك، أو اطلب عرضاً نصممه لك من الصفر.</p>
-          <div class="hero-b"><a href="templates.html" class="bt bt-r" data-translate="v_b1">تصفّح القوالب</a><a href="#request" class="bt bt-w" data-translate="v_cta">اطلب تصميماً</a></div>
+    <!-- HERO (شرائح بشاشة كاملة) -->
+    <section id="home" class="hx" aria-roledescription="carousel" aria-label="Mr PowerPoint">
+      <div class="hx-slides">
+      <div class="hx-slide active" data-z="in" aria-roledescription="slide">
+        <div class="hx-bg">
+          <img src="image/hero/hero-1-bg.jpg" alt="" decoding="async" fetchpriority="high" onerror="this.remove()" />
         </div>
-        <div class="in ppt-in">
-          <svg class="ribbon" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="rb1" x1="0" x2="1"><stop offset="0" stop-color="#ff4a3d"/><stop offset="1" stop-color="#e61312"/></linearGradient><linearGradient id="rb2" x1="0" x2="1"><stop offset="0" stop-color="#8f0a0a"/><stop offset="1" stop-color="#d3100f"/></linearGradient></defs>
-            <path fill="url(#rb2)" d="M330 60C420 60 470 330 600 330S780 60 870 60l110 0C880 60 760 420 600 420S430 60 330 60z"/>
-            <path fill="url(#rb1)" d="M0 330C120 330 190 60 330 60c100 0 150 180 200 250-90-50-150-140-220-140C200 170 150 330 0 330z"/>
-            <path fill="url(#rb1)" d="M1200 330C1080 330 1010 60 870 60c-100 0-150 180-200 250 90-50 150-140 220-140 110 0 160 160 310 160z"/>
-          </svg>
-          <div class="ppt" id="ppt">
-            <div class="ppt-bar"><i></i><i></i><i></i><span class="ppt-file">مزود الطاقة</span></div>
-            <div class="ppt-body">
-              <div class="ppt-rail"></div>
-              <a class="ppt-stage" href="template/template030.html"><img class="on" src="templates/template030.jpg" alt="" width="1280" height="720" fetchpriority="high" /><span class="ppt-open" data-translate="v_open">افتح القالب</span></a>
-            </div>
-            <div class="ppt-foot"><span class="ppt-no"></span><span dir="ltr">Mr PowerPoint</span></div>
+        <div class="hx-shade"></div>
+        <div class="hx-inner">
+          <div class="hx-text">
+            <div class="hx-tag hx-r" style="--d:.1s" data-translate="hero_tag">عروض تقديمية تُلهم. أفكار تُؤثّر</div>
+            <h1 class="hx-title"><span class="ln" style="--i:0"><span data-translate="hero_title_prefix">عروضك التقديمية</span></span><span class="ln red" style="--i:1"><span data-translate="hero_title_highlight">تستحق الأفضل</span></span><span class="ln" style="--i:2"><span data-translate="hero_title_suffix">من الصفر إلى الاحتراف</span></span></h1>
+            <p class="hx-sub hx-r" style="--d:.65s" data-translate="hero_subtitle">نصمم عروضاً تقديمية احترافية تُقنع، نُعلّم المهارات التي تُميّزك، ونُقدّم قوالب جاهزة تُوفر وقتك وتُضاعف تأثيرك.</p>
+            <div class="hx-actions hx-r" style="--d:.8s"><a href="#services" class="btn-primary"><span data-translate="hero_btn1">اكتشف خدماتنا</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
           </div>
         </div>
-      </section>
-
-      <section id="stats" class="nums"><div class="in strip-grid">
-        <div class="strip-item"><span class="strip-num" data-to="36" data-pre="+" data-count="templates">+36</span><span class="strip-label" data-translate="stat_2">قوالب جاهزة</span></div>
-        <div class="strip-item"><span class="strip-num" data-to="36" data-pre="+" data-count="lessons">+36</span><span class="strip-label" data-translate="stat_3">درس تعليمي</span></div>
-        <div class="strip-item"><span class="strip-num" data-site="clients" data-to="37" data-pre="+">+37</span><span class="strip-label" data-translate="stat_1">عميل راضٍ</span></div>
-        <div class="strip-item"><span class="strip-num" data-site="rating" data-to="5" data-dec="1" data-suf="★">5.0★</span><span class="strip-label" data-translate="stat_4">تقييم العملاء</span></div>
-      </div></section>
-
-      <section id="templates"><div class="in">
-        <div class="sh"><div><h2 data-translate="v_t1">أحدث القوالب</h2><p data-translate="v_t2">مجانية وقابلة للتعديل بالكامل داخل PowerPoint.</p></div><a class="bt bt-w" href="templates.html" data-translate="v_all">كل القوالب</a></div>
-        <div class="tgrid" id="tplHome"></div>
-      </div></section>
-
-      <section id="beforeafter" class="alt" hidden></section>
-
-      <section id="services"><div class="in">
-        <div class="sh"><div><h2 data-translate="v_s1">نصمم لك العرض كاملاً</h2><p data-translate="v_s2">اختر الخدمة الأقرب لما تحتاجه، وأخبرنا بالتفاصيل.</p></div></div>
-        <div class="svs">
-        <a class="sv" href="#request" data-svc="s1">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M8 12l3-3 2 2 3-3"/></svg>
-          <h3 data-translate="service_1_title">تصميم عروض تقديمية احترافية</h3>
-          <p data-translate="service_1_desc">نصنع لك عروضاً احترافية من الصفر، مصممة خصيصاً لتحقق أهدافك وتُبهر جمهورك.</p>
-          <span class="sv-f"><b data-price="s1"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        <a class="sv" href="#request" data-svc="s2">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg>
-          <h3 data-translate="service_2_title">تحويل العروض العادية إلى احترافية</h3>
-          <p data-translate="service_2_desc">لديك عرض عادي؟ نعيد تصميمه ليصبح جذاباً، عصرياً، ومؤثراً دون تغيير المحتوى الأساسي.</p>
-          <span class="sv-f"><b data-price="s2"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        <a class="sv" href="#request" data-svc="s3">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/><rect x="15" y="14" width="6" height="7" rx="1.5"/></svg>
-          <h3 data-translate="service_3_title">قوالب PowerPoint حسب الهوية</h3>
-          <p data-translate="service_3_desc">نصمم قوالب مخصصة لعلامتك التجارية بألوانك وخطوطك، جاهزة للاستخدام المتكرر.</p>
-          <span class="sv-f"><b data-price="s3"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        <a class="sv" href="#request" data-svc="s4">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg>
-          <h3 data-translate="service_4_title">عروض المستثمرين والشركات</h3>
-          <p data-translate="service_4_desc">صمم عرضاً مقنعاً للجهات الاستثمارية أو مجالس الإدارة يحكي قصة نجاحك باحترافية.</p>
-          <span class="sv-f"><b data-price="s4"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        <a class="sv" href="#request" data-svc="s5">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
-          <h3 data-translate="service_5_title">تحويل البيانات إلى إنفوغرافيك</h3>
-          <p data-translate="service_5_desc">حول الأرقام والإحصائيات إلى رسوم بيانية وإنفوغرافيك جذاب يوضح رؤيتك بوضوح.</p>
-          <span class="sv-f"><b data-price="s5"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        <a class="sv" href="#request" data-svc="s6">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.6-2.200C13 17 14 16 15.500 16H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/></svg>
-          <h3 data-translate="service_6_title">توحيد هوية العروض</h3>
-          <p data-translate="service_6_desc">نوحّد ألوانك وخطوطك وعناصرك البصرية في قالب رئيسي واحد لكل عروض مؤسستك.</p>
-          <span class="sv-f"><b data-price="s6"></b><em data-translate="v_ask">اطلب هذه الخدمة</em></span>
-        </a>
-        </div>
-        <p class="note" id="svcNote"></p>
-        <ol class="steps">
-        <li><b data-translate="step_1">تواصل معنا</b><span data-translate="step_1_desc">أرسل لنا تفاصيل مشروعك عبر النموذج أو واتساب</span></li>
-        <li><b data-translate="step_2">الفهم والتخطيط</b><span data-translate="step_2_desc">نفهم احتياجاتك ونضع خطة تصميمية واضحة</span></li>
-        <li><b data-translate="step_3">التصميم والتنفيذ</b><span data-translate="step_3_desc">نُنجز العمل باحترافية عالية خلال 48-72 ساعة</span></li>
-        <li><b data-translate="step_4">التسليم والمراجعة</b><span data-translate="step_4_desc">تستلم عملك مع مراجعتين مجانيتين لضمان رضاك</span></li>
-        </ol>
-      </div></section>
-
-      <section id="works" class="alt"><div class="in">
-        <div class="sh"><div><h2 data-translate="v_w1">من أعمالنا</h2><p data-translate="v_w2">اضغط على أي نموذج لتكبيره.</p></div></div>
-        <div class="wgrid" id="wrkHome"></div>
-      </div></section>
-
-      <section id="testimonials"><div class="in">
-        <div class="sh"><div><h2 data-translate="v_r1">ماذا قال العملاء</h2><p data-translate="v_r2">تقييمات من عملائنا على منصة خمسات.</p></div></div>
-        <div class="rvs" tabindex="0" role="region" aria-label="آراء العملاء">
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_1"> "شكرا جزيلا على العمل الرائع ، والسرعة في الإنجاز، والدقه والحرص على مراجعه ومتابعة العمل كاملاً" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_1">أس</div> <div> <div class="author-name" data-translate="name_1">اسماء</div> <div class="author-role" data-translate-html="role_1"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_2"> "ما شاء الله شغل جميل جدا" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_2">اح</div> <div> <div class="author-name" data-translate="name_2">احمد</div> <div class="author-role" data-translate-html="role_2"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_3"> "رجل مبدع ويفهمك على السريع ولا راح تتعب معه ابدا يعطيه العافية.." </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_3">هي</div> <div> <div class="author-name" data-translate="name_3">هيا</div> <div class="author-role" data-translate-html="role_3"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_4"> "سرعة في الانجاز و تعاون و دقة في العمل كل الشكر" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_4">عب</div> <div> <div class="author-name" data-translate="name_4">عبدالوهاب</div> <div class="author-role" data-translate-html="role_4"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_5"> "تم إنجاز العمل بجودة عالية وفق المطلوب، مع الالتزام بالوقت، والتواصل ممتاز. انصح بالتعامل معه" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_5">مه</div> <div> <div class="author-name" data-translate="name_5">مهند</div> <div class="author-role" data-translate-html="role_5"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_6">"فنان تسلم الايادي"</p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_6">نو</div> <div> <div class="author-name" data-translate="name_6">نواف</div> <div class="author-role" data-translate-html="role_6"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_7"> "انسان عظيم ، ألف ألف شكر على هذا الابداع والسرعة والاتقان" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_7">فا</div> <div> <div class="author-name" data-translate="name_7">فاطمة</div> <div class="author-role" data-translate-html="role_7"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-<div class="testimonial-card"> <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div> <p class="testimonial-text" data-translate="testimonial_8"> "دايم وابدًا مو أول تعامل ولا آخر سرعة وتجاوب واحتراااافية عالية" </p> <div class="testimonial-author"> <div class="author-avatar" data-translate="rr_8">ته</div> <div> <div class="author-name" data-translate="name_8">تهاني</div> <div class="author-role" data-translate-html="role_8"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div> </div> </div> </div>
-        </div>
-        <div id="siteReviews"></div>
-      </div></section>
-
-      <section id="academy" class="alt"><div class="in">
-        <div class="sh"><div><h2 data-translate="v_a1">تعلّم PowerPoint مجاناً</h2><p data-translate="v_a2">دروس عملية، من الأساسيات إلى الحركات المتقدمة.</p></div></div>
-        <div class="ac" id="acBox"></div>
-      </div></section>
-
-      <div class="ask"><div class="in ask-in">
-        <div>
-          <section id="request"></section>
-          <p class="kh"><span data-translate="v_kh">تفضّل الطلب والدفع عبر منصة؟</span> <a href="https://khamsat.com/designing/presentation/4121621" target="_blank" rel="noopener" data-translate="v_khb">اطلب من خمسات</a></p>
-        </div>
-        <section id="faq"></section>
-      </div></div>
-
-      <section id="subscribe" class="alt"></section>
-    </main>
-
-    <footer class="ft">
-      <div class="in ft-in">
-        <div class="ft-b"><img loading="lazy" src="image/logoo.png" alt="Mr PowerPoint" width="360" height="240" /><p data-translate="v_ft">قوالب ودروس وتصميم عروض تقديمية.</p></div>
-        <div><h3 data-translate="v_fsite">الموقع</h3><ul><li><a href="templates.html" data-translate="v_tpl">القوالب</a></li><li><a href="#services" data-translate="v_srv">الخدمات</a></li><li><a href="#works" data-translate="v_wrk">أعمالنا</a></li><li><a href="#academy" data-translate="v_acd">الدروس</a></li><li><a href="blog.html" data-translate="v_blg">المدونة</a></li></ul></div>
-        <div><h3 data-translate="v_fhelp">المساعدة</h3><ul><li><a href="#faq" data-translate="v_ffaq">الأسئلة الشائعة</a></li><li><a href="https://wa.me/963935919037" target="_blank" rel="noopener" data-translate="v_fwa">راسلنا على واتساب</a></li><li><a href="privacy.html" data-translate="v_fprv">سياسة الخصوصية</a></li><li><a href="terms.html" data-translate="v_ftrm">شروط الاستخدام</a></li></ul></div>
-        <div><h3 dir="ltr">Mr PowerPoint</h3><ul dir="ltr"><li><a href="https://www.youtube.com/@Mr.PowerPoint.O" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/mrpowerpoint0/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61580898852109" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://khamsat.com/designing/presentation/4121621" target="_blank" rel="noopener">Khamsat</a></li></ul></div>
       </div>
-      <p class="in ft-c">© 2026 Mr PowerPoint. <span data-translate="v_rights">جميع الحقوق محفوظة</span></p>
+      <div class="hx-slide" aria-roledescription="slide">
+        <div class="hx-bg">
+          <img data-src="image/hero/hero-2-bg.jpg" alt="" decoding="async" onerror="this.remove()" />
+
+        </div>
+        <div class="hx-shade"></div>
+        <div class="hx-inner">
+          <div class="hx-text">
+            <div class="hx-tag hx-r" style="--d:.1s" data-translate="s2_tag">قوالب جاهزة</div>
+            <div class="hx-title" role="heading" aria-level="2"><span class="ln" style="--i:0"><span data-translate="s2_t1">قوالب احترافية</span></span><span class="ln red" style="--i:1"><span data-translate="s2_hl">توفّر وقتك</span></span></div>
+            <p class="hx-sub hx-r" style="--d:.65s" data-translate="s2_sub">{templates} قالباً جاهزاً للتحميل بتصاميم عصرية. حمّلها وعدّل عليها فوراً.</p>
+            <div class="hx-actions hx-r" style="--d:.8s"><a href="templates.html" class="btn-primary"><span data-translate="s2_btn">تصفّح القوالب</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="hx-slide" aria-roledescription="slide">
+        <div class="hx-bg">
+          <img data-src="image/hero/hero-3-bg.jpg" alt="" decoding="async" onerror="this.remove()" />
+
+        </div>
+        <div class="hx-shade"></div>
+        <div class="hx-inner">
+          <div class="hx-text">
+            <div class="hx-tag hx-r" style="--d:.1s" data-translate="s3_tag">الأكاديمية</div>
+            <div class="hx-title" role="heading" aria-level="2"><span class="ln" style="--i:0"><span data-translate="s3_t1">تعلّم PowerPoint</span></span><span class="ln red" style="--i:1"><span data-translate="s3_hl">بخطوات بسيطة</span></span></div>
+            <p class="hx-sub hx-r" style="--d:.65s" data-translate="s3_sub">{lessons} درساً تعليمياً على يوتيوب تنقلك من المبتدئ إلى المصمم المحترف.</p>
+            <div class="hx-actions hx-r" style="--d:.8s"><a href="#academy" class="btn-primary"><span data-translate="s3_btn">ابدأ التعلّم</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="hx-ctrl">
+        <button class="hx-arrow hx-prev" type="button" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="hx-bars"><button class="hx-bar" type="button" aria-label="1"><i></i></button><button class="hx-bar" type="button" aria-label="2"><i></i></button><button class="hx-bar" type="button" aria-label="3"><i></i></button></div>
+        <button class="hx-arrow hx-next" type="button" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <a href="#stats" class="hx-scroll" aria-label="مرّر للأسفل"><span></span></a>
+      <svg class="hx-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C240 4 480 4 720 34s480 48 720 8v38z" fill="currentColor"/><path class="edge" d="M0 44C240 4 480 4 720 34s480 48 720 8" fill="none" vector-effect="non-scaling-stroke"/></svg>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="stats-strip">
+      <div class="strip-grid">
+        <div class="strip-item reveal"><span class="strip-num" data-site="clients" data-to="60" data-pre="+">+60</span><span class="strip-label" data-translate="stat_1">عميل راضٍ</span></div>
+        <div class="strip-item reveal reveal-delay-1"><span class="strip-num" data-to="100" data-pre="+" data-count="templates">+100</span><span class="strip-label" data-translate="stat_2">قوالب جاهزة</span></div>
+        <div class="strip-item reveal reveal-delay-2"><span class="strip-num" data-to="40" data-pre="+" data-count="lessons">+40</span><span class="strip-label" data-translate="stat_3">درس تعليمي</span></div>
+        <div class="strip-item reveal reveal-delay-3"><span class="strip-num" data-site="rating" data-to="4.9" data-dec="1" data-suf="★">4.9★</span><span class="strip-label" data-translate="stat_4">تقييم العملاء</span></div>
+      </div>
+    </section>
+
+    <!-- TEMPLATES SECTION: أحدث 6 قوالب (البيانات في templates-data.js) -->
+    <section id="templates">
+      <div class="section-header">
+        <div>
+          <div class="section-label" data-translate="templates_label">المنتجات الرقمية</div>
+          <h2 class="section-title reveal" data-translate="templates_title">نماذج جاهزة للتحميل</h2>
+          <p class="section-subtitle reveal" data-translate="templates_subtitle">
+            تم تصميم كل قالب لتوفير وقتك ورفع جودة عرضك التقديمي على الفور
+          </p>
+        </div>
+      </div>
+
+      <div class="tl" id="tlLatest">
+        <div class="tl-line"><div class="tl-line-fill"></div></div>
+      </div>
+
+      <div class="tl-cta reveal">
+        <a href="templates.html" class="btn-primary">
+          <span data-translate="view_all">عرض جميع النماذج</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works">
+      <div class="section-header">
+        <div>
+          <div class="section-label" data-translate="works_label">معرض الأعمال</div>
+          <h2 class="section-title reveal" data-translate="works_title">أعمالنا تتحدث عنا</h2>
+          <p class="section-subtitle reveal" data-translate="works_subtitle">
+            نماذج من عروضنا التقديمية لعملاء من مختلف القطاعات
+          </p>
+        </div>
+      </div>
+
+      <div class="wk-grid" id="wkGrid"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <!-- قبل وبعد: يملؤه ba.js من ba-data.js ويُخفى إن لم توجد عناصر -->
+    <section id="beforeafter" hidden></section>
+
+    <section id="services">
+      <div class="section-header">
+        <div>
+          <div class="section-label" data-translate="services_label">خدماتنا</div>
+          <h2 class="section-title reveal" data-translate="services_title">ماذا نُقدّم لك؟</h2>
+          <p class="section-subtitle reveal" data-translate="services_subtitle">
+            خدمات احترافية تناسب جميع احتياجاتك التقديمية
+          </p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <!-- خدمة 1: Presentation Design -->
+        <div class="service-card reveal">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="12"
+                y="16"
+                width="40"
+                height="32"
+                rx="6"
+                fill="url(#grad3d1)"
+                stroke="#E61312"
+                stroke-width="1.5"
+              />
+              <path
+                d="M22 28 L28 34 L36 24 L46 38"
+                stroke="#E61312"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                fill="none"
+              />
+              <circle cx="42" cy="30" r="3" fill="#E61312" opacity="0.6" />
+              <defs>
+                <linearGradient id="grad3d1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.03" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_1_title">تصميم عروض تقديمية احترافية</h3>
+          <p class="service-desc" data-translate="service_1_desc">
+            نصنع لك عروضاً احترافية من الصفر، مصممة خصيصاً لتحقق أهدافك وتُبهر جمهورك.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_1_feature_1">تصميم فريد 100%</li>
+            <li data-translate="service_1_feature_2">تسليم خلال 48-72 ساعة</li>
+            <li data-translate="service_1_feature_3">مراجعتان مجانيتان</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_1_link"
+          >
+            اطلب الخدمة
+            <span>←</span>
+          </a>
+        </div>
+
+        <!-- خدمة 2: Presentation Redesign -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M44 28 L52 32 L44 36 V28Z" fill="#E61312" fill-opacity="0.9" />
+              <path d="M20 32 L28 28 V36 L20 32Z" fill="#E61312" fill-opacity="0.6" />
+              <rect
+                x="28"
+                y="14"
+                width="8"
+                height="36"
+                rx="2"
+                fill="url(#grad3d2)"
+                stroke="#E61312"
+                stroke-width="1.2"
+              />
+              <circle cx="32" cy="20" r="3" fill="#E61312" stroke="#E61312" stroke-width="1" />
+              <path
+                d="M16 44 L48 44"
+                stroke="#E61312"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-dasharray="4 4"
+              />
+              <defs>
+                <linearGradient id="grad3d2" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_2_title">
+            تحويل العروض العادية إلى احترافية
+          </h3>
+          <p class="service-desc" data-translate="service_2_desc">
+            لديك عرض عادي؟ نعيد تصميمه ليصبح جذاباً، عصرياً، ومؤثراً دون تغيير المحتوى الأساسي.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_2_feature_1">تحسين التصميم بالكامل</li>
+            <li data-translate="service_2_feature_2">إضافة تأثيرات بصرية</li>
+            <li data-translate="service_2_feature_3">توحيد الخطوط والألوان</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_2_link"
+          >
+            اطلب التعديل
+            <span>←</span>
+          </a>
+        </div>
+
+        <!-- خدمة 3: Custom Templates -->
+        <div class="service-card featured reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="14"
+                y="18"
+                width="36"
+                height="28"
+                rx="4"
+                fill="url(#grad3d3)"
+                stroke="#E61312"
+                stroke-width="1.5"
+              />
+              <rect x="20" y="24" width="24" height="3" rx="1" fill="#E61312" opacity="0.8" />
+              <rect x="20" y="30" width="18" height="3" rx="1" fill="#E61312" opacity="0.5" />
+              <rect x="20" y="36" width="12" height="3" rx="1" fill="#E61312" opacity="0.3" />
+              <path
+                d="M48 42 L54 42 M51 39 L51 45"
+                stroke="#E61312"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <defs>
+                <linearGradient id="grad3d3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.02" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_3_title">قوالب PowerPoint حسب الهوية</h3>
+          <p class="service-desc" data-translate="service_3_desc">
+            نصمم قوالب مخصصة لعلامتك التجارية بألوانك وخطوطك، جاهزة للاستخدام المتكرر.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_3_feature_1">متوافقة مع هويتك</li>
+            <li data-translate="service_3_feature_2">سهلة التعديل من قبل فريقك</li>
+            <li data-translate="service_3_feature_3">دعم وتحديثات مجانية</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_3_link"
+          >
+            اطلب القالب
+            <span>←</span>
+          </a>
+        </div>
+
+        <!-- خدمة 4: Pitch Deck Design -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M32 12 L44 28 L38 28 L42 48 L32 40 L22 48 L26 28 L20 28 L32 12Z"
+                fill="url(#grad3d4)"
+                stroke="#E61312"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="32"
+                cy="30"
+                r="4"
+                fill="#E61312"
+                fill-opacity="0.3"
+                stroke="#E61312"
+                stroke-width="1"
+              />
+              <path
+                d="M32 18 L38 28 L34 28 L36 42 L32 38 L28 42 L30 28 L26 28 L32 18Z"
+                fill="#E61312"
+                fill-opacity="0.2"
+              />
+              <defs>
+                <linearGradient id="grad3d4" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.05" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_4_title">عروض المستثمرين والشركات</h3>
+          <p class="service-desc" data-translate="service_4_desc">
+            صمم عرضاً مقنعاً للجهات الاستثمارية أو مجالس الإدارة يحكي قصة نجاحك باحترافية.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_4_feature_1">هيكلة احترافية للقصة</li>
+            <li data-translate="service_4_feature_2">تصاميم عالية الجودة</li>
+            <li data-translate="service_4_feature_3">تسليم سريع للعروض الحساسة</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_4_link"
+          >
+            اطلب العرض
+            <span>←</span>
+          </a>
+        </div>
+
+        <!-- خدمة 5: Infographic Slides -->
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect x="16" y="36" width="7" height="16" rx="2" fill="#E61312" opacity="0.4" />
+              <rect x="26" y="24" width="7" height="28" rx="2" fill="#E61312" opacity="0.7" />
+              <rect x="36" y="12" width="7" height="40" rx="2" fill="#E61312" opacity="1" />
+              <rect x="46" y="28" width="7" height="24" rx="2" fill="#E61312" opacity="0.5" />
+              <path d="M12 52 L52 52" stroke="#E61312" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="39.5" cy="32" r="2" fill="white" opacity="0.8" />
+              <defs>
+                <linearGradient id="grad3d5" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.3" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_5_title">
+            تحويل البيانات إلى إنفوغرافيك
+          </h3>
+          <p class="service-desc" data-translate="service_5_desc">
+            حول الأرقام والإحصائيات إلى رسوم بيانية وإنفوغرافيك جذاب يوضح رؤيتك بوضوح.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_5_feature_1">رسوم بيانية مخصصة</li>
+            <li data-translate="service_5_feature_2">أيقونات وأشكال بصرية</li>
+            <li data-translate="service_5_feature_3">قابل للتعديل في PowerPoint</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_5_link"
+          >
+            اطلب الإنفوغرافيك
+            <span>←</span>
+          </a>
+        </div>
+
+        <!-- خدمة 6: Branding for Presentations -->
+        <div class="service-card reveal reveal-delay-5">
+          <div class="service-icon">
+            <svg
+              width="48"
+              height="48"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="32"
+                cy="32"
+                r="20"
+                fill="url(#grad3d6)"
+                stroke="#E61312"
+                stroke-width="1.5"
+              />
+              <path
+                d="M32 14 L44 22 L44 38 L32 46 L20 38 L20 22 L32 14Z"
+                fill="none"
+                stroke="#E61312"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="5"
+                fill="#E61312"
+                fill-opacity="0.3"
+                stroke="#E61312"
+                stroke-width="1"
+              />
+              <path d="M32 22 L38 28 L32 34 L26 28 L32 22Z" fill="#E61312" fill-opacity="0.2" />
+              <defs>
+                <linearGradient id="grad3d6" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E61312" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#E61312" stop-opacity="0.03" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3 class="service-name" data-translate="service_6_title">توحيد هوية العروض</h3>
+          <p class="service-desc" data-translate="service_6_desc">
+            نوحّد ألوانك وخطوطك وعناصرك البصرية في قالب رئيسي واحد لكل عروض مؤسستك.
+          </p>
+          <ul class="service-features">
+            <li data-translate="service_6_feature_1">دليل هوية للعروض</li>
+            <li data-translate="service_6_feature_2">تصميم شرائح رئيسية وأطر</li>
+            <li data-translate="service_6_feature_3">تدريب فريقك على الاستخدام</li>
+          </ul>
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="service-link"
+            data-translate="service_6_link"
+          >
+            اطلب التوحيد
+            <span>←</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" style="background: var(--darkest)">
+      <div style="text-align: center; margin-bottom: 64px">
+        <div class="section-label" style="justify-content: center" data-translate="process_label">كيف نعمل</div>
+        <h2 class="section-title reveal" style="text-align: center" data-translate="process_title">4 خطوات بسيطة للحصول على عرضك</h2>
+      </div>
+      <div class="pr"><div class="pr-line"></div>
+        <div class="pr-step reveal reveal-delay-0"><div class="pr-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><b>1</b></div><div class="pr-card"><h3 class="step-title" data-translate="step_1">تواصل معنا</h3><p class="step-desc" data-translate="step_1_desc">أرسل لنا تفاصيل مشروعك عبر النموذج أو واتساب</p></div></div>
+        <div class="pr-step reveal reveal-delay-1"><div class="pr-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 12h6M9 16h4"/></svg><b>2</b></div><div class="pr-card"><h3 class="step-title" data-translate="step_2">الفهم والتخطيط</h3><p class="step-desc" data-translate="step_2_desc">نفهم احتياجاتك ونضع خطة تصميمية واضحة</p></div></div>
+        <div class="pr-step reveal reveal-delay-2"><div class="pr-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg><b>3</b></div><div class="pr-card"><h3 class="step-title" data-translate="step_3">التصميم والتنفيذ</h3><p class="step-desc" data-translate="step_3_desc">نُنجز العمل باحترافية عالية خلال 48-72 ساعة</p></div></div>
+        <div class="pr-step reveal reveal-delay-3"><div class="pr-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><b>4</b></div><div class="pr-card"><h3 class="step-title" data-translate="step_4">التسليم والمراجعة</h3><p class="step-desc" data-translate="step_4_desc">تستلم عملك مع مراجعتين مجانيتين لضمان رضاك</p></div></div>
+      </div>
+    </section>
+
+    <!-- REQUEST FORM (يُبنى بواسطة request.js) -->
+    <section id="request"></section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-header">
+        <div>
+          <div class="section-label" data-translate="testimonials_label">آراء العملاء</div>
+          <h2 class="section-title reveal" data-translate="testimonials_title">
+            ماذا يقول عملاؤنا؟
+          </h2>
+          <p class="section-subtitle reveal" data-translate="testimonials_subtitle">
+            آراء حقيقية من عملاء حقيقيين. رضاهم هو نجاحنا
+          </p>
+        </div>
+      </div>
+
+      <div class="testi-loop-wrap" id="testiWrap">
+        <div class="testi-loop-track" id="testiTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_1">
+              "شكرا جزيلا على العمل الرائع ، والسرعة في الإنجاز، والدقه والحرص على مراجعه ومتابعة
+              العمل كاملاً"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_1">أس</div>
+              <div>
+                <div class="author-name" data-translate="name_1">اسماء</div>
+                <div class="author-role" data-translate-html="role_1"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_2">
+              "ما شاء الله شغل جميل جدا"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_2">اح</div>
+              <div>
+                <div class="author-name" data-translate="name_2">احمد</div>
+                <div class="author-role" data-translate-html="role_2"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_3">
+              "رجل مبدع ويفهمك على السريع ولا راح تتعب معه ابدا يعطيه العافية.."
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_3">هي</div>
+              <div>
+                <div class="author-name" data-translate="name_3">هيا</div>
+                <div class="author-role" data-translate-html="role_3"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_4">
+              "سرعة في الانجاز و تعاون و دقة في العمل كل الشكر"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_4">عب</div>
+              <div>
+                <div class="author-name" data-translate="name_4">عبدالوهاب</div>
+                <div class="author-role" data-translate-html="role_4"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_5">
+              "تم إنجاز العمل بجودة عالية وفق المطلوب، مع الالتزام بالوقت، والتواصل ممتاز. انصح
+              بالتعامل معه"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_5">مه</div>
+              <div>
+                <div class="author-name" data-translate="name_5">مهند</div>
+                <div class="author-role" data-translate-html="role_5"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_6">"فنان تسلم الايادي"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_6">نو</div>
+              <div>
+                <div class="author-name" data-translate="name_6">نواف</div>
+                <div class="author-role" data-translate-html="role_6"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_7">
+              "انسان عظيم ، ألف ألف شكر على هذا الابداع والسرعة والاتقان"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_7">فا</div>
+              <div>
+                <div class="author-name" data-translate="name_7">فاطمة</div>
+                <div class="author-role" data-translate-html="role_7"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars" role="img" aria-label="5 من 5 نجوم">⭐⭐⭐⭐⭐</div>
+            <p class="testimonial-text" data-translate="testimonial_8">
+              "دايم وابدًا مو أول تعامل ولا آخر سرعة وتجاوب واحتراااافية عالية"
+            </p>
+            <div class="testimonial-author">
+              <div class="author-avatar" data-translate="rr_8">ته</div>
+              <div>
+                <div class="author-name" data-translate="name_8">تهاني</div>
+                <div class="author-role" data-translate-html="role_8"><img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="siteReviews"></div>
+    </section>
+
+    <!-- FAQ (يُبنى بواسطة faq.js) -->
+    <section id="faq"></section>
+
+    <!-- ACADEMY -->
+    <section id="academy">
+      <div class="section-header">
+        <div>
+          <div class="section-label" data-translate="academy_label">الأكاديمية التعليمية</div>
+          <h2 class="section-title reveal" data-translate="academy_title">فيديوهات تعليمية احترافية</h2>
+          <p class="section-subtitle reveal" data-translate="academy_subtitle">تعلم مهارات التصميم والعروض التقديمية من خلال محتوى تدريبي مبسط وعملي</p>
+        </div>
+      </div>
+      <div class="ac" id="acBox"></div>
+    </section>
+
+    <!-- NEWSLETTER (يُبنى بواسطة subscribe.js) -->
+    <section id="subscribe"></section>
+    <!-- CTA -->
+    <section id="cta">
+      <div class="cta-box reveal">
+        <span class="cta-orb o1"></span><span class="cta-orb o2"></span>
+        <div class="cta-in">
+        <h2 class="cta-title">
+          <span data-translate="cta_title_1">جاهز لتُحدث فارقاً</span>
+          <br />
+          <span style="color: var(--red)" data-translate="cta_title_2">بعروضك التقديمية؟</span>
+        </h2>
+        <p class="cta-subtitle" data-translate="cta_subtitle">
+          ابدأ اليوم واطلب قالبك الآن، أو تواصل معنا لعرض مخصص احترافي
+        </p>
+        <div class="cta-actions">
+          <a
+            href="https://khamsat.com/designing/presentation/4121621"
+            target="_blank"
+            class="btn-primary"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M8 3v7M5 8l3 3 3-3M3 13h10"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span data-translate-html="cta_btn_1">
+              أطلب الخدمة من <img loading="lazy" decoding="async" src="image/Khmsat.png" alt="خمسات" class="inline-logo" />
+            </span>
+          </a>
+          <a
+            href="https://wa.me/963935919037"
+            target="_blank"
+            class="btn-outline"
+            data-translate="cta_btn_2"
+          >
+             تواصل عبر واتساب
+          </a>
+          <a href="#request" class="btn-outline" id="rqCta">اطلب عبر النموذج</a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <svg class="ft-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V44C240 4 480 4 720 34s480 48 720 8v38z" fill="currentColor"/><path class="edge" d="M0 44C240 4 480 4 720 34s480 48 720 8" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <div class="footer-container">
+        <!-- القسم الأول: العلامة التجارية -->
+        <div class="footer-brand">
+          <a href="#" class="footer-logo-link">
+            <img loading="lazy" decoding="async" src="image/logoo.png" alt="شعار الموقع" class="footer-logo" width="360" height="240" />
+          </a>
+          <p data-translate="footer_brand">
+            عروض تقديمية تُلهم، أفكار تُؤثّر. نُساعدك على التميز والإقناع بأفضل العروض الاحترافية.
+          </p>
+          <!-- أيقونات التواصل الاجتماعي مع إضافة خمسات والبريد -->
+          <div class="social-links">
+            <a
+              href="https://wa.me/963935919037"
+              target="_blank"
+              class="social-btn"
+              title="WhatsApp"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21z" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1z" />
+                <path d="M14 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1z" />
+                <path d="M9.5 13.5c1.5 1.5 3.5 1.5 5 0" />
+              </svg>
+            </a>
+            <a
+              href="https://khamsat.com/designing/presentation/4121621"
+              target="_blank"
+              class="social-btn"
+              title="Khamsat"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.youtube.com/@Mr.PowerPoint.O"
+              target="_blank"
+              class="social-btn"
+              title="YouTube"
+            >
+              ▶
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61580898852109"
+              target="_blank"
+              class="social-btn"
+              title="Facebook"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a
+              href="https://www.instagram.com/mrpowerpoint0/"
+              target="_blank"
+              class="social-btn"
+              title="Instagram"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <circle cx="12" cy="12" r="4.5" />
+                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- الروابط الرئيسية (مثل الناف بار) -->
+        <div class="footer-links-col">
+          <h4 data-translate="footer_nav_title">الروابط الرئيسية</h4>
+          <ul>
+            <li><a href="#templates" data-translate="nav_templates">القوالب</a></li>
+            <li><a href="#works" data-translate="nav_works">الأعمال</a></li>
+            <li><a href="#services" data-translate="nav_services">الخدمات</a></li>
+            <li><a href="#testimonials" data-translate="nav_testimonials">الآراء</a></li>
+            <li><a href="#academy" data-translate="nav_academy">الأكاديمية التعليمية</a></li>
+          </ul>
+        </div>
+
+        <!-- روابط إضافية (سياسة الخصوصية، الشروط، المدونة) -->
+        <div class="footer-links-col">
+          <h4 data-translate="footer_legal_title">قانوني</h4>
+          <ul>
+            <li><a href="privacy.html" data-translate="footer_link_3">سياسة الخصوصية</a></li>
+            <li><a href="terms.html" data-translate="footer_terms">شروط الاستخدام</a></li>
+            <li><a href="https://wa.me/963935919037" target="_blank" data-translate="footer_link_4">تواصل معنا</a></li>
+          </ul>
+        </div>
+
+        <!-- QR Code + تواصل مباشر -->
+        <div class="footer-contact">
+          <h4 data-translate="footer_contact_title">تواصل بسرعة</h4>
+          <div class="qr-placeholder">
+            <!-- استبدل src بمسار الباركود الخاص بك -->
+            <img loading="lazy" decoding="async"
+              src="image/qr.jpg"
+              alt="QR Code"
+              id="footer-qr"
+              class="qr-code"
+              style="width: 100%; max-width: 100px; border-radius: 12px; display: block"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span
+              class="qr-fallback"
+              style="display: none; font-size: 12px; color: rgba(255, 255, 255, 0.5)"
+            >
+              (أضف باركود الواتساب)
+            </span>
+          </div>
+          <p class="qr-note" data-translate="qr_note">امسح الكود للتواصل عبر واتساب</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © 2026 Mr PowerPoint
+          <span data-translate="copyright">جميع الحقوق محفوظة</span>
+        </span>
+        <span class="footer-credit" data-translate="footer_credit">
+          تصميم عروض احترافية | من الصفر إلى الاحتراف
+        </span>
+      </div>
     </footer>
 
-    <a href="https://wa.me/963935919037" target="_blank" rel="noopener" class="wafab" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.030 2C6.500 2 2.030 6.480 2.030 12c0 1.770.460 3.420 1.260 4.900L2 22l5.270-1.270A9.960 9.960 0 0 0 12.030 22c5.510 0 9.990-4.480 9.990-10S17.540 2 12.030 2zm0 18.400c-1.610 0-3.230-.420-4.620-1.230l-.330-.200-2.940.890.940-2.860-.220-.340A8.350 8.350 0 0 1 3.640 12c0-4.630 3.770-8.400 8.390-8.400 4.630 0 8.400 3.770 8.400 8.400 0 4.620-3.770 8.400-8.400 8.400zm4.600-6.280c-.250-.130-1.490-.740-1.720-.820-.230-.080-.400-.130-.570.130-.170.250-.650.820-.800.990-.150.170-.290.190-.540.060-.250-.130-1.060-.390-2.020-1.250-.750-.670-1.250-1.490-1.400-1.740-.150-.250-.020-.390.110-.510.110-.110.250-.290.380-.440.130-.150.170-.250.250-.420.080-.170.040-.310-.020-.440-.060-.130-.570-1.370-.780-1.870-.200-.490-.410-.420-.570-.430h-.480c-.170 0-.440.060-.670.310-.230.250-.880.860-.880 2.100s.900 2.430 1.030 2.600c.130.170 1.770 2.710 4.300 3.800.600.260 1.070.410 1.430.530.600.190 1.150.160 1.580.100.480-.070 1.490-.610 1.700-1.200.210-.590.210-1.090.150-1.200-.060-.110-.230-.170-.480-.290z"/></svg></a>
-
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/963935919037" target="_blank" class="whatsapp-float" id="whatsappFloat">
+      <div class="whatsapp-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+          <path
+            d="M12.032 2.002c-5.514 0-9.999 4.485-9.999 9.998 0 1.766.458 3.424 1.257 4.896l-1.293 4.065 4.166-1.266c1.407.75 3.008 1.18 4.707 1.18 5.514 0 9.998-4.485 9.998-9.998 0-5.513-4.484-9.998-9.998-9.998zm0 18.398c-1.609 0-3.227-.418-4.616-1.229l-.332-.196-2.937.893.942-2.864-.216-.343c-.885-1.392-1.349-2.999-1.349-4.657 0-4.626 3.765-8.39 8.391-8.39 4.626 0 8.391 3.764 8.391 8.39 0 4.626-3.765 8.391-8.391 8.391zm4.597-6.284c-.252-.126-1.488-.734-1.718-.818-.23-.084-.398-.126-.566.126-.168.252-.651.818-.798.986-.147.168-.294.189-.546.063-.252-.126-1.065-.392-2.028-1.252-.75-.67-1.256-1.496-1.403-1.748-.147-.252-.016-.388.111-.513.113-.113.252-.293.378-.44.126-.147.168-.252.252-.42.084-.168.042-.315-.021-.44-.063-.126-.565-1.36-.774-1.862-.204-.49-.412-.423-.566-.43-.147-.008-.315-.008-.483-.008-.168 0-.44.063-.672.315-.231.252-.882.863-.882 2.104s.903 2.44 1.03 2.61c.126.168 1.779 2.717 4.311 3.817.603.262 1.073.418 1.44.535.605.194 1.155.167 1.591.101.486-.074 1.488-.609 1.698-1.196.21-.587.21-1.089.147-1.194-.063-.105-.231-.168-.483-.294z"
+          />
+        </svg>
+      </div>
+      <span class="whatsapp-tooltip">تواصل معنا</span>
+    </a>
     <script src="rating-config.js"></script>
     <script src="rating.js"></script>
     <script src="rate-prompt.js"></script>
     <script src="site-data.js"></script>
     <script src="works-data.js"></script>
+    <script src="hero.js"></script>
     <script src="lessons-data.js"></script>
     <script src="templates-data.js"></script>
-    <script src="tpl-meta.js"></script>
     <script src="ui.js"></script>
     <script src="templates.js"></script>
     <script src="live-stats.js"></script>
@@ -265,11 +1025,16 @@
     <script src="ba-data.js"></script>
     <script src="ba.js"></script>
     <script src="pricing-data.js"></script>
+    <script src="pricing.js"></script>
+    <script src="blog-data.js"></script>
+    <script src="blog-teaser.js"></script>
     <script src="faq.js"></script>
     <script src="request.js"></script>
     <script src="reviews.js"></script>
     <script src="subscribe.js"></script>
     <script src="main.js"></script>
-    <script src="home.js"></script>
+    <script src="scrollbar.js"></script>
+    <script src="sticky-cta.js"></script>
+    <script src="perf.js"></script>
   </body>
 </html>

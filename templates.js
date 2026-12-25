@@ -300,7 +300,6 @@
       if (window.mrTrack && st.cat !== null) window.mrTrack('templates_filter', { category: cats[st.cat].en });
     });
     empty.lastChild.addEventListener('click', function () { st.q = ''; st.cat = null; q.value = ''; apply(); });
-    try { st.q = q.value = (new URLSearchParams(location.search).get('q') || '').slice(0, 60); } catch (e) {} // بحث قادم من الهيدر: templates.html?q=
     labels(); apply();
     if (window.MrStats) MrStats.onData(apply);
     new MutationObserver(function () { labels(); apply(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

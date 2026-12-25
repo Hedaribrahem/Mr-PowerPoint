@@ -1,0 +1,104 @@
+/* طبقة التبسيط: التصميم الأصلي نفسه بأقسامه، بخطوط أهدأ وأزرار وبطاقات مسطحة.
+   تُحمَّل بعد style.css وتنطبق فقط على <body class="simple">. حذفها يعيد الشكل القديم كاملاً. */
+body.simple {
+  --ink: #f5f5f7; --mute: #b0b0bb; --line: #2c2c34; --card: #1a1a1f; --soft: #222228; --rt: #ff6460; --tint: #2a1516;
+  --btn-grad: #d91110; --btn-rim: 0 0 0 0 transparent; --btn-glow: 0 0 0 0 transparent; --btn-glow-hover: 0 0 0 0 transparent;
+}
+body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --card: #fff; --soft: #f4f4f7; --rt: #c60f0e; --tint: #fdeeee; }
+.simple::before, .simple::after { content: none !important; }
+
+/* الخطوط */
+.simple .section-label { display: none; }
+.simple .section-title { font-size: clamp(27px, 3.2vw, 38px); font-weight: 700; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+.simple .section-subtitle { margin-top: 6px; font-size: 17px; font-weight: 400; line-height: 1.7; color: var(--mute); opacity: 1; }
+.simple section:not(#home):not(#stats) { padding-block: 72px; }
+
+/* الأزرار: لون واحد، زوايا هادئة، بلا توهج */
+.simple .btn-primary, .simple .nav-cta, .simple .tl-dl, .simple .btn-download, .simple .cm-send { background: #d91110; box-shadow: none; border-radius: 12px; font-weight: 700; }
+.simple .btn-primary:hover, .simple .nav-cta:hover, .simple .tl-dl:hover, .simple .btn-download:hover, .simple .cm-send:hover { background: #b50f0e; box-shadow: none; transform: none; }
+.simple .btn-primary { padding: 13px 28px; font-size: 16px; }
+.simple .btn-outline { border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: none; }
+.simple .btn-outline:hover { border-color: var(--rt); color: var(--rt); background: var(--card); transform: none; }
+
+/* الهيدر */
+.simple nav:not(.nav-top) { background: var(--bg) !important; border-bottom: 1px solid var(--line); box-shadow: none !important; }
+.simple .nav-links a { font-size: 15.5px; font-weight: 600; }
+.simple nav:not(.nav-top) .nav-links a { color: var(--ink); }
+.simple nav:not(.nav-top) .nav-links a:hover, .simple nav:not(.nav-top) .nav-links a.active { color: var(--rt); }
+.simple nav:not(.nav-top) .lang-toggle, .simple nav:not(.nav-top) .theme-toggle { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+.simple .lang-toggle, .simple .theme-toggle { border-radius: 12px; }
+
+/* الواجهة: الشرائح نفسها، نص أكبر وأوضح */
+.simple .hx-tag { padding: 0; border: 0; background: none; box-shadow: none; font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, .88); }
+.simple .hx-title { font-size: clamp(32px, 4.8vw, 56px); font-weight: 700; line-height: 1.3; }
+.simple .hx-title .ln.red { color: #ff4b45; }
+.simple .hx-sub { max-width: 580px; font-size: clamp(16px, 1.4vw, 18px); font-weight: 400; color: rgba(255, 255, 255, .9); }
+.simple .hx .btn-primary { padding: 14px 30px; font-size: 16px; }
+
+/* الأرقام */
+.simple .strip-num { font-size: 32px; font-weight: 700; color: var(--ink); text-shadow: none; }
+.simple .strip-label { font-size: 15px; font-weight: 400; color: var(--mute); }
+
+/* القوالب: الصورة كاملة، والاسم والتحميل تحتها */
+.simple .tl-line-fill { background: #d91110; box-shadow: none; }
+.simple .tl-card, .simple .tl-card.has-s { display: block; aspect-ratio: auto; margin-bottom: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--card); box-shadow: none; transform: none; }
+.simple .tl-card:hover, .simple .tl-card.has-s:hover { box-shadow: 0 18px 40px -24px rgba(23, 23, 28, .4); }
+.simple .tl-card:focus-visible { box-shadow: 0 0 0 3px var(--rt); }
+.simple .tl-card::after, .simple .tl-clip::after { content: none; display: none; }
+.simple .tl-card img { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.simple .tl-card:hover img { transform: none; }
+.simple .tl-clip { position: static; border-radius: 0; box-shadow: none !important; }
+.simple .tl-sheets { display: none; }
+.simple .tl-item.start:has(.tl-card.has-s), .simple .tl-item.end:has(.tl-card.has-s) { margin-inline: 0; }
+.simple .tl-glass, .simple .tl-card:hover .tl-glass { position: static; padding: 14px 16px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+.simple .tl-name { font-size: 17px; color: var(--ink); text-shadow: none; letter-spacing: 0; }
+.simple .tl-glass .tl-desc { display: block; font-size: 14px; color: var(--mute); text-shadow: none; opacity: 1; }
+.simple .tl-glass .rt-t, .simple .tl-glass .ct { font-size: 13px; color: var(--mute); text-shadow: none; }
+.simple .tl-badge { border-radius: 8px; background: #d91110; box-shadow: none; font-weight: 700; }
+
+/* البطاقات: سطح واحد وحد رفيع */
+.simple .wk-card, .simple .service-card, .simple .service-card.featured, .simple .pr-card, .simple .testimonial-card, .simple .rq-card, .simple .fq-panel, .simple .fq-t, .simple .fq-i, .simple .bl-card, .simple .ac-side, .simple .rv-card { border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: none; }
+.simple .fq-panel::before { content: none; }
+.simple .wk-card:hover, .simple .service-card:hover, .simple .pr-step:hover .pr-card, .simple .testimonial-card:hover, .simple .bl-card:hover { border-color: var(--rt); box-shadow: none; transform: none; }
+.simple .wk-cap, .simple .service-name, .simple .pr-card .step-title, .simple .bl-ct, .simple .ac-title, .simple .fq-pq { font-weight: 700; color: var(--ink); }
+.simple .wk-cap, .simple .service-name, .simple .pr-card .step-title { font-size: 19px; }
+.simple .wk-desc, .simple .service-desc, .simple .service-features li, .simple .pr-card .step-desc, .simple .bl-cd, .simple .ac-desc, .simple .fq-pa, .simple .fq-a { font-size: 16px; font-weight: 400; line-height: 1.75; color: var(--mute); opacity: 1; }
+.simple .service-features li { font-size: 15px; }
+.simple .wk-badge { padding: 0; border: 0; font-size: 15px; font-weight: 700; color: var(--rt); }
+.simple .service-icon, .simple .service-card:hover .service-icon { background: var(--tint); box-shadow: none; transform: none; border-radius: 12px; }
+.simple .service-link { color: var(--rt); font-weight: 700; }
+.simple .testimonial-text { font-size: 16px; font-weight: 400; line-height: 1.85; color: var(--ink); }
+.simple .fq-t.on, .simple .fq-i[open] { border-color: var(--rt); background: var(--tint); }
+.simple .rv-rp { background: var(--soft); }
+.simple .fq-n { font-size: 20px; font-weight: 700; color: var(--rt); }
+
+/* الخطوات */
+.simple .pr-line { border-top: 1px solid var(--line); }
+.simple .pr-ico, .simple .pr-step:hover .pr-ico { border-radius: 16px; background: #d91110; box-shadow: none; transform: translateX(-50%); }
+.simple .pr-ico b { font-weight: 700; }
+
+/* المدونة: غلاف هادئ بدل التدرج */
+.simple .bl-cov { background: var(--tint); }
+.simple .bl-cov > span { padding: 0; border: 0; background: none; font-size: 18px; font-weight: 700; color: var(--rt); }
+
+/* النماذج */
+.simple .cm-name, .simple .cm-text { border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); font-size: 16px; }
+
+/* الدعوة الأخيرة */
+.simple .cta-orb { display: none; }
+.simple .cta-box { padding: 60px 32px; border: 0; border-radius: 20px; background: #17171c; box-shadow: none; }
+.simple .cta-box::before, .simple .cta-box::after { content: none; }
+.simple .cta-title { font-size: clamp(27px, 3.6vw, 42px); font-weight: 700; color: #fff; }
+.simple .cta-subtitle { font-size: 17px; font-weight: 400; }
+.simple .cta-box .btn-outline { background: none; border-color: rgba(255, 255, 255, .4); color: #fff; }
+
+.simple .wk-stack { margin-bottom: 36px; }
+@media (min-width: 769px) { .simple .tl-row + .tl-row { margin-top: -150px; } }
+
+@media (max-width: 768px) {
+  .simple section:not(#home):not(#stats) { padding-block: 48px; }
+  .simple .tl-row + .tl-row { margin-top: 20px; }
+  .simple .tl-glass .ct { display: inline-flex; }
+  .simple .strip-num { font-size: 27px; }
+  .simple .wk-card, .simple .service-card { padding: 22px 18px; }
+}
