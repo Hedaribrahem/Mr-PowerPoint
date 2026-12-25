@@ -90,7 +90,7 @@
   }
 
   /* ───── sitemap: نحذف روابط /template/ القديمة ونضيف الحالية (ونحافظ على lastmod الموجود لما لم يتغيّر) ───── */
-  function sitemap(xml, list, today) {
+  function sitemap(xml, list, today, dates) {
     xml = String(xml || '');
     var old = {};
     xml.replace(/<url>\s*<loc>([^<]*\/template\/[^<]*)<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g, function (m, l, d) { old[l] = d; return m; });
@@ -98,7 +98,7 @@
     var add = '';
     mains(list).forEach(function (t) {
       var u = url(t);
-      add += '\n  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + (old[u] || today) + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>';
+      add += '\n  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + (old[u] || (dates && dates[u]) || today) + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>';
     });
     return xml.replace('</urlset>', add + '\n</urlset>');
   }
