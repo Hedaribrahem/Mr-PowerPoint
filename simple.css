@@ -330,3 +330,17 @@ html[dir="rtl"] .simple .dlm-rt .rt-s { background-image: linear-gradient(270deg
 .simple #blog .bl-row > .bl-card { flex: 0 0 300px; cursor: inherit; }
 .simple #blog .bl-cov { min-height: 76px; }
 @media (max-width: 640px) { .simple #blog .bl-row > .bl-card { flex-basis: 78%; } }
+
+/* صور المقالات + بحث المدونة */
+.bl-fig { margin: 24px 0 28px; }
+.bl-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; background: #f4f4f7; }
+.bl-fig figcaption { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--mute); text-align: center; }
+.bl-find { display: block; max-width: 520px; margin-bottom: 16px; }
+.bl-find[hidden], #blMore[hidden], #blNone[hidden] { display: none; }
+.inner .bl-find .tpl-q { padding-inline-start: 16px; }
+#blMore { cursor: pointer; font: inherit; font-weight: 700; padding: 12px 28px; }
+@media (max-width: 640px) {
+  .bl-fig { margin-inline: -12px; }
+  .inner #blGrid { flex-direction: column; overflow: visible; margin-inline: 0; padding: 0; }
+  .inner #blGrid > .bl-card { flex: none; }
+}

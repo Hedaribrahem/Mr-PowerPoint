@@ -3,7 +3,8 @@
    - blog.html (قائمة المقالات)
    - تحديث sitemap.xml
    صيغة كتابة المقال (بسيطة): فقرات تفصلها سطر فارغ، ## عنوان، ### عنوان فرعي، - للقوائم، 1. للقوائم المرقمة،
-   > لمربع نصيحة، **غامق**، [نص الرابط](https://...) أو [نص](templates.html) */
+   > لمربع نصيحة، **غامق**، [نص الرابط](https://...) أو [نص](templates.html)،
+   ![وصف الصورة](image/blog/name.webp) في سطر وحدها لصورة مع وصفها. أول صورة تُستخدم عند مشاركة المقال */
 (function (root) {
   var SITE = 'https://mr-powerpoint.com/';
   var WA = '963935919037';
@@ -14,6 +15,7 @@
   /* ───── تحويل الصيغة المبسطة إلى HTML (يُهرَّب النص أولاً فلا يمكن حقن HTML) ───── */
   function inline(t) {
     t = esc(t);
+    t = t.replace(/\d[\d.]*(?:px)? × \d[\d.]*(?:px)?/g, '<bdi dir="ltr">$&</bdi>'); // المقاسات: العرض أولاً
     t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|[A-Za-z0-9_\/.-]+(?:#[\w-]+)?)\)/g, function (m, a, u) {
       var ext = /^https?:/.test(u);
@@ -21,6 +23,8 @@
     });
     return t;
   }
+  var IMG = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+|image\/[A-Za-z0-9_\/.-]+)\)$/;
+  function firstImg(a) { var m = String(a.body || '').match(/^!\[[^\]]*\]\((https:\/\/[^)\s]+|image\/[A-Za-z0-9_\/.-]+)\)\s*$/m); return m ? (/^https:/.test(m[1]) ? m[1] : SITE + m[1]) : ''; }
   function md(src) {
     var lines = String(src || '').replace(/\r/g, '').split('\n'), out = [], i = 0;
     function flushPara(buf) { if (buf.length) out.push('<p>' + inline(buf.join(' ')) + '</p>'); }
@@ -29,15 +33,19 @@
       var l = lines[i].trim(), m;
       if (!l) { flushPara(para); para = []; i++; continue; }
       if ((m = l.match(/^(#{2,3})\s+(.+)$/))) { flushPara(para); para = []; out.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'); i++; continue; }
+      if ((m = l.match(IMG))) {
+        flushPara(para); para = [];
+        out.push('<figure class="bl-fig"><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" width="1200" height="675" loading="lazy" decoding="async" /><figcaption>' + esc(m[1]) + '</figcaption></figure>'); i++; continue;
+      }
       if (/^[-*]\s+/.test(l)) {
         flushPara(para); para = []; var items = [];
         while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) { items.push('<li>' + inline(lines[i].trim().replace(/^[-*]\s+/, '')) + '</li>'); i++; }
         out.push('<ul>' + items.join('') + '</ul>'); continue;
       }
       if (/^\d+[.)]\s+/.test(l)) {
-        flushPara(para); para = []; var its = [];
+        flushPara(para); para = []; var its = [], n0 = parseInt(l, 10);
         while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) { its.push('<li>' + inline(lines[i].trim().replace(/^\d+[.)]\s+/, '')) + '</li>'); i++; }
-        out.push('<ol>' + its.join('') + '</ol>'); continue;
+        out.push('<ol' + (n0 > 1 ? ' start="' + n0 + '"' : '') + '>' + its.join('') + '</ol>'); continue;
       }
       if (/^>\s?/.test(l)) {
         flushPara(para); para = []; var q = [];
@@ -50,7 +58,7 @@
     return out.join('\n');
   }
 
-  function words(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
+  function words(s) { return String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').trim().split(/\s+/).filter(Boolean).length; }
   function readMin(a) { return Math.max(1, Math.ceil(words(a.body) / 180)); }
   function fmtDate(d) { var m = String(d || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
   function hue(s) { var h = 0; String(s || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 360; }); return h; }
@@ -88,12 +96,19 @@
     '        <a href="https://wa.me/' + WA + '" target="_blank" class="nav-cta" data-translate="nav_cta">تواصل معنا</a>\n      </div>\n    </nav>\n';
   var FOOT = '    <script src="main.js"></script>\n    <script src="scrollbar.js"></script>\n  </body>\n</html>\n';
 
+  /* 3 مقالات ذات صلة: من التصنيف نفسه أولاً، بدءاً مما يلي المقال في القائمة (لتتوزع الروابط على كل المقالات) */
+  function related(a, list) {
+    var P = pub(list), i = P.map(function (x) { return x.slug; }).indexOf(a.slug);
+    var R = P.slice(i + 1).concat(P.slice(0, Math.max(0, i)));
+    return R.filter(function (x) { return x.cat === a.cat; }).concat(R.filter(function (x) { return x.cat !== a.cat; })).slice(0, 3);
+  }
+
   /* ───── صفحة مقال ───── */
   function articleHtml(a, list) {
-    var u = url(a), others = pub(list).filter(function (x) { return x.slug !== a.slug; }).slice(0, 3);
+    var u = url(a), others = related(a, list), img = firstImg(a);
     var ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'BlogPosting', '@id': u + '#article', mainEntityOfPage: u, headline: a.title, description: a.desc, inLanguage: 'ar',
-        datePublished: a.date, dateModified: a.date, image: SITE + 'image/og-cover.jpg',
+        datePublished: a.date, dateModified: a.date, image: img || SITE + 'image/og-cover.jpg',
         author: { '@type': 'Organization', name: 'Mr PowerPoint', url: SITE }, publisher: { '@id': SITE + '#org' } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE },
@@ -101,7 +116,7 @@
         { '@type': 'ListItem', position: 3, name: a.title, item: u } ] }
     ] };
     var share = 'https://wa.me/?text=' + encodeURIComponent(a.title + '\n' + u);
-    return head({ title: a.title + ' | Mr PowerPoint', desc: a.desc, url: u, type: 'article', published: a.date, ld: ld, base: true }) + NAV +
+    return head({ title: a.title + ' | Mr PowerPoint', desc: a.desc, url: u, type: 'article', published: a.date, ld: ld, base: true, image: img }) + NAV +
       '    <main class="bl-main">\n      <article class="bl-art">\n' +
       '        <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="blog.html">المدونة</a></div>\n' +
       '        <header class="bl-head"><span class="bl-tag">' + esc(a.cat) + '</span><h1>' + esc(a.title) + '</h1><p class="bl-meta">' + esc(fmtDate(a.date)) + ' · ' + readMin(a) + ' دقائق قراءة</p></header>\n' +
@@ -112,6 +127,27 @@
       (others.length ? '      <section class="bl-more"><h2>مقالات أخرى</h2><div class="bl-grid">' + others.map(card).join('') + '</div></section>\n' : '') +
       '      <p class="bl-back"><a class="btn-outline" href="blog.html">كل المقالات</a></p>\n    </main>\n' + FOOT;
   }
+
+  /* بحث وتصنيف وعرض 12 مقالاً في كل مرة. كل الروابط موجودة في الصفحة أصلاً (لمحركات البحث ولمن عطّل JavaScript) */
+  var LISTJS = [
+    '      (function () {',
+    '        var box = document.getElementById("blChips"), q = document.getElementById("blQ"), more = document.getElementById("blMore"), none = document.getElementById("blNone");',
+    '        var cards = [].slice.call(document.querySelectorAll("#blGrid .bl-card")), cat = "", max = 12;',
+    '        function norm(s) { return s.toLowerCase().replace(/[\\u064B-\\u0652\\u0640]/g, "").replace(/[\\u0623\\u0625\\u0622]/g, "\\u0627").replace(/\\u0629/g, "\\u0647").replace(/\\u0649/g, "\\u064A"); }',
+    '        var txt = cards.map(function (c) { return norm(c.textContent); });',
+    '        function draw() {',
+    '          var w = norm(q.value).split(/\\s+/).filter(Boolean), n = 0;',
+    '          cards.forEach(function (c, i) { var ok = (!cat || c.dataset.cat === cat) && w.every(function (x) { return txt[i].indexOf(x) >= 0; }); if (ok) n++; c.hidden = !ok || n > max; });',
+    '          more.hidden = n <= max; none.hidden = n > 0;',
+    '        }',
+    '        if (box) box.addEventListener("click", function (e) {',
+    '          var b = e.target.closest(".bl-chip"); if (!b) return;',
+    '          [].forEach.call(box.children, function (x) { x.classList.toggle("on", x === b); }); cat = b.dataset.c; max = 12; draw();',
+    '        });',
+    '        q.addEventListener("input", function () { max = 12; draw(); });',
+    '        more.addEventListener("click", function () { max += 12; draw(); });',
+    '        q.parentNode.hidden = false; draw();',
+    '      })();', ''].join('\n');
 
   /* ───── صفحة قائمة المدونة ───── */
   function indexHtml(list) {
@@ -126,10 +162,11 @@
     return head({ title: 'مدونة تصميم العروض التقديمية | Mr PowerPoint', desc: desc, url: u, type: 'website', ld: ld, base: false }) + NAV +
       '    <main class="bl-main">\n      <div class="section-header" style="margin-bottom: 24px; text-align: start;"><div><div class="section-label">المدونة</div>' +
       '<h1 class="section-title" style="margin-top: 12px;">مقالات عن تصميم العروض التقديمية</h1><p class="section-subtitle" style="margin-top: 8px;">نصائح عملية تساعدك على تقديم عرض أوضح وأقوى</p></div></div>\n' +
+      '      <label class="bl-find" hidden><input type="search" id="blQ" class="tpl-q" placeholder="ابحث في المقالات… مثال: تحويل PDF" aria-label="ابحث في المقالات" /></label>\n' +
       (cats.length > 1 ? '      <div class="bl-chips" id="blChips"><button type="button" class="bl-chip on" data-c="">الكل</button>' + cats.map(function (c) { return '<button type="button" class="bl-chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>\n' : '') +
-      '      <div class="bl-grid" id="blGrid">' + (P.map(card).join('') || '<p class="bl-empty">لا توجد مقالات بعد.</p>') + '</div>\n' +
+      '      <div class="bl-grid" id="blGrid">' + (P.map(card).join('') || '<p class="bl-empty">لا توجد مقالات بعد.</p>') + '</div>\n      <p class="bl-empty" id="blNone" hidden>لا توجد نتائج. جرّب كلمة أخرى.</p>\n      <p class="bl-back"><button type="button" class="btn-outline" id="blMore" hidden>عرض المزيد</button></p>\n' +
       '      <p class="bl-back"><a class="btn-outline" href="index.html">العودة إلى الرئيسية</a></p>\n    </main>\n' +
-      '    <script>\n      (function () {\n        var box = document.getElementById("blChips"); if (!box) return;\n        box.addEventListener("click", function (e) {\n          var b = e.target.closest(".bl-chip"); if (!b) return;\n          [].forEach.call(box.children, function (x) { x.classList.toggle("on", x === b); });\n          [].forEach.call(document.querySelectorAll("#blGrid .bl-card"), function (c) { c.hidden = !!b.dataset.c && c.dataset.cat !== b.dataset.c; });\n        });\n      })();\n    </script>\n' + FOOT;
+      '    <script>\n' + LISTJS + '    </script>\n' + FOOT;
   }
 
   /* ───── تحديث sitemap.xml: نحذف روابط المدونة القديمة ونضيف الحالية ───── */
