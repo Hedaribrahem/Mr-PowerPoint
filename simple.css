@@ -107,10 +107,26 @@ body.simple.light-mode { --ink: #17171c; --mute: #5b5b67; --line: #e6e6eb; --car
 .simple .rv-rp { background: var(--soft); }
 .simple .fq-n { font-size: 20px; font-weight: 700; color: var(--rt); }
 
-/* الخطوات */
-.simple .pr-line { border-top: 1px solid var(--line); }
-.simple .pr-ico, .simple .pr-step:hover .pr-ico { border-radius: 16px; background: #d91110; box-shadow: none; transform: translateX(-50%); }
-.simple .pr-ico b { font-weight: 700; }
+/* الخطوات: صف واحد قليل الارتفاع، رقم وعنوان وسطر شرح، بلا بطاقات ولا أيقونات */
+.simple section#process:not(#home):not(#stats) { padding-block: 32px; }
+.simple #process > div:first-child { margin-bottom: 24px !important; }
+.simple .pr { max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; }
+.simple .pr-line, .simple .pr-ico svg { display: none; }
+.simple .pr-step { display: flex; align-items: flex-start; gap: 12px; padding: 0; }
+.simple .pr-ico, .simple .pr-step:hover .pr-ico { position: static; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tint); box-shadow: none; transform: none; }
+.simple .pr-ico b { position: static; width: auto; height: auto; border: 0; background: none; font-size: 17px; font-weight: 700; color: var(--rt); }
+.simple .pr-card, .simple .pr-step:hover .pr-card { flex: 1; min-width: 0; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: start; transform: none; }
+.simple .pr-card .step-title { margin: 0 0 2px; padding-top: 4px; font-size: 18px; line-height: 1.45; }
+.simple .pr-card .step-desc { margin: 0; font-size: 15px; line-height: 1.65; }
+@media (max-width: 900px) { .simple .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .simple .pr { gap: 18px 14px; }
+  .simple .pr-step { gap: 8px; }
+  .simple .pr-ico, .simple .pr-step:hover .pr-ico { width: 28px; height: 28px; }
+  .simple .pr-ico b { font-size: 15px; }
+  .simple .pr-card .step-title { padding-top: 2px; font-size: 16px; }
+  .simple .pr-card .step-desc { font-size: 14px; }
+}
 
 /* المدونة: غلاف هادئ بدل التدرج */
 .simple .bl-cov { background: var(--tint); }
