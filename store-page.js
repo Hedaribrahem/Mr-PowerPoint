@@ -68,44 +68,88 @@
 (function () {
   var main = document.querySelector('.st'); if (!main) return;
   var $ = function (i) { return document.getElementById(i); };
-  var dir = main.getAttribute('data-dir'), rail = $('stRail'), big = $('stMain'), no = $('stNo');
-  var ths = [].slice.call(rail.children), cols = [].slice.call($('stColors').children), cur = 0, col = 0;
+  var dir = main.getAttribute('data-dir'), rail = $('stRail'), big = $('stMain'), no = $('stNo'), hero = $('cx'), zoom = $('cxZoom');
+  var ths = [].slice.call(rail.children), cols = [].slice.call($('stColors').children), cur = 0, col = 0, req = 0;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function src(c, i) { return dir + c + '-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
 
+  /* الشريحة الجديدة تُحمّل أولاً ثم تتلاشى فوق السابقة، فلا يظهر فراغ */
+  function paint() {
+    var s = src(col, cur), n = ++req, p = new Image();
+    p.onload = function () {
+      if (n !== req) return;
+      if (!calm) {
+        var o = big.cloneNode(); o.removeAttribute('id'); o.alt = ''; o.className = 'cx-old';
+        [].forEach.call(big.parentNode.querySelectorAll('.cx-old'), function (x) { x.remove(); });
+        big.after(o); requestAnimationFrame(function () { requestAnimationFrame(function () { o.style.opacity = 0; }); });
+        setTimeout(function () { o.remove(); }, 700);
+      }
+      big.src = s;
+    };
+    p.src = s;
+    $('cxZi').src = s; no.textContent = (cur + 1) + ' من ' + ths.length;
+  }
   function pick(i) {
     cur = (i + ths.length) % ths.length;
     ths.forEach(function (b, k) {
       b.classList.toggle('on', k === cur);
       if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-    big.src = src(col, cur);
-    no.textContent = 'معاينة ' + (cur + 1) + ' من ' + ths.length;
-    var a = rail.getBoundingClientRect(), b = ths[cur].getBoundingClientRect();
-    rail.scrollBy((b.left + b.width / 2) - (a.left + a.width / 2), (b.top + b.height / 2) - (a.top + a.height / 2));
+    paint();
+    if (rail.scrollWidth > rail.clientWidth) { var a = rail.getBoundingClientRect(), b = ths[cur].getBoundingClientRect(); rail.scrollBy({ left: (b.left + b.width / 2) - (a.left + a.width / 2), behavior: calm ? 'auto' : 'smooth' }); }
   }
   function color(c) {
     col = c;
     cols.forEach(function (b, k) { b.setAttribute('aria-pressed', k === c ? 'true' : 'false'); });
-    ths.forEach(function (b, k) { b.querySelector('img').src = src(c, k); });
-    big.src = src(c, cur);
+    ths.forEach(function (b, k) { b.firstChild.src = src(c, k); });
+    $('cxCn').textContent = cols[c].getAttribute('aria-label');
+    paint();
   }
 
-  rail.addEventListener('click', function (e) { var b = e.target.closest('.pw-th'); if (b) pick(ths.indexOf(b)); });
+  /* تقليب تلقائي هادئ: يتوقف عند وضع الماوس أو الخروج من الشاشة، وينتهي عند أول اختيار من الزائر */
+  var auto = !calm, hold = false, seen = true;
+  function stop() { auto = false; hero.classList.remove('auto'); }
+  hero.classList.toggle('auto', auto);
+  setInterval(function () { if (auto && !hold && seen && !document.hidden && !zoom.open) pick(cur + 1); }, 4500);
+  hero.addEventListener('mouseenter', function () { hold = true; });
+  hero.addEventListener('mouseleave', function () { hold = false; });
+  hero.addEventListener('focusin', function () { hold = true; });
+  hero.addEventListener('focusout', function () { hold = false; });
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; }, { threshold: .3 }).observe(big.parentNode);
+
+  rail.addEventListener('click', function (e) { var b = e.target.closest('.cx-th'); if (b) { stop(); pick(ths.indexOf(b)); } });
   rail.addEventListener('keydown', function (e) {
-    var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d) return;
-    e.preventDefault(); pick(cur + d); ths[cur].focus({ preventScroll: true });
+    var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (!d) return;
+    e.preventDefault(); stop(); pick(cur + d); ths[cur].focus({ preventScroll: true });
   });
   cols.forEach(function (b, k) {
-    b.addEventListener('click', function () { color(k); });
+    b.addEventListener('click', function () { stop(); color(k); });
     b.addEventListener('pointerenter', function () { new Image().src = src(k, cur); });
   });
-  var sx = null, st = big.parentNode;
-  st.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  st.addEventListener('touchend', function (e) {
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx; sx = null;
-    if (Math.abs(dx) > 50) pick(cur + (dx > 0 ? 1 : -1));
-  }, { passive: true });
+  function swipe(el) {
+    var sx = null;
+    el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) { stop(); pick(cur + (dx > 0 ? 1 : -1)); }
+    }, { passive: true });
+  }
+  swipe(big.parentNode); swipe(zoom);
+
+  /* تكبير الشريحة كاملة */
+  $('cxOpen').addEventListener('click', function () { stop(); $('cxZi').src = src(col, cur); if (zoom.showModal) zoom.showModal(); });
+  zoom.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (e.target === zoom || (b && b.getAttribute('data-d') === '0')) zoom.close(); else if (b) pick(cur + +b.getAttribute('data-d'));
+  });
+  zoom.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { e.preventDefault(); pick(cur + d); } });
+
+  /* زر التشغيل ينزل إلى فيديو الحركة ويشغّله */
+  $('cxPlay').addEventListener('click', function () {
+    var v = main.querySelector('.st-v video'); stop();
+    v.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
 
   /* التقييم والتعليقات: المفتاح نفسه المستعمل في بطاقات الرئيسية */
   var key = 't_store_' + main.getAttribute('data-dir').split('/')[1], nm = main.querySelector('.st-name').textContent;

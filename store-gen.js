@@ -47,9 +47,9 @@ function card(t, eager) {
     `<span class="st-cs"><span class="st-cp" dir="ltr">$${t.price}</span><span class="st-pal" title="${t.colors.length} ألوان جاهزة">${t.colors.map((c) => `<i style="background:#${c[1][0]}"></i>`).join('')}</span></span></a>`;
 }
 function related(t) {
-  const score = (x) => x.tags.filter((g) => t.tags.includes(g)).length;
+  const score = (x) => (x.shelf === t.shelf ? 10 : 0) + x.tags.filter((g) => t.tags.includes(g)).length;
   const i = S.indexOf(t), dist = (x) => (S.indexOf(x) - i + S.length) % S.length;
-  return S.filter((x) => x !== t).sort((a, b) => score(b) - score(a) || dist(a) - dist(b)).slice(0, 3);
+  return S.filter((x) => x !== t).sort((a, b) => score(b) - score(a) || dist(a) - dist(b)).slice(0, 8);
 }
 
 function page(t) {
@@ -61,38 +61,37 @@ function page(t) {
     crumb([['الرئيسية', B.SITE], ['المتجر', B.SITE + 'store.html'], [t.name, url]])] };
   const tall = t.size[1] > t.size[0];
   const thumbs = Array.from({ length: SHOWN }, (_, i) =>
-    `<button type="button" class="pw-th${i ? '"' : ' on" aria-current="true"'} aria-label="الشريحة ${i + 1}"><span>${i + 1}</span><img ${i > 5 ? 'loading="lazy" ' : ''}decoding="async" width="${t.size[0]}" height="${t.size[1]}" src="${dir}0-${pad(i + 1)}.webp" alt="" /></button>`).join('');
+    `<button type="button" class="cx-th${i ? '"' : ' on" aria-current="true"'} aria-label="الشريحة ${i + 1}"><img ${i > 5 ? 'loading="lazy" ' : ''}decoding="async" width="${t.size[0]}" height="${t.size[1]}" src="${dir}0-${pad(i + 1)}.webp" alt="" /></button>`).join('');
   const colors = t.colors.map((c, i) =>
-    `<button type="button" class="st-c" aria-pressed="${!i}"><span class="st-sw" aria-hidden="true">${c[1].map((h) => `<i style="background:#${h}"></i>`).join('')}</span><span>${esc(c[0])}</span></button>`).join('');
+    `<button type="button" class="cx-c" aria-pressed="${!i}" aria-label="${esc(c[0])}" title="${esc(c[0])}">${c[1].map((h) => `<i style="background:#${h}"></i>`).join('')}</button>`).join('');
+  const shelf = SHELVES.find((s) => s.id === t.shelf);
   const buy = (id) => `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ القالب بـ ${t.price} دولارات</a>`;
   const video = (f, poster, s, d) => `<figure class="st-v"><video controls preload="none" playsinline poster="${dir}${poster}" src="${dir}${f}" aria-label="${s}"></video><figcaption><b>${s}</b><span>${d}</span></figcaption></figure>`;
 
   return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img }) + NAV + `
     <main class="bl-main tp-main st${tall ? ' st-tall' : ''}" data-dir="${dir}" lang="ar" dir="rtl">
-      <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="store.html">المتجر</a><span>/</span><span>${esc(t.name)}</span></div>
-      <div class="tp-grid">
-        <div class="st-view">
-          <div class="tp-media pw"><div class="pw-bar"><i></i><i></i><i></i><span class="pw-file">${esc(t.name)}</span></div>
-            <div class="pw-body"><div class="pw-rail" id="stRail">${thumbs}</div>
-              <figure class="pw-stage"><img id="stMain" src="${dir}0-01.webp" alt="${esc(full)}" width="${t.size[0]}" height="${t.size[1]}" fetchpriority="high" decoding="async" /></figure></div>
-            <div class="pw-foot"><span id="stNo" aria-live="polite">معاينة 1 من ${SHOWN}</span><span>القالب الكامل ${t.slides} شريحة</span></div></div>
-          <div class="st-colors"><b>جرّب الألوان</b><div class="st-cl" id="stColors">${colors}</div></div>
+      <div class="cx" id="cx">
+        <div class="cx-in">
+          <figure class="cx-stage"><img id="stMain" src="${dir}0-01.webp" alt="${esc(full)}" width="${t.size[0]}" height="${t.size[1]}" fetchpriority="high" decoding="async" /><button type="button" class="cx-open" id="cxOpen" aria-label="كبّر الشريحة"></button></figure>
+          <div class="cx-side">
+            <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="store.html">المتجر</a><span>/</span><a href="store.html#${shelf.id}">${shelf.n}</a></div>
+            <h1><span class="st-name">${esc(t.name)}</span><span class="st-title">${esc(t.title)}</span></h1>
+            <ul class="cx-meta"><li>${t.slides} شريحة</li><li>${t.colors.length} ألوان</li><li>حركة مورف</li></ul>
+            <p class="cx-lead">${esc(t.lead)}</p>
+            <div class="cx-cols"><div id="stColors" role="group" aria-label="جرّب الألوان">${colors}</div><span id="cxCn" aria-live="polite">${esc(t.colors[0][0])}</span></div>
+            <div class="cx-buy">${buy(' id="stBuy"')}<button type="button" class="cx-play" id="cxPlay" aria-label="شاهد القالب يتحرك" title="شاهد القالب يتحرك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+            <p class="cx-note">نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%. الدفع والتحميل عبر بيكاليكا' : ''}</p>
+            <div class="tp-rt" id="stRt"></div>
+          </div>
         </div>
-        <div class="tp-side st-side">
-          <h1><span class="st-name">${esc(t.name)}</span><span class="st-title">${esc(t.title)}</span></h1>
-          <p class="tp-desc">${esc(t.lead)}</p>
-          <div class="tp-line"><div class="tp-rt" id="stRt"></div></div>
-          ${list(t.gets, 'st-gets')}
-          <p class="st-price"><b dir="ltr">$${t.price}</b><span>نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%' : ''}</span></p>
-          ${buy(' id="stBuy"')}
-          ${t.buy ? '<p class="st-req">الدفع والتحميل عبر بيكاليكا، بالبطاقة أو PayPal.</p>' : ''}
-        </div>
+        <div class="cx-strip" id="stRail" role="group" aria-label="شرائح القالب">${thumbs}</div>
       </div>
+      <dialog class="cx-zoom" id="cxZoom" aria-label="معاينة الشريحة"><img id="cxZi" alt="" /><div><button type="button" data-d="-1">السابقة</button><span id="stNo">1 من ${SHOWN}</span><button type="button" data-d="1">التالية</button><button type="button" data-d="0">إغلاق</button></div></dialog>
       <section class="st-sec"><h2>شاهده يتحرك</h2><div class="st-vs">
         ${video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها')}
         ${video('colors.mp4', 'colors.webp', 'تغيير ألوان العرض كله', 'من داخل بوربوينت، في أقل من دقيقة')}
       </div></section>
-      <section class="st-sec st-two"><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
+      <section class="st-sec st-two st-three"><div><h2>ماذا يصلك؟</h2>${list(t.gets, 'st-list')}</div><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
       <section class="st-sec st-faq"><h2>قبل أن تشتري</h2>
         <details><summary>هل يعمل على إصدار بوربوينت عندي؟</summary><p>يحتاج ${esc(t.needs)}</p></details>
         <details><summary>كيف أضع ألوان جهتي؟</summary><p>من تبويب «تصميم»، ثم «متغيرات»، ثم «ألوان». اختر مجموعة جاهزة أو أدخل ألوانك، فيتغيّر العرض كله.</p></details>
@@ -100,7 +99,7 @@ function page(t) {
         ${t.note ? `<details><summary>هل المحتوى جاهز للعرض؟</summary><p>${esc(t.note)}</p></details>` : ''}
       </section>
       <section class="st-sec tp-cm" id="stCm" aria-label="تعليقات"></section>
-      <section class="st-sec"><h2>قوالب قريبة منه</h2><div class="st-grid">${related(t).map((x) => card(x)).join('')}</div></section>
+      <section class="st-sec"><div class="st-sh"><h2>قوالب قريبة منه</h2><a class="st-all" href="store.html#${shelf.id}">شاهد الكل</a></div><div class="st-reel">${related(t).map((x) => card(x)).join('')}</div></section>
       <div class="st-bar" id="stBar"><span><b dir="ltr">$${t.price}</b><span>${esc(t.name)}</span></span>${buy('')}</div>
       ${t.buy ? '' : SOON}
     </main>

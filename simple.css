@@ -357,27 +357,71 @@ html[dir="rtl"] .simple .dlm-rt .rt-s { background-image: linear-gradient(270deg
 }
 
 /* ═════════ صفحة قالب المتجر (store/*.html) ═════════ */
-.st .tp-grid { gap: 32px; }
-.st-view, .st-view > * { min-width: 0; }
-.st-colors { margin-top: 18px; }
-.st-colors > b { display: block; margin-bottom: 10px; font-size: 17px; color: var(--ink); }
-.st-cl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.st-c { display: flex; flex-direction: column; gap: 7px; padding: 8px 8px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 600 15px Cairo, sans-serif; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
-.st-c:hover { border-color: var(--mute); }
-.st-c[aria-pressed="true"] { border-color: #e61312; box-shadow: 0 0 0 1px #e61312; }
-.st-c:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.st-sw { display: flex; width: 100%; height: 30px; border-radius: 6px; overflow: hidden; }
-.st-sw i { flex: 1; }
-.st-side { gap: 18px; }
-.st-side h1 { margin: 0; line-height: 1.3; }
+/* أعلى صفحة القالب: عمودان في عرض واحد مع بقية الصفحة. الشريحة وشرائحها في جهة، والنص بمحاذاتها */
+.simple.inner .st { max-width: 1440px; }
+.cx { position: relative; display: grid; grid-template-columns: minmax(330px, 1fr) minmax(0, min(64%, max(480px, calc((100vh - 230px) * 1.7778)))); grid-template-rows: auto 1fr; column-gap: clamp(28px, 4vw, 64px); margin: -100px calc(50% - 50vw) 0; padding: 97px max(20px, calc(50vw - 700px)) 0; }
+.cx-in { display: contents; }
+.cx-side { grid-area: 1 / 1 / 3 / 2; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.cx-side .bl-crumb { margin: 0 0 4px; font-size: 15px; }
+.cx-side h1 { margin: 0; line-height: 1.3; }
+.cx-stage { grid-area: 1 / 2; position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -34px rgba(0, 0, 0, .5); }
+.simple .cx-stage img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; object-fit: cover; border-radius: 0; box-shadow: none; }
+.cx-stage .cx-old { transition: opacity .6s ease; }
+.cx-open { position: absolute; inset: 0; width: 100%; border: 0; background: none; cursor: zoom-in; }
+.cx-open:focus-visible { outline: 3px solid #e61312; outline-offset: -4px; }
+.cx-meta { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; padding: 0; list-style: none; font-size: 16px; font-weight: 600; color: var(--ink); }
+.cx-meta li + li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-inline: 11px; border-radius: 50%; background: #e61312; vertical-align: middle; }
+.cx-lead { margin: 0; font-size: 17px; line-height: 1.8; color: var(--mute); }
+.cx-cols { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; width: 100%; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--mute); }
+.cx-cols > div { display: flex; gap: 8px; }
+.cx-c { display: flex; width: 44px; height: 44px; padding: 0; overflow: hidden; border: 3px solid var(--bg); border-radius: 50%; background: none; box-shadow: 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow .2s; }
+.cx-c i { flex: 1; }
+.cx-c:hover { box-shadow: 0 0 0 2px var(--mute); }
+.cx-c[aria-pressed="true"] { box-shadow: 0 0 0 2px #e61312; }
+.cx-c:focus-visible, .cx-play:focus-visible, .cx-th:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cx-buy { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 4px; }
+.simple .cx-buy .st-buy { flex: 1; min-width: 0; }
+.cx-play { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .2s, color .2s; }
+.cx-play:hover { border-color: var(--rt); color: var(--rt); }
+.cx-play svg { width: 24px; height: 24px; fill: currentColor; }
+.cx-note { margin: -6px 0 0; font-size: 15px; color: var(--mute); }
+.cx-strip { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-content: start; gap: 8px; padding-top: 16px; }
+.cx-th { position: relative; min-width: 0; padding: 0 0 9px; border: 0; background: none; cursor: pointer; }
+.simple .cx-th img { display: block; width: 100%; height: auto; max-width: none; aspect-ratio: 16 / 9; margin: 0; object-fit: cover; border-radius: 6px; opacity: .72; box-shadow: 0 0 0 1px var(--line); transition: opacity .25s; }
+.simple .cx-th:hover img, .simple .cx-th.on img { opacity: 1; }
+.cx-th::after { content: ""; position: absolute; bottom: 0; inset-inline: 0; height: 3px; border-radius: 3px; background: #e61312; transform: scaleX(0); transition: transform .3s; }
+.cx-th.on::after { transform: none; }
+.cx-zoom { width: min(1200px, 96vw); max-width: none; max-height: 96vh; margin: auto; padding: 0; border: 0; background: none; overflow: hidden; }
+.cx-zoom::backdrop { background: rgba(8, 8, 11, .88); }
+.simple .cx-zoom img { display: block; max-width: 100%; max-height: calc(96vh - 72px); width: auto; height: auto; margin: 0 auto; border-radius: 12px; }
+.cx-zoom div { display: flex; justify-content: center; align-items: center; gap: 10px; padding-top: 14px; color: #fff; font-size: 16px; }
+.cx-zoom span { min-width: 74px; text-align: center; }
+.cx-zoom button { min-height: 46px; padding: 6px 20px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 12px; background: rgba(255, 255, 255, .1); color: #fff; font: 600 16px Cairo, sans-serif; cursor: pointer; }
+.cx-zoom button:hover { background: rgba(255, 255, 255, .2); }
+.st-tall .cx-stage { background: none; box-shadow: none; }
+.simple .st-tall .cx-stage img { object-fit: contain; object-position: center; }
+.simple .st-tall .cx-th img { aspect-ratio: 1080 / 1528; }
+/* صف أفقي يُسحب: القوالب القريبة */
+.st-reel { display: flex; gap: 18px; margin-inline-end: calc(50% - 50vw); padding: 2px 0 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.st-reel .st-card { flex: none; width: 310px; scroll-snap-align: start; }
+.st-two.st-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+a.st-all { display: inline-flex; align-items: center; text-decoration: none; }
+@media (min-width: 901px) and (max-width: 1250px) { .cx { grid-template-columns: minmax(300px, 1fr) minmax(0, 61%); } .cx-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 900px) {
+  .cx { display: flex; flex-direction: column; padding: 85px 16px 10px; }
+  .cx-side { order: 2; align-self: stretch; gap: 12px; padding-top: 12px; }
+  .cx-side .bl-crumb { display: none; }
+  .cx-strip { order: 1; display: flex; gap: 10px; margin-inline: -16px; padding: 14px 16px 6px; overflow-x: auto; scrollbar-width: none; }
+  .cx-th { flex: none; width: 104px; }
+  .st-tall .cx-stage { aspect-ratio: 1; } .st-tall .cx-th { width: 64px; }
+  .st-reel { gap: 12px; margin-inline: -20px; padding-inline: 20px; } .st-reel .st-card { width: 272px; }
+}
 .st-name, .st-title { display: block; }
 .st-name { font-size: clamp(40px, 4.6vw, 58px); }
 .st-title { font-size: clamp(20px, 2vw, 24px); font-weight: 600; color: var(--mute); }
-.st-gets, .st-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-.st-gets li, .st-list li { position: relative; padding-inline-start: 30px; font-size: 17px; line-height: 1.6; color: var(--ink); }
-.st-gets li::before, .st-list li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .5em; width: 14px; height: 7px; border: solid var(--rt); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
-.st-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 0; font-size: 15px; color: var(--mute); }
-.st-price b { font-size: 40px; line-height: 1; font-weight: 700; color: var(--ink); }
+.st-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.st-list li { position: relative; padding-inline-start: 30px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.st-list li::before { content: ""; position: absolute; inset-inline-start: 3px; top: .5em; width: 14px; height: 7px; border: solid var(--rt); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
 .simple .st-buy { display: flex; justify-content: center; align-items: center; min-height: 54px; font-size: 18px; text-align: center; text-decoration: none; }
 .st-soon { width: min(420px, calc(100vw - 40px)); margin: auto; padding: 34px 28px 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); color: var(--ink); text-align: center; }
 .st-soon::backdrop { background: rgba(10, 10, 14, .6); }
@@ -399,11 +443,9 @@ html[dir="rtl"] .simple .dlm-rt .rt-s { background-image: linear-gradient(270deg
 .st-faq details p { margin: 0 0 18px; max-width: 70ch; font-size: 17px; line-height: 1.9; color: var(--mute); }
 .st-bar { display: none; }
 @media (max-width: 860px) {
-  .st-vs, .st-two { grid-template-columns: minmax(0, 1fr); }
+  .st-vs, .st-two, .st-two.st-three { grid-template-columns: minmax(0, 1fr); }
   .st { padding-bottom: 110px; }
   .simple.inner .st-sec:not(#home):not(#stats) { margin-top: 48px; }
-  .st-cl { display: flex; overflow-x: auto; margin-inline: -16px; padding: 3px 16px; scrollbar-width: none; }
-  .st-c { flex: none; width: 116px; }
   .st-bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
   .st-bar.on { transform: none; visibility: visible; }
   .st-bar > span { display: flex; align-items: baseline; gap: 8px; font-size: 15px; color: var(--mute); }
@@ -416,8 +458,7 @@ html[dir="rtl"] .simple .dlm-rt .rt-s { background-image: linear-gradient(270deg
 .st-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 32px; padding: 20px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .st-strip b { display: block; font-size: 20px; line-height: 1.6; }
 .st-strip span { font-size: 16px; line-height: 1.7; color: var(--mute); }
-.st-tall .pw-stage { aspect-ratio: 1; background: var(--soft); }
-.st-tall .pw-th img, .st-tall .st-v video { object-fit: contain; }
+.st-tall .st-v video { object-fit: contain; }
 @media (max-width: 560px) {
 }
 /* الرئيسية: صفّا المتجر المتحركان */
