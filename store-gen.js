@@ -7,8 +7,27 @@ const B = require('./blog-gen.js'), esc = B.esc;
 const w = {};
 new Function('window', fs.readFileSync(path.join(__dirname, 'store-data.js'), 'utf8'))(w);
 const S = w.STORE, SHOWN = 12;
-const TAGS = { teach: 'للمعلمين', uni: 'لطلاب الجامعات', work: 'للأعمال', health: 'للصحة', event: 'للمناسبات' };
 
+/* أقسام صفحة المتجر: كل قالب في قسم واحد. قالب جديد؟ أضف اسمه هنا، وإلا توقف المولّد برسالة */
+const GROUPS = [
+  { t: 'uni', n: 'طلاب الجامعات', s: [
+    { id: 'grad', n: 'التخرج والمناقشة', d: 'لمشروع التخرج ومناقشة الرسالة وتقرير التدريب', of: 'intilaqa tatweej dukkan oboor tahleeq' },
+    { id: 'research', n: 'الأبحاث العلمية', d: 'من خطة البحث إلى النتائج والمؤتمر', of: 'bosla minassa tabshoor khayt miadad muharrik balsam tatabo fihris adasa muallaqa' }] },
+  { t: 'teach', n: 'المعلمون', s: [
+    { id: 'lessons', n: 'الدروس والحصص', d: 'حصص تفاعلية للعلوم والرياضيات واللغة العربية', of: 'fudool jozaya burhan malaab yaraa' },
+    { id: 'training', n: 'ملفات المعلم والتدريب', d: 'ملف الإنجاز والورش والدورات والخطط الفردية', of: 'shawahid labina qabas ala-mahl' }] },
+  { t: 'work', n: 'الأعمال والإدارة', s: [
+    { id: 'plans', n: 'الخطط والتقارير', d: 'للخطة الاستراتيجية والتشغيلية وتقارير الأداء', of: 'tharwa hasad muashir rafia eeqa sada atheer' },
+    { id: 'company', n: 'الشركات والاستثمار', d: 'للملف التعريفي وعروض الأسعار والمستثمرين', of: 'sarh noqta meezan qeema ofoq ataa' },
+    { id: 'staff', n: 'الموظفون والسياسات', d: 'للتهيئة والأدلة والسلامة والأمن السيبراني', of: 'mahatta hisn yaqza miftah meethaq daffa' }] },
+  { t: '', n: 'مجالات أخرى', s: [
+    { id: 'medical', n: 'الصحة', d: 'للحالات السريرية والتوعية وجودة المستشفيات', of: 'wateen afiya jahiziya insat' },
+    { id: 'occasions', n: 'المناسبات', d: 'ليوم التأسيس ورمضان والعيد والحج', of: 'asala nafahat' }] }];
+const SHELVES = GROUPS.reduce((a, g) => a.concat(g.s), []);
+SHELVES.forEach((s) => { s.items = s.of.split(' ').map((x) => { const t = S.find((y) => y.slug === x); if (!t) throw new Error('الأقسام: لا يوجد قالب ' + x); if (t.shelf) throw new Error('الأقسام: مكرر ' + x); t.shelf = s.id; return t; }); });
+S.forEach((t) => { if (!t.shelf) throw new Error('الأقسام: أضف القالب ' + t.slug + ' إلى قسم في GROUPS'); });
+
+const count = (n) => n === 1 ? 'قالب واحد' : n === 2 ? 'قالبان' : n < 11 ? n + ' قوالب' : n + ' قالباً';
 const pad = (n) => String(n).padStart(2, '0');
 const sar = (p) => Math.round(p * 3.75);
 const list = (a, cls) => `<ul class="${cls}">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -21,9 +40,10 @@ const crumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.ma
 const SOON = `<dialog class="st-soon" id="stSoon" aria-labelledby="stSoonT"><h2 id="stSoonT">نقوم بتجهيز المتجر</h2><p>انتظرونا قريباً جداً.</p><form method="dialog"><button class="btn-primary">حسناً</button></form><a href="templates.html">حمّل قالباً مجانياً الآن</a></dialog>`;
 
 function card(t, eager) {
-  return `<a class="st-card" href="store/${t.slug}.html" data-tags="${t.tags.join(' ')}" data-q="${esc([t.name, t.title, t.cat, t.short].concat(t.uses).join(' '))}">` +
-    `<span class="st-ci"><img ${eager ? '' : 'loading="lazy" '}decoding="async" width="${t.size[0]}" height="${t.size[1]}" src="store/${t.slug}/0-01.webp" alt="${esc(t.title)}" /></span>` +
-    `<span class="st-ct"><b>${esc(t.name)}</b><span>${esc(t.title)}</span></span><span class="st-cp" dir="ltr">$${t.price}</span></a>`;
+  return `<a class="st-card" href="store/${t.slug}.html" data-s="${t.slug}" data-shelf="${t.shelf}" data-tags="${t.tags.join(' ')}" data-q="${esc([t.name, t.title, t.cat, t.short].concat(t.uses).join(' '))}">` +
+    `<span class="st-ci"><img ${eager ? '' : 'loading="lazy" '}decoding="async" width="640" height="360" src="store/${t.slug}/card.webp" alt="${esc(t.title)}" /><span class="st-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>` +
+    `<span class="st-ct"><b>${esc(t.cat)}</b><span>${esc(t.name)} · ${t.slides} شريحة</span><span class="st-rt" data-k="t_store_${t.slug}"></span></span>` +
+    `<span class="st-cs"><span class="st-cp" dir="ltr">$${t.price}</span><span class="st-pal" title="${t.colors.length} ألوان جاهزة">${t.colors.map((c) => `<i style="background:#${c[1][0]}"></i>`).join('')}</span></span></a>`;
 }
 function related(t) {
   const score = (x) => x.tags.filter((g) => t.tags.includes(g)).length;
@@ -68,7 +88,7 @@ function page(t) {
         </div>
       </div>
       <section class="st-sec"><h2>شاهده يتحرك</h2><div class="st-vs">
-        ${video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'مع موسيقى هادئة')}
+        ${video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها')}
         ${video('colors.mp4', 'colors.webp', 'تغيير ألوان العرض كله', 'من داخل بوربوينت، في أقل من دقيقة')}
       </div></section>
       <section class="st-sec st-two"><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
@@ -96,16 +116,39 @@ function index() {
     { '@type': 'ItemList', itemListElement: S.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.name}: ${t.title}`, url: `${B.SITE}store/${t.slug}.html` })) },
     crumb([['الرئيسية', B.SITE], ['المتجر', url]])] };
   const n = (g) => S.filter((t) => t.tags.includes(g)).length;
+  const item = (id, name, num, cls) => `<button type="button" class="${cls}" data-t="${id}" aria-pressed="${!id}"><span>${name}</span><small>${num}</small></button>`;
+  const wall = [0, 1, 2].map((k) => { const im = S.filter((t, i) => i % 3 === k).slice(0, 6).map((t) => `<img decoding="async" width="360" height="203" src="store/${t.slug}/cover.webp" alt="" />`).join(''); return `<div>${im}${im}</div>`; }).join('');
+  const shelf = (s, k) => `
+        <section class="st-shelf" id="sec-${s.id}" data-id="${s.id}" data-n="${esc(s.n)}">
+          <div class="st-sh"><div><h2>${s.n}</h2><p>${s.d}</p></div>${s.items.length > 3 ? `<button type="button" class="st-all" data-t="${s.id}">عرض الكل <small>${s.items.length}</small></button>` : ''}</div>
+          <div class="st-grid">${s.items.map((t) => card(t, k < 1)).join('')}</div>
+        </section>`;
   return head({ title: 'متجر الـ10 دولار: قوالب بوربوينت عربية احترافية | Mr PowerPoint', desc, url, type: 'website', ld, base: false }) + NAV + `
     <main class="bl-main tp-main st-shop" lang="ar" dir="rtl">
-      <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>المتجر</span></div>
-      <header class="st-hd"><h1>متجر الـ10 دولار للعروض الاحترافية</h1><p>${S.length} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. شاهد الشرائح وجرّب الألوان قبل أن تشتري.</p></header>
-      <div class="st-tools"><input class="tpl-q" id="stQ" type="search" placeholder="ابحث: تخرج، تقرير، درس..." aria-label="ابحث في المتجر" />
-        <div class="tpl-chips" id="stChips"><button type="button" class="tpl-chip" data-t="" aria-pressed="true">الكل <small>${S.length}</small></button>${Object.keys(TAGS).map((g) => `<button type="button" class="tpl-chip" data-t="${g}" aria-pressed="false">${TAGS[g]} <small>${n(g)}</small></button>`).join('')}</div></div>
-      <div class="st-grid" id="stGrid">${S.map((t, i) => card(t, i < 6)).join('')}</div>
-      <p class="st-none" id="stNone" role="status" hidden>لا يوجد قالب بهذه الكلمة. جرّب كلمة أقصر، أو <a href="index.html#request">اطلب تصميماً خاصاً</a>.</p>
+      <header class="st-hero">
+        <div class="st-ht">
+          <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>المتجر</span></div>
+          <h1>متجر الـ10 دولار للعروض الاحترافية</h1>
+          <p>${S.length} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. شاهد الشرائح وجرّب الألوان قبل أن تشتري.</p>
+          <form class="st-find" id="stFind" role="search"><input id="stQ" type="search" placeholder="ماذا تريد أن تقدّم؟" aria-label="ابحث في المتجر" autocomplete="off" /><button class="btn-primary">ابحث</button></form>
+          <div class="st-pop" id="stPop"><span>جرّب:</span>${['مشروع تخرج', 'خطة بحث', 'تقرير', 'ملف إنجاز', 'دراسة جدوى'].map((x) => `<button type="button">${x}</button>`).join('')}</div>
+        </div>
+        <div class="st-wall" aria-hidden="true">${wall}</div>
+      </header>
+      <ul class="st-facts"><li><b>أكثر من 20 شريحة</b><span>في كل قالب</span></li><li><b>5 ألوان جاهزة</b><span>يتغيّر العرض كله بنقرة</span></li><li><b>حركة كاملة</b><span>شاهدها بالفيديو</span></li><li><b>سعر واحد</b><span>10 دولار لأي قالب</span></li></ul>
+      <div class="st-lay" id="stLay">
+        <div class="st-nav" id="stNav" role="navigation" aria-label="أقسام المتجر">${item('', 'كل الأقسام', S.length, 'st-ni all')}${GROUPS.map((g) => `<div class="st-ng">${g.t ? item(g.t, g.n, n(g.t), 'st-ni top') : `<b>${g.n}</b>`}${g.s.map((s) => item(s.id, s.n, s.items.length, 'st-ni')).join('')}</div>`).join('')}</div>
+        <div class="st-main">
+          <div class="st-res" id="stRes" hidden><div><h2 id="stResT"></h2><p id="stResN" role="status"></p></div><button type="button" id="stBack">كل الأقسام</button></div>
+          <div class="st-shelves" id="stGrid">${SHELVES.map(shelf).join('')}
+          </div>
+          <p class="st-none" id="stNone" hidden>لم نجد قالباً بهذه الكلمة. جرّب كلمة أقصر، أو اطلب تصميماً خاصاً من آخر الصفحة.</p>
+        </div>
+      </div>
+      <aside class="st-end"><div><h2>لم تجد ما تريده؟</h2><p>نصمم لك عرضاً خاصاً بموضوعك وهويتك، أو ابدأ بقالب مجاني.</p></div><div><a class="btn-primary" href="index.html#request">اطلب تصميماً خاصاً</a><a class="btn-outline" href="templates.html">النماذج المجانية</a></div></aside>
     </main>
     <script src="rating-config.js"></script>
+    <script src="rating.js"></script>
     <script src="store-page.js"></script>
 ` + B.FOOT;
 }
