@@ -524,3 +524,7 @@ html[dir="rtl"] .st-track .tl-card { direction: rtl; }
 }
 @media (min-width: 1100px) { .strip-grid.has-live[data-n="6"], .strip-grid.has-live[data-n="7"] { max-width: 1200px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 12px; } }
 @media (max-width: 768px) { .strip-grid:not(.has-live) .strip-item:last-child { grid-column: 1 / -1; } }
+
+/* خط الموجة الفاصل أحمر في الوضعين (أول الموقع وأعلى الفوتر) */
+body.simple .hx-wave .edge, body.simple .ft-wave .edge { stroke: #d91110; stroke-width: 2px; }
+body.simple:not(.light-mode) .hx-wave .edge, body.simple:not(.light-mode) .ft-wave .edge { stroke: #e61312; }
