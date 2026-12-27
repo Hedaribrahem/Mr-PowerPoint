@@ -11,10 +11,11 @@ const S = w.STORE, SHOWN = 12;
 /* أقسام صفحة المتجر: كل قالب في قسم واحد. قالب جديد؟ أضف اسمه هنا، وإلا توقف المولّد برسالة */
 const GROUPS = [
   { t: 'uni', n: 'طلاب الجامعات', s: [
-    { id: 'grad', n: 'التخرج والمناقشة', d: 'لمشروع التخرج ومناقشة الرسالة وتقرير التدريب', of: 'intilaqa tatweej dukkan oboor tahleeq' },
+    { id: 'grad', n: 'التخرج والمقررات', d: 'لعروض المقررات ومشروع التخرج ومناقشة الرسالة', of: 'riwaq riwaq-takharruj intilaqa tatweej dukkan oboor tahleeq' },
     { id: 'research', n: 'الأبحاث العلمية', d: 'من خطة البحث إلى النتائج والمؤتمر', of: 'bosla minassa tabshoor khayt miadad muharrik balsam tatabo fihris adasa muallaqa' }] },
   { t: 'teach', n: 'المعلمون', s: [
-    { id: 'lessons', n: 'الدروس والحصص', d: 'حصص تفاعلية للعلوم والرياضيات واللغة العربية', of: 'fudool jozaya burhan malaab yaraa' },
+    { id: 'games', n: 'المسابقات والألعاب', d: 'مسابقات فرق وألعاب مراجعة يقودها الطلاب بالنقر', of: 'tahaddi suood halaba dawwara tatabuq makhraj kanz' },
+    { id: 'lessons', n: 'الدروس والحصص', d: 'حصص تفاعلية للعلوم والرياضيات واللغة العربية', of: 'madar fudool jozaya burhan malaab yaraa' },
     { id: 'training', n: 'ملفات المعلم والتدريب', d: 'ملف الإنجاز والورش والدورات والخطط الفردية', of: 'shawahid labina qabas ala-mahl' }] },
   { t: 'work', n: 'الأعمال والإدارة', s: [
     { id: 'plans', n: 'الخطط والتقارير', d: 'للخطة الاستراتيجية والتشغيلية وتقارير الأداء', of: 'tharwa hasad muashir rafia eeqa sada atheer' },
