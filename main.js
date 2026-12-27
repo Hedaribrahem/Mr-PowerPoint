@@ -12,7 +12,7 @@ const translations = {
     hs_tag: 'متجر الـ10 دولار',
     hs_t1: 'عروض احترافية جاهزة',
     hs_hl: 'بـ10 دولار فقط',
-    hs_sub: '{store} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. غيّر النص والألوان وقدّم عرضك اليوم.',
+    hs_sub: '{store} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. غيّر النص والألوان وقدّم عرضك اليوم.',
     stat_store: 'عرض في متجر الـ10 دولار',
     nav_academy: 'الأكاديمية',
     nav_courses: 'الكورسات',
@@ -1105,9 +1105,7 @@ function updateThemeIcon() {
 function updateLogo() {
   const logoImg = document.querySelector('.logo-img');
   const isLightMode = document.body.classList.contains('light-mode');
-  const nav = document.getElementById('navbar');
-  const overHero = !!nav && nav.classList.contains('nav-top');
-  const logoSrc = isLightMode && !overHero ? 'image/logo.png' : 'image/logoo.png';
+  const logoSrc = isLightMode ? 'image/logo.png' : 'image/logoo.png';
 
   if (logoImg) {
     logoImg.src = logoSrc;

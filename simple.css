@@ -489,8 +489,31 @@ html[dir="rtl"] .st-track .tl-card { direction: rtl; }
 @keyframes hxWallU { from { transform: none; } to { transform: translate3d(0, -50%, 0); } }
 @keyframes hxWallD { from { transform: translate3d(0, -50%, 0); } to { transform: none; } }
 .hx.off .hx-wr, .hx-slide:not(.active):not(.leave) .hx-wr { animation-play-state: paused !important; }
-.hx-bg:has(.hx-wall) + .hx-shade { background: radial-gradient(ellipse 60% 62% at center, rgba(8, 8, 10, .9) 0%, rgba(8, 8, 10, .82) 55%, rgba(8, 8, 10, .42) 100%), linear-gradient(to bottom, rgba(8, 8, 10, .7), transparent 22%); }
-@media (max-width: 768px) { .hx-bg:has(.hx-wall) + .hx-shade { background: rgba(8, 8, 10, .8); } .hx-wall[data-wall="store"] { --w: max(200px, 20svh * 16 / 9); } }
+/* التظليل بلون الصفحة نفسها: فاتح في النهاري وداكن في الليلي. ضباب خفيف على الكل + تدرّج واسع ناعم خلف النص + ذوبان في الأعلى والأسفل */
+.simple .hx { --v: var(--bg-rgb); --haze: .3; background: var(--bg); color: var(--ink); }
+.light-mode.simple .hx { --haze: .34; }
+.simple .hx-slide { background: var(--bg); }
+.simple .hx-bg { bottom: 3px; } /* لا يظهر خيط من الصور تحت التظليل */
+.simple .hx-shade { background:
+  linear-gradient(to bottom, rgba(var(--v), .88) 0%, rgba(var(--v), .7) 8%, rgba(var(--v), .3) 17%, rgba(var(--v), 0) 28%),
+  linear-gradient(to top, rgba(var(--v), 1) 0%, rgba(var(--v), .82) 9%, rgba(var(--v), .4) 20%, rgba(var(--v), 0) 34%),
+  radial-gradient(ellipse 72% 74% at 50% 48%, rgba(var(--v), .9) 0%, rgba(var(--v), .87) 24%, rgba(var(--v), .76) 42%, rgba(var(--v), .54) 60%, rgba(var(--v), .28) 78%, rgba(var(--v), .09) 91%, rgba(var(--v), 0) 100%),
+  rgba(var(--v), var(--haze)); }
+.simple .hx-tag, .simple .hx-sub { color: var(--ink); }
+.light-mode.simple .hx-title .ln.red { color: #d10f0e; }
+/* أدوات التنقل والقائمة فوق الخلفية الفاتحة */
+.light-mode.simple .hx-arrow { border-color: rgba(23, 23, 28, .22); background: rgba(255, 255, 255, .85); color: var(--ink); }
+.simple .hx-arrow:hover { color: #fff; }
+.light-mode.simple .hx-bar { background: rgba(23, 23, 28, .22); }
+.light-mode.simple .hx-bar i { background: #d91110; }
+.light-mode.simple .hx-scroll { border-color: rgba(23, 23, 28, .45); }
+.light-mode.simple .hx-scroll span { background: var(--ink); }
+.light-mode.simple nav.nav-top .nav-links a { color: var(--ink); }
+.simple nav.nav-top .nav-links a:hover, .simple nav.nav-top .nav-links a.active { color: var(--rt); }
+.light-mode.simple nav.nav-top .nav-hamburger span { background: var(--ink); }
+.light-mode.simple nav.nav-top .lang-toggle, .light-mode.simple nav.nav-top .theme-toggle { background: rgba(255, 255, 255, .85); border-color: var(--line); color: var(--ink); }
+.light-mode.simple nav.nav-top .lang-sep { color: var(--mute); }
+@media (max-width: 768px) { .simple .hx { --haze: .5; } .light-mode.simple .hx { --haze: .52; } .hx-wall[data-wall="store"] { --w: max(200px, 20svh * 16 / 9); } }
 @media (prefers-reduced-motion: reduce) { .hx-wall .hx-wr { animation: none !important; } }
 
 /* شريط الأرقام بعد إضافة المتجر: 5 أرقام ثابتة، ومعها التحميلات والمشاهدات والمشتريات عند ظهورها */
