@@ -79,7 +79,7 @@
       if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
     big.src = src(col, cur);
-    no.textContent = 'الصورة ' + (cur + 1);
+    no.textContent = 'معاينة ' + (cur + 1) + ' من ' + ths.length;
     var a = rail.getBoundingClientRect(), b = ths[cur].getBoundingClientRect();
     rail.scrollBy((b.left + b.width / 2) - (a.left + a.width / 2), (b.top + b.height / 2) - (a.top + a.height / 2));
   }

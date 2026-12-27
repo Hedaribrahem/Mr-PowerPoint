@@ -74,7 +74,7 @@ function page(t) {
           <div class="tp-media pw"><div class="pw-bar"><i></i><i></i><i></i><span class="pw-file">${esc(t.name)}</span></div>
             <div class="pw-body"><div class="pw-rail" id="stRail">${thumbs}</div>
               <figure class="pw-stage"><img id="stMain" src="${dir}0-01.webp" alt="${esc(full)}" width="${t.size[0]}" height="${t.size[1]}" fetchpriority="high" decoding="async" /></figure></div>
-            <div class="pw-foot"><span id="stNo" aria-live="polite">الصورة 1</span><span>${SHOWN} من أصل ${t.slides} شريحة</span></div></div>
+            <div class="pw-foot"><span id="stNo" aria-live="polite">معاينة 1 من ${SHOWN}</span><span>القالب الكامل ${t.slides} شريحة</span></div></div>
           <div class="st-colors"><b>جرّب الألوان</b><div class="st-cl" id="stColors">${colors}</div></div>
         </div>
         <div class="tp-side st-side">
