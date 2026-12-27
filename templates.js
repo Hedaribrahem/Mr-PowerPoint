@@ -6,6 +6,7 @@
   var EN = function () { return document.documentElement.lang === 'en'; };
   var DD = { ar: 'قالب عرض تقديمي احترافي بتصميم عصري وقابل للتعديل بالكامل.', en: 'A modern, fully editable professional presentation template.' };
   function descOf(t) { return EN() ? (t.e || DD.en) : (t.d || DD.ar); }
+  function keyOf(t) { return t.k || 't_' + t.name; } // قوالب المتجر لها مفتاح خاص (t_store_...)
   function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var DL_ICON = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ZOOM_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 2H14v4.5M6.5 14H2V9.5M14 2 9.5 6.5M2 14l4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -71,7 +72,7 @@
   function curT() { var t = curList[curIdx]; return t && t.bonus !== undefined ? t : null; }
   function loadCm() {
     var t = curT(); if (!t || !window.MrComments) return;
-    MrComments.mount(lb.querySelector('.tpl-lb-cmh'), 't_' + t.name, { ar: 'تعليقات على ' + t.name, en: 'Comments on ' + t.name });
+    MrComments.mount(lb.querySelector('.tpl-lb-cmh'), keyOf(t), { ar: 'تعليقات على ' + t.name, en: 'Comments on ' + t.name });
   }
   function setCm(open) {
     lb.classList.toggle('cm-open', open);
@@ -107,14 +108,14 @@
     var isT = t.bonus !== undefined, ds = isT ? descOf(t) : (t.desc || ''), dEl = lb.querySelector('.tpl-lb-desc'), line = lb.querySelector('.tpl-lb-line');
     dEl.textContent = ds; dEl.style.display = ds ? '' : 'none';
     line.style.display = isT ? '' : 'none';
-    if (isT && window.MrRating) MrRating.mount(lb.querySelector('.tpl-lb-rt'), 't_' + t.name);
-    if (isT && window.MrCount) MrCount.mount(lb.querySelector('.tpl-lb-ct'), 't_' + t.name, 'd');
+    if (isT && window.MrRating) MrRating.mount(lb.querySelector('.tpl-lb-rt'), keyOf(t));
+    if (isT && window.MrCount) MrCount.mount(lb.querySelector('.tpl-lb-ct'), keyOf(t), 'd');
     var cmb = lb.querySelector('.tpl-lb-cmb');
     cmb.style.display = (isT && window.MrComments) ? '' : 'none';
     lb.querySelector('.tpl-lb-cmt').textContent = EN() ? 'Comments' : 'التعليقات';
     if (isT) { // روابط المشاركة (واتساب + نسخ الرابط)
-      var su = pageUrl('templates.html') + '#t=' + encodeURIComponent(t.name);
-      var stx = (EN() ? 'Download this PowerPoint template from Mr PowerPoint:' : 'حمّل هذا القالب من Mr PowerPoint:') + ' ' + t.name;
+      var su = t.page ? pageUrl(t.page) : pageUrl('templates.html') + '#t=' + encodeURIComponent(t.name);
+      var stx = (t.store ? (EN() ? 'A PowerPoint template from Mr PowerPoint:' : 'شاهد هذا القالب من Mr PowerPoint:') : EN() ? 'Download this PowerPoint template from Mr PowerPoint:' : 'حمّل هذا القالب من Mr PowerPoint:') + ' ' + t.name;
       [].forEach.call(lb.querySelectorAll('.tpl-lb-sh'), function (b) {
         b.setAttribute('data-url', su); b.setAttribute('data-text', stx); b.setAttribute('data-type', 'template'); b.setAttribute('data-id', t.name);
         b.querySelector('.sh-l').textContent = b.getAttribute('data-share') === 'wa' ? (EN() ? 'WhatsApp' : 'واتساب') : (EN() ? 'Copy link' : 'نسخ الرابط');
@@ -122,11 +123,11 @@
     }
     var pg = lb.querySelector('.tpl-lb-page');
     pg.style.display = (isT && !t.bonus) ? '' : 'none';
-    if (isT && !t.bonus) { pg.href = 'template/' + slugT(t.name) + '.html'; pg.querySelector('.sh-l').textContent = EN() ? 'Template page' : 'صفحة القالب'; }
+    if (isT && !t.bonus) { pg.href = t.page || 'template/' + slugT(t.name) + '.html'; pg.querySelector('.sh-l').textContent = EN() ? 'Template page' : 'صفحة القالب'; }
     lb.querySelector('.tpl-lb-cmx').setAttribute('aria-label', EN() ? 'Close comments' : 'إغلاق التعليقات');
     if (!isT) lb.classList.remove('cm-open'); else if (lb.classList.contains('cm-open')) loadCm();
     var dl = lb.querySelector('.tl-dl'); dl.style.display = t.url ? '' : 'none'; if (t.url) dl.href = t.url;
-    lb.querySelector('.tpl-lb-dl').textContent = EN() ? 'Download' : 'تحميل';
+    lb.querySelector('.tpl-lb-dl').textContent = t.buy || (EN() ? 'Download' : 'تحميل'); dl.classList.toggle('no-ic', !!t.buy);
     lb.querySelector('.tpl-lb-close').setAttribute('aria-label', EN() ? 'Close' : 'إغلاق');
     lb.querySelector('.tpl-lb-prev').setAttribute('aria-label', EN() ? 'Previous' : 'السابق');
     lb.querySelector('.tpl-lb-next').setAttribute('aria-label', EN() ? 'Next' : 'التالي');
@@ -156,6 +157,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function openFromCard(c) {
+    if (c.hasAttribute('data-s')) { if (window.MrStore) MrStore.open(c.getAttribute('data-s')); return; } // بطاقة متجر
     var t0 = T[+c.getAttribute('data-i')];
     if (t0 && t0.imgs && t0.imgs.length) { // قالب له شرائح: المعاينة تعرض شرائحه
       openPreview([t0.img].concat(t0.imgs).map(function (p) { return Object.assign({}, t0, { img: p }); }), 0);
@@ -181,6 +183,8 @@
   });
   document.addEventListener('click', function (e) {
     var dl = e.target.closest('.tl-dl');
+    var sc = dl && dl.closest('.tl-card[data-s]'), sl = sc ? sc.getAttribute('data-s') : dl && lb && lb.contains(dl) && curT() && curT().store;
+    if (sl) { e.preventDefault(); if (window.MrStore) MrStore.buy(sl, sc ? 'home_store' : 'preview'); return; }
     if (dl) {
       var card = dl.closest('.tl-card'), tt = card ? T[+card.getAttribute('data-i')] : (lb && lb.contains(dl) ? curT() : null);
       var loc = card ? (card.closest('#tlLatest') ? 'home_latest' : 'templates_page') : 'preview';
@@ -373,7 +377,7 @@
     [].forEach.call(document.querySelectorAll('.rt-ro[data-rt]'), function (el) { if (window.MrRating) MrRating.mount(el, el.getAttribute('data-rt'), true); });
     [].forEach.call(document.querySelectorAll('.ct-d[data-cd]'), function (el) { if (window.MrCount) MrCount.mount(el, el.getAttribute('data-cd'), 'd'); });
   }
-  function relang() { [].forEach.call(document.querySelectorAll('.tl-card'), function (c) { var d = c.querySelector('.tl-desc'); if (d) d.textContent = descOf(T[+c.getAttribute('data-i')]); }); }
+  function relang() { [].forEach.call(document.querySelectorAll('.tl-card:not([data-s])'), function (c) { var d = c.querySelector('.tl-desc'); if (d) d.textContent = descOf(T[+c.getAttribute('data-i')]); }); }
   // فتح قالب مباشرة من رابط مشاركة: templates.html#t=اسم_القالب
   function openFromHash() {
     var m = /^#t=(.+)$/.exec(location.hash), n;

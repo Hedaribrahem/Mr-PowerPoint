@@ -15,7 +15,7 @@
   [].forEach.call(document.querySelectorAll('.strip-num[data-count]'), function (el) {
     var n = el.getAttribute('data-count') === 'templates'
       ? (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).length
-      : (window.LESSONS || []).length;
+      : el.getAttribute('data-count') === 'store' ? (window.STORE_CARDS || []).length : (window.LESSONS || []).length;
     if (n) { el.setAttribute('data-to', n); el.textContent = '+' + n; }
   });
 

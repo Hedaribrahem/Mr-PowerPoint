@@ -1,5 +1,6 @@
 /* قوالب المتجر المدفوعة. الصور والفيديو في store/<slug>/. لا توضع هنا ملفات القوالب نفسها أبداً: المستودع عام.
-   buy: رابط المنتج في بيكاليكا، ويبقى فارغاً حتى يُنشر المنتج هناك. بعد أي تعديل: node store-gen.js */
+   buy: رابط المنتج في بيكاليكا، ويبقى فارغاً حتى يُنشر المنتج هناك.
+   sold: عدد مبيعات القالب، يُحدّث يدوياً من بيكاليكا (المجموع يظهر في الرئيسية بعد 10). بعد أي تعديل: node store-gen.js */
 window.STORE = [
  {
   "slug": "tatweej",
@@ -12,6 +13,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 28,
   "size": [
    1280,
@@ -94,6 +96,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -175,6 +178,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -256,6 +260,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 26,
   "size": [
    1280,
@@ -337,6 +342,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 31,
   "size": [
    1280,
@@ -418,6 +424,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -499,6 +506,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -580,6 +588,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 26,
   "size": [
    1280,
@@ -661,6 +670,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -742,6 +752,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -823,6 +834,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -904,6 +916,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -986,6 +999,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -1067,6 +1081,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -1148,6 +1163,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -1229,6 +1245,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -1310,6 +1327,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -1391,6 +1409,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -1472,6 +1491,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -1553,6 +1573,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -1634,6 +1655,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 28,
   "size": [
    1280,
@@ -1715,6 +1737,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -1796,6 +1819,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -1877,6 +1901,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -1958,6 +1983,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -2039,6 +2065,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 29,
   "size": [
    1280,
@@ -2121,6 +2148,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 31,
   "size": [
    1280,
@@ -2202,6 +2230,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 28,
   "size": [
    1280,
@@ -2283,6 +2312,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -2364,6 +2394,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 29,
   "size": [
    1280,
@@ -2445,6 +2476,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -2526,6 +2558,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 30,
   "size": [
    1280,
@@ -2608,6 +2641,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -2689,6 +2723,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 25,
   "size": [
    1280,
@@ -2771,6 +2806,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 26,
   "size": [
    1280,
@@ -2852,6 +2888,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 28,
   "size": [
    1280,
@@ -2933,6 +2970,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3014,6 +3052,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3095,6 +3134,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3176,6 +3216,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3258,6 +3299,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3339,6 +3381,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3421,6 +3464,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3502,6 +3546,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3583,6 +3628,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3664,6 +3710,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3745,6 +3792,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 23,
   "size": [
    1080,
@@ -3826,6 +3874,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3907,6 +3956,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,
@@ -3988,6 +4038,7 @@ window.STORE = [
   ],
   "price": 10,
   "buy": "",
+  "sold": 0,
   "slides": 27,
   "size": [
    1280,

@@ -1,5 +1,6 @@
 /* مولّد المتجر من store-data.js: صفحة store.html وصفحات store/<slug>.html. التشغيل: node store-gen.js
-   ويحدّث أيضاً قسم المتجر في index.html وروابط المتجر في sitemap.xml.
+   ويكتب أيضاً store-cards.js (بطاقات الرئيسية وعدد القوالب والمشتريات) وروابط المتجر في sitemap.xml.
+   كل قالب يحتاج في store/<slug>/ أيضاً card.webp (640 بكسل) و wall.webp (320 بكسل) للرئيسية.
    القالب الذي buy فيه فارغ: زر الشراء يفتح رسالة «انتظرونا قريباً جداً»، ولا يُعلن لجوجل كمنتج معروض للبيع. */
 const fs = require('fs'), path = require('path');
 const B = require('./blog-gen.js'), esc = B.esc;
@@ -59,6 +60,7 @@ function page(t) {
         <div class="tp-side st-side">
           <h1><span class="st-name">${esc(t.name)}</span><span class="st-title">${esc(t.title)}</span></h1>
           <p class="tp-desc">${esc(t.lead)}</p>
+          <div class="tp-line"><div class="tp-rt" id="stRt"></div></div>
           ${list(t.gets, 'st-gets')}
           <p class="st-price"><b dir="ltr">$${t.price}</b><span>نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%' : ''}</span></p>
           ${buy(' id="stBuy"')}
@@ -76,10 +78,13 @@ function page(t) {
         ${t.buy ? '<details><summary>كيف أستلم القالب؟</summary><p>تشتريه من بيكاليكا، متجر المنتجات الرقمية التابع لشركة حسوب، ثم تحمّل الملف من حسابك هناك. في بعض الحالات يراجع الموقع الطلب قبل فتح التحميل.</p></details>' : ''}
         ${t.note ? `<details><summary>هل المحتوى جاهز للعرض؟</summary><p>${esc(t.note)}</p></details>` : ''}
       </section>
+      <section class="st-sec tp-cm" id="stCm" aria-label="تعليقات"></section>
       <section class="st-sec"><h2>قوالب قريبة منه</h2><div class="st-grid">${related(t).map((x) => card(x)).join('')}</div></section>
       <div class="st-bar" id="stBar"><span><b dir="ltr">$${t.price}</b><span>${esc(t.name)}</span></span>${buy('')}</div>
       ${t.buy ? '' : SOON}
     </main>
+    <script src="rating-config.js"></script>
+    <script src="rating.js"></script>
     <script src="store-page.js"></script>
 ` + B.FOOT;
 }
@@ -91,15 +96,16 @@ function index() {
     { '@type': 'ItemList', itemListElement: S.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: `${t.name}: ${t.title}`, url: `${B.SITE}store/${t.slug}.html` })) },
     crumb([['الرئيسية', B.SITE], ['المتجر', url]])] };
   const n = (g) => S.filter((t) => t.tags.includes(g)).length;
-  return head({ title: 'متجر قوالب بوربوينت عربية احترافية | Mr PowerPoint', desc, url, type: 'website', ld, base: false }) + NAV + `
+  return head({ title: 'متجر الـ10 دولار: قوالب بوربوينت عربية احترافية | Mr PowerPoint', desc, url, type: 'website', ld, base: false }) + NAV + `
     <main class="bl-main tp-main st-shop" lang="ar" dir="rtl">
       <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>المتجر</span></div>
-      <header class="st-hd"><h1>قوالب عربية جاهزة لعرضك القادم</h1><p>${S.length} قالباً، لكل واحد تصميمه وحركته. شاهد الشرائح وجرّب الألوان قبل أن تشتري.</p></header>
+      <header class="st-hd"><h1>متجر الـ10 دولار للعروض الاحترافية</h1><p>${S.length} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. شاهد الشرائح وجرّب الألوان قبل أن تشتري.</p></header>
       <div class="st-tools"><input class="tpl-q" id="stQ" type="search" placeholder="ابحث: تخرج، تقرير، درس..." aria-label="ابحث في المتجر" />
         <div class="tpl-chips" id="stChips"><button type="button" class="tpl-chip" data-t="" aria-pressed="true">الكل <small>${S.length}</small></button>${Object.keys(TAGS).map((g) => `<button type="button" class="tpl-chip" data-t="${g}" aria-pressed="false">${TAGS[g]} <small>${n(g)}</small></button>`).join('')}</div></div>
       <div class="st-grid" id="stGrid">${S.map((t, i) => card(t, i < 6)).join('')}</div>
       <p class="st-none" id="stNone" role="status" hidden>لا يوجد قالب بهذه الكلمة. جرّب كلمة أقصر، أو <a href="index.html#request">اطلب تصميماً خاصاً</a>.</p>
     </main>
+    <script src="rating-config.js"></script>
     <script src="store-page.js"></script>
 ` + B.FOOT;
 }
@@ -107,13 +113,9 @@ function index() {
 fs.writeFileSync(path.join(__dirname, 'store.html'), index());
 S.forEach((t) => fs.writeFileSync(path.join(__dirname, 'store', t.slug + '.html'), page(t)));
 
-/* قسم المتجر في الصفحة الرئيسية: 3 قوالب بين علامتي STORE */
+/* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
+fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(S.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy }))) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
 const put = (f, fn) => { const p = path.join(__dirname, f), a = fs.readFileSync(p, 'utf8'), b = fn(a); if (b !== a) fs.writeFileSync(p, b); };
-put('index.html', (h) => {
-  if (!/<!-- STORE -->[\s\S]*<!-- \/STORE -->/.test(h)) throw new Error('index.html: علامتا STORE غير موجودتين');
-  const cards = ['tatweej', 'asala', 'malaab'].map((s) => card(S.find((t) => t.slug === s))).join('\n        ');
-  return h.replace(/(<!-- STORE -->)[\s\S]*?(<!-- \/STORE -->)/, (_, a, b) => `${a}\n      <div class="st-grid st-home" lang="ar" dir="rtl">\n        ${cards}\n      </div>\n      ${b}`);
-});
 /* sitemap: نحافظ على تاريخ كل رابط موجود، ونضيف الجديد بتاريخ اليوم */
 put('sitemap.xml', (x) => {
   const old = {}, today = new Date().toISOString().slice(0, 10), re = /\s*<url>\s*<loc>([^<]*\/store[^<]*)<\/loc>[\s\S]*?<\/url>/g;

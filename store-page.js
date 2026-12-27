@@ -64,6 +64,11 @@
     if (Math.abs(dx) > 50) pick(cur + (dx > 0 ? 1 : -1));
   }, { passive: true });
 
+  /* التقييم والتعليقات: المفتاح نفسه المستعمل في بطاقات الرئيسية */
+  var key = 't_store_' + main.getAttribute('data-dir').split('/')[1], nm = main.querySelector('.st-name').textContent;
+  if (window.MrRating) MrRating.mount($('stRt'), key);
+  if (window.MrComments) MrComments.mount($('stCm'), key, { ar: 'تعليقات على ' + nm, en: 'Comments on ' + nm });
+
   /* تشغيل فيديو يوقف الآخر */
   var vs = [].slice.call(main.querySelectorAll('video'));
   vs.forEach(function (v) { v.addEventListener('play', function () { vs.forEach(function (o) { if (o !== v) o.pause(); }); }); });
@@ -72,7 +77,7 @@
   var soon = $('stSoon');
   if (soon) soon.addEventListener('click', function (e) { if (e.target === soon) soon.close(); });
   [].forEach.call(main.querySelectorAll('.st-buy[href="#buy"]'), function (b) {
-    b.addEventListener('click', function (e) { e.preventDefault(); if (soon.showModal) soon.showModal(); else soon.setAttribute('open', ''); });
+    b.addEventListener('click', function (e) { e.preventDefault(); if (window.mrTrack) window.mrTrack('store_buy_click', { template_name: nm, link_location: 'store_page' }); if (soon.showModal) soon.showModal(); else soon.setAttribute('open', ''); });
   });
 
   /* شريط الشراء في الجوال: يظهر عندما يختفي الزر الأساسي */

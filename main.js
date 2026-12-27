@@ -6,9 +6,14 @@ const translations = {
     nav_templates: 'القوالب',
     nav_store: 'المتجر',
     store_label: 'جديد',
-    store_title: 'متجر القوالب الاحترافية',
-    store_subtitle: '50 قالباً عربياً بحركة وألوان تتغيّر بنقرة: للمعلمين وطلاب الجامعات والأعمال والصحة',
+    store_title: 'متجر الـ10 دولار للعروض الاحترافية',
+    store_subtitle: 'يحوي {store} عرضاً. أرخص متجر للعروض العملية التي تتجاوز 20 سلايد، قابلة للتخصيص وجاهزة للعمل، فقط بـ10 دولار.',
     store_btn: 'ادخل المتجر',
+    hs_tag: 'متجر الـ10 دولار',
+    hs_t1: 'عروض احترافية جاهزة',
+    hs_hl: 'بـ10 دولار فقط',
+    hs_sub: '{store} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. غيّر النص والألوان وقدّم عرضك اليوم.',
+    stat_store: 'عرض في متجر الـ10 دولار',
     nav_academy: 'الأكاديمية',
     nav_courses: 'الكورسات',
     nav_testimonials: 'الآراء',
@@ -22,7 +27,7 @@ const translations = {
     hero_btn1: 'اكتشف خدماتنا',
     hero_btn2: 'قالب مجاني',
     stat_1: 'عميل راضٍ',
-    stat_2: 'قوالب جاهزة',
+    stat_2: 'نموذج مجاني',
     stat_3: 'درس تعليمي',
     stat_4: 'تقييم العملاء',
     s2_tag: 'قوالب جاهزة',
@@ -120,7 +125,7 @@ const translations = {
     work_6: 'مشاريع جديدة',
     works_btn: 'تصفح كل الأعمال',
     templates_label: 'المنتجات الرقمية',
-    templates_title: 'نماذج جاهزة للتحميل',
+    templates_title: 'نماذج الدروس المجانية',
     templates_subtitle: 'تم تصميم كل قالب لتوفير وقتك ورفع جودة عرضك التقديمي على الفور',
     academy_label: 'الأكاديمية التعليمية',
     academy_title: 'فيديوهات تعليمية احترافية',
@@ -348,9 +353,14 @@ const translations = {
     nav_templates: 'Templates',
     nav_store: 'Store',
     store_label: 'New',
-    store_title: 'Premium Template Store',
-    store_subtitle: '50 Arabic templates with motion and one-click colors, for teachers, students, business and health',
+    store_title: 'The $10 Store for Professional Presentations',
+    store_subtitle: '{store} presentations inside. The cheapest store for practical decks of more than 20 slides, customizable and ready to use, for only $10.',
     store_btn: 'Visit the Store',
+    hs_tag: 'The $10 store',
+    hs_t1: 'Professional decks, ready to use',
+    hs_hl: 'for only $10',
+    hs_sub: '{store} practical Arabic presentations, each with more than 20 slides. Change the text and colors and present today.',
+    stat_store: 'Decks in the $10 store',
     nav_academy: 'Academy',
     nav_courses: 'Courses',
     nav_testimonials: 'Testimonials',
@@ -364,7 +374,7 @@ const translations = {
     hero_btn1: 'Discover Our Services',
     hero_btn2: 'Free Template',
     stat_1: 'Happy Clients',
-    stat_2: 'Ready Templates',
+    stat_2: 'Free templates',
     stat_3: 'Video Lessons',
     stat_4: 'Client Rating',
     s2_tag: 'Ready Templates',
@@ -466,7 +476,7 @@ const translations = {
     work_6: 'New Projects',
     works_btn: 'Browse All Work',
     templates_label: 'Digital Products',
-    templates_title: 'Ready-made templates',
+    templates_title: 'Free Lesson Templates',
     templates_subtitle:
       'Each template is crafted to save your time and elevate your presentation quality instantly',
     academy_label: 'Academy',
@@ -708,7 +718,7 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function fillTokens(str) {
   const T = (window.TEMPLATES || []).filter((t) => !t.bonus).length;
   const L = (window.LESSONS || []).length;
-  return str.replace(/\{templates\}/g, T).replace(/\{lessons\}/g, L);
+  return str.replace(/\{templates\}/g, T).replace(/\{lessons\}/g, L).replace(/\{store\}/g, (window.STORE_CARDS || []).length);
 }
 
 // نصوص الوصول (aria/alt) التي تُولَّد أو تُكتب بالعربية، تتبدّل مع اللغة
@@ -725,7 +735,7 @@ function updateA11yLabels() {
   const prev = document.querySelector('.ac-prev'), next = document.querySelector('.ac-next');
   if (prev) prev.setAttribute('aria-label', en ? 'Previous' : 'السابق');
   if (next) next.setAttribute('aria-label', en ? 'Next' : 'التالي');
-  document.querySelectorAll('.tl-card').forEach((c) => {
+  document.querySelectorAll('.tl-card:not([data-s])').forEach((c) => {
     const nm = c.querySelector('.tl-name');
     if (!nm) return;
     const name = nm.textContent, num = (name.match(/\d+/) || [''])[0];

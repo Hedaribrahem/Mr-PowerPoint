@@ -7,8 +7,11 @@
   var EN = function () { return document.documentElement.lang === 'en'; };
   var defs = [
     { id: 'dl', ar: 'تحميل للقوالب', en: 'template downloads', total: function () { var s = 0; (window.TEMPLATES || []).forEach(function (t) { s += MrStats.get('t_' + t.name).n; }); return s; } },
-    { id: 'vw', ar: 'مشاهدة للدروس', en: 'lesson views', total: function () { var s = 0; (window.LESSONS || []).forEach(function (l) { s += MrStats.get('l_' + l.id).n; }); return s; } }
+    { id: 'vw', ar: 'مشاهدة للدروس', en: 'lesson views', total: function () { var s = 0; (window.LESSONS || []).forEach(function (l) { s += MrStats.get('l_' + l.id).n; }); return s; } },
+    /* مشتريات المتجر: مجموع sold في store-data.js، ولا تظهر قبل 10 */
+    { id: 'buy', ar: 'عملية شراء من المتجر', en: 'store purchases', min: 10, total: function () { return +window.STORE_SOLD || 0; } }
   ];
+  var BASE = grid.querySelectorAll('.strip-item').length;
   var els = {}, shown = {}, io = null;
   function item(d) {
     var w = document.createElement('div'); w.className = 'strip-item';
@@ -33,7 +36,7 @@
     defs.forEach(function (d) {
       var e = els[d.id] || (els[d.id] = item(d)), v = d.total();
       e.l.textContent = EN() ? d.en : d.ar;
-      if (v < MIN) { e.w.hidden = true; return; }
+      if (v < (d.min || MIN)) { e.w.hidden = true; return; }
       var first = e.w.hidden; e.v = v; e.w.hidden = false; cnt++;
       if (!e.done) {
         e.n.textContent = '+0';
@@ -43,9 +46,9 @@
     });
     var last = null;
     defs.forEach(function (d) { var e = els[d.id]; if (e) { e.w.classList.remove('ls-last'); if (!e.w.hidden) last = e; } });
-    if (last && (4 + cnt) % 2 === 1) last.w.classList.add('ls-last');
+    if (last && (BASE + cnt) % 2 === 1) last.w.classList.add('ls-last');
     grid.classList.toggle('has-live', !!cnt);
-    grid.setAttribute('data-n', String(4 + cnt));
+    grid.setAttribute('data-n', String(BASE + cnt));
   }
   MrStats.onData(paint); paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

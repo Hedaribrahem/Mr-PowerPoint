@@ -9,9 +9,21 @@
   // الشريحة الأولى تُحمَّل فوراً، والبقية بعد اكتمال الصفحة (أو عند الاقتراب من عرضها) لتسريع أول ظهور.
   var cfg = window.SITE && window.SITE.hero;
   var pending = {}, loaded = false;
-  function ensure(k) { var p = pending[k]; if (p) { p.im.src = p.src; delete pending[k]; } }
+  function ensure(k) { var p = pending[k]; if (p) { if (p.wall) wall(p.wall); else p.im.src = p.src; delete pending[k]; } }
+  // خلفية شريحة المتجر: صفوف من شرائح القوالب، صف لليمين وصف لليسار (الصور من store-cards.js)
+  function wall(el) {
+    var S = window.STORE_CARDS || [], R = 5, per = Math.ceil(S.length / R), out = '';
+    for (var r = 0; r < R && r * per < S.length; r++) {
+      var one = S.slice(r * per, (r + 1) * per).map(function (t) { return '<img src="store/' + t.s + '/wall.webp" alt="" width="320" height="180" decoding="async" />'; }).join('');
+      out += '<div class="hx-wr' + (r % 2 ? ' l' : '') + '">' + one + one + '</div>';
+    }
+    el.innerHTML = out;
+  }
+  var n = -1; // ترتيب الصورة في site-data.js (شريحة المتجر لا صورة لها هناك)
   slides.forEach(function (s, k) {
-    var c = cfg && cfg[k], bg = s.querySelector('.hx-bg');
+    var bg = s.querySelector('.hx-bg'), wl = s.querySelector('.hx-wall');
+    if (wl) { pending[k] = { wall: wl }; return; }
+    var c = cfg && cfg[++n];
     if (!bg) return;
     var im = bg.querySelector('img');
     var src = c && c.img ? encodeURI(c.img) : (im && im.getAttribute('data-src')) || '';
@@ -61,7 +73,7 @@
   hero.querySelector('.hx-next').addEventListener('click', function () { go(cur + 1); });
 
   var holds = { hover: false, view: false, tab: false };
-  function sync() { hero.classList.toggle('paused', holds.hover || holds.view || holds.tab); }
+  function sync() { hero.classList.toggle('off', holds.view || holds.tab); hero.classList.toggle('paused', holds.hover || holds.view || holds.tab); }
   if (desktop) {
     hero.addEventListener('mouseenter', function () { holds.hover = true; sync(); });
     hero.addEventListener('mouseleave', function () { holds.hover = false; sync(); });

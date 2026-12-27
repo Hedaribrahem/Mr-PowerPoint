@@ -272,6 +272,20 @@
         }).sort(function (a, b) { return b.c - a.c; });
       });
   }
+  /* التعليقات المعتمدة لعدة عناصر معاً (طلب لكل 30 مفتاحاً) */
+  function fetchMany(keys) {
+    var parts = []; for (var i = 0; i < keys.length; i += 30) parts.push(keys.slice(i, i + 30));
+    return Promise.all(parts.map(function (ks) {
+      var body = { structuredQuery: { from: [{ collectionId: 'comments' }], where: { compositeFilter: { op: 'AND', filters: [
+        { fieldFilter: { field: { fieldPath: 'k' }, op: 'IN', value: { arrayValue: { values: ks.map(function (k) { return { stringValue: sk(k) }; }) } } } },
+        { fieldFilter: { field: { fieldPath: 's' }, op: 'EQUAL', value: { stringValue: 'approved' } } }
+      ] } }, limit: 200 } };
+      return fxr(base + ':runQuery?' + KEY, { method: 'POST', headers: JH, body: JSON.stringify(body) }).then(function (r) { return r.json(); }).then(function (rows) {
+        if (!Array.isArray(rows)) throw 0;
+        return rows.filter(function (r) { return r.document; }).map(function (r) { var f = r.document.fields || {}; return { k: sv(f.k), n: sv(f.n), t: sv(f.t), c: f.c && f.c.timestampValue ? Date.parse(f.c.timestampValue) : 0 }; });
+      });
+    })).then(function (a) { return [].concat.apply([], a).sort(function (x, y) { return y.c - x.c; }); });
+  }
   function postComment(k, name, text) {
     var id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     return commit([{
@@ -420,7 +434,7 @@
   window.MrRating = { mount: mount, warm: warm };
   window.MrCount = { mount: mountCount, hit: hit };
   window.MrComments = { mount: mountComments };
-  window.MrFS = { ok: ok, commit: commit, doc: DOC, fetchComments: fetchComments, notify: notify, quickComment: quickComment }; // للنماذج الأخرى (طلب الخدمة)
+  window.MrFS = { ok: ok, commit: commit, doc: DOC, fetchComments: fetchComments, fetchMany: fetchMany, notify: notify, quickComment: quickComment }; // للنماذج الأخرى (طلب الخدمة)
   window.MrStats = { // قراءة التقييم والتحميلات لأي عنصر (للفرز)
     get: function (key) { var s = store[sk(key)] || { sum: 0, count: 0, n: 0 }; return { sum: s.sum || 0, count: s.count || 0, n: s.n || 0, avg: s.count ? s.sum / s.count : 0 }; },
     onData: function (f) { dataCbs.push(f); }
