@@ -461,17 +461,37 @@ html[dir="rtl"] .st-track .tl-card { direction: rtl; }
 .no-ic svg { display: none; }
 @media (max-width: 560px) { .st-rows { gap: 14px; } .st-track { column-gap: 14px; } .simple .st-track .tl-card { width: 280px; } }
 
-/* الواجهة: جدار الشرائح المتحرك خلف شريحة المتجر */
-.hx-wall { position: absolute; inset: 0; display: grid; align-content: center; gap: 14px; direction: ltr; }
-.hx-wr { display: flex; width: max-content; will-change: transform; animation: hxWallR 70s linear infinite; }
-.hx-wr.l { animation-name: hxWallL; }
-.hx .hx-wall img { position: static; flex: none; width: max(250px, 24svh * 16 / 9); height: auto; aspect-ratio: 16 / 9; margin-right: 14px; border-radius: 10px; animation: none !important; }
+/* لا تبقى كلمة وحيدة في السطر الأخير */
+.simple .hx-sub { text-wrap: balance; }
+
+/* الواجهة: جدران الشرائح المتحركة، حركة مختلفة لكل شريحة (الصور من hero.js) */
+.hx-wall { position: absolute; inset: 0; display: flex; justify-content: center; gap: 14px; direction: ltr; --w: max(250px, 24svh * 16 / 9); }
+.hx-wr { display: flex; flex: none; will-change: transform; animation: hxWallR 70s linear infinite; }
+.hx .hx-wall img { position: static; flex: none; width: var(--w); height: auto; aspect-ratio: 16 / 9; border-radius: 10px; animation: none !important; }
+/* صفوف أفقية */
+.hx-wall[data-wall="store"], .hx-wall[data-wall="covers"] { flex-direction: column; }
+.hx-wall[data-wall="store"] .hx-wr, .hx-wall[data-wall="covers"] .hx-wr { width: max-content; }
+.hx .hx-wall[data-wall="store"] img, .hx .hx-wall[data-wall="covers"] img { margin-right: 14px; }
+.hx-wall[data-wall="store"] .hx-wr.l { animation-name: hxWallL; }
+/* الأولى: مائلة، كلها باتجاه واحد وبسرعتين */
+.hx-wall[data-wall="covers"] { --w: max(300px, 24vw, 38svh); inset: -30%; transform: rotate(-12deg); }
+.hx-wall[data-wall="covers"] .hx-wr { animation-duration: 60s; }
+.hx-wall[data-wall="covers"] .hx-wr.l { animation-duration: 95s; }
+/* الثالثة: أعمدة، واحد يصعد وواحد ينزل */
+.hx-wall[data-wall="free"], .hx-wall[data-wall="lessons"] { --w: max(240px, 17.5vw, 30svh); }
+.hx-wall[data-wall="free"] .hx-wr, .hx-wall[data-wall="lessons"] .hx-wr { flex-direction: column; height: max-content; animation: hxWallU 60s linear infinite; }
+.hx-wall[data-wall="free"] .hx-wr.l { animation-name: hxWallD; }
+.hx .hx-wall[data-wall="free"] img, .hx .hx-wall[data-wall="lessons"] img { margin-bottom: 14px; }
+/* الرابعة: سطح مائل للخلف يبتعد */
+.hx-wall[data-wall="lessons"] { inset: -20% 0 0; transform: perspective(900px) rotateX(38deg) scale(1.5); transform-origin: 50% 60%; }
 @keyframes hxWallR { from { transform: translate3d(-50%, 0, 0); } to { transform: none; } }
 @keyframes hxWallL { from { transform: none; } to { transform: translate3d(-50%, 0, 0); } }
-.hx.off .hx-wr, .hx-slide:not(.active):not(.leave) .hx-wr { animation-play-state: paused; }
-.hx-store .hx-shade { background: radial-gradient(ellipse 60% 62% at center, rgba(8, 8, 10, .9) 0%, rgba(8, 8, 10, .82) 55%, rgba(8, 8, 10, .42) 100%), linear-gradient(to bottom, rgba(8, 8, 10, .7), transparent 22%); }
-@media (max-width: 768px) { .hx-store .hx-shade { background: rgba(8, 8, 10, .8); } .hx .hx-wall img { width: max(200px, 20svh * 16 / 9); } }
-@media (prefers-reduced-motion: reduce) { .hx-wr { animation: none; } }
+@keyframes hxWallU { from { transform: none; } to { transform: translate3d(0, -50%, 0); } }
+@keyframes hxWallD { from { transform: translate3d(0, -50%, 0); } to { transform: none; } }
+.hx.off .hx-wr, .hx-slide:not(.active):not(.leave) .hx-wr { animation-play-state: paused !important; }
+.hx-bg:has(.hx-wall) + .hx-shade { background: radial-gradient(ellipse 60% 62% at center, rgba(8, 8, 10, .9) 0%, rgba(8, 8, 10, .82) 55%, rgba(8, 8, 10, .42) 100%), linear-gradient(to bottom, rgba(8, 8, 10, .7), transparent 22%); }
+@media (max-width: 768px) { .hx-bg:has(.hx-wall) + .hx-shade { background: rgba(8, 8, 10, .8); } .hx-wall[data-wall="store"] { --w: max(200px, 20svh * 16 / 9); } }
+@media (prefers-reduced-motion: reduce) { .hx-wall .hx-wr { animation: none !important; } }
 
 /* شريط الأرقام بعد إضافة المتجر: 5 أرقام ثابتة، ومعها التحميلات والمشاهدات والمشتريات عند ظهورها */
 @media (min-width: 769px) {

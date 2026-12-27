@@ -6,23 +6,36 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var desktop = window.matchMedia('(min-width: 769px)').matches;
   // صور الشرائح من site-data.js (تُدار من لوحة التحكم).
-  // الشريحة الأولى تُحمَّل فوراً، والبقية بعد اكتمال الصفحة (أو عند الاقتراب من عرضها) لتسريع أول ظهور.
+  // الشريحة الأولى تُحمَّل فوراً، وكل شريحة بعدها قبل دورها بشريحة، لتسريع أول ظهور.
   var cfg = window.SITE && window.SITE.hero;
   var pending = {}, loaded = false;
   function ensure(k) { var p = pending[k]; if (p) { if (p.wall) wall(p.wall); else p.im.src = p.src; delete pending[k]; } }
-  // خلفية شريحة المتجر: صفوف من شرائح القوالب، صف لليمين وصف لليسار (الصور من store-cards.js)
+  // خلفيات الشرائح: جدران من الصور المصغّرة، ولكل شريحة محتواها وحركتها (التصميم في simple.css: .hx-wall)
+  // covers = أغلفة قوالب المتجر، مائلة | store = شرائحها، صفوف متعاكسة | free = القوالب المجانية، أعمدة | lessons = الدروس، سطح يبتعد
   function wall(el) {
-    var S = window.STORE_CARDS || [], R = 5, per = Math.ceil(S.length / R), out = '';
-    for (var r = 0; r < R && r * per < S.length; r++) {
-      var one = S.slice(r * per, (r + 1) * per).map(function (t) { return '<img src="store/' + t.s + '/wall.webp" alt="" width="320" height="180" decoding="async" />'; }).join('');
-      out += '<div class="hx-wr' + (r % 2 ? ' l' : '') + '">' + one + one + '</div>';
+    var kind = el.getAttribute('data-wall'), S = window.STORE_CARDS || [], src, i;
+    if (kind === 'free') src = (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).reverse().map(function (t) { return ['templates/wall/' + encodeURIComponent(t.name) + '.webp', t.img]; });
+    else if (kind === 'lessons') src = (window.LESSONS || []).slice().reverse().map(function (l) { return ['https://i.ytimg.com/vi/' + l.id + '/mqdefault.jpg']; });
+    else if (kind === 'covers') src = S.slice(0, 30).map(function (t) { return ['store/' + t.s + '/cover.webp']; });
+    else src = S.map(function (t) { return ['store/' + t.s + '/wall.webp']; });
+    if (!src.length) return;
+    var L = kind === 'store' ? 5 : 6, per = kind === 'store' ? Math.ceil(src.length / L) : 6, step = kind === 'covers' ? 5 : per;
+    for (var r = 0; r < L; r++) {
+      var d = document.createElement('div'); d.className = 'hx-wr' + (r % 2 ? ' l' : '');
+      for (i = 0; i < per * 2; i++) {
+        var s = src[(r * step + i % per) % src.length], im = document.createElement('img');
+        im.alt = ''; im.width = 320; im.height = 180; im.decoding = 'async'; im.draggable = false;
+        // قالب جديد بلا صورة مصغّرة: نستخدم صورته الأصلية
+        (function (im, alt) { im.onerror = function () { im.onerror = null; if (alt) im.src = encodeURI(alt); else im.style.visibility = 'hidden'; }; })(im, s[1]);
+        im.src = s[0]; d.appendChild(im);
+      }
+      el.appendChild(d);
     }
-    el.innerHTML = out;
   }
-  var n = -1; // ترتيب الصورة في site-data.js (شريحة المتجر لا صورة لها هناك)
+  var n = -1; // ترتيب الصورة في site-data.js، لأي شريحة بلا جدار (شريحة المتجر لا صورة لها هناك)
   slides.forEach(function (s, k) {
     var bg = s.querySelector('.hx-bg'), wl = s.querySelector('.hx-wall');
-    if (wl) { pending[k] = { wall: wl }; return; }
+    if (wl) { if (wl.getAttribute('data-wall') !== 'store') n++; pending[k] = { wall: wl }; return; }
     var c = cfg && cfg[++n];
     if (!bg) return;
     var im = bg.querySelector('img');
@@ -32,7 +45,7 @@
     if (k === 0) { if (im.getAttribute('src') !== (c && c.img) && im.getAttribute('src') !== src) im.src = src; }
     else { im.removeAttribute('src'); pending[k] = { im: im, src: src }; }
   });
-  window.addEventListener('load', function () { setTimeout(function () { loaded = true; Object.keys(pending).forEach(ensure); }, 1500); });
+  window.addEventListener('load', function () { setTimeout(function () { loaded = true; ensure((cur + 1) % slides.length); /* والباقي قبل دوره بشريحة */ }, 1500); });
   var cur = 0, zin = true, started = false; // الشريحة الأولى تبدأ بتقريب
   var isRTL = function () { return document.documentElement.dir === 'rtl'; };
 
