@@ -69,7 +69,7 @@
   var main = document.querySelector('.st'); if (!main) return;
   var $ = function (i) { return document.getElementById(i); };
   var dir = main.getAttribute('data-dir'), rail = $('stRail'), big = $('stMain'), no = $('stNo'), hero = $('cx'), zoom = $('cxZoom');
-  var ths = [].slice.call(rail.children), cols = [].slice.call($('stColors').children), cur = 0, col = 0, req = 0;
+  var ths = [].slice.call(rail.children), cols = [].slice.call($('stColors').querySelectorAll('button')), cur = 0, col = 0, req = 0;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function src(c, i) { return dir + c + '-' + (i < 9 ? '0' : '') + (i + 1) + '.webp'; }
 
@@ -146,7 +146,7 @@
   zoom.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0; if (d) { e.preventDefault(); pick(cur + d); } });
 
   /* زر التشغيل ينزل إلى فيديو الحركة ويشغّله */
-  $('cxPlay').addEventListener('click', function () {
+  if ($('cxPlay')) $('cxPlay').addEventListener('click', function () {
     var v = main.querySelector('.st-v video'); stop();
     v.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); var p = v.play(); if (p && p.catch) p.catch(function () {});
   });

@@ -1,4 +1,6 @@
-/* مولّد المتجر من store-data.js: صفحة store.html وصفحات store/<slug>.html. التشغيل: node store-gen.js
+/* مولّد المتجر من store-data.js: صفحة store.html وصفحات store/<slug>.html.
+   يعمل وحده على GitHub عند كل رفع (من scripts/build-pages.js)، وللتجربة محلياً: node store-gen.js
+   إضافة قالب = مدخل في store-data.js + مجلد store/<slug>/، من تطبيق لوحة التحكم أو بالأداة «جهز.py».
    ويكتب أيضاً store-cards.js (بطاقات الرئيسية وعدد القوالب والمشتريات) وروابط المتجر في sitemap.xml.
    كل قالب يحتاج في store/<slug>/ أيضاً card.webp (640 بكسل) و wall.webp (320 بكسل) للرئيسية.
    القالب الذي buy فيه فارغ: زر الشراء يفتح رسالة «انتظرونا قريباً جداً»، ولا يُعلن لجوجل كمنتج معروض للبيع. */
@@ -7,29 +9,29 @@ const B = require('./blog-gen.js'), esc = B.esc;
 const w = {};
 new Function('window', fs.readFileSync(path.join(__dirname, 'store-data.js'), 'utf8'))(w);
 const S = w.STORE, SHOWN = 12;
+const pad = (n) => String(n).padStart(2, '0');
+/* اختياريان في بيانات القالب: sets عدد الألوان التي لها صور (الافتراضي كلها)، و vids الفيديوهات الموجودة (الافتراضي الاثنان) */
+const sets = (t) => t.sets || t.colors.length;
+const vids = (t) => t.vids || ['motion', 'colors'];
 
-/* أقسام صفحة المتجر: كل قالب في قسم واحد. قالب جديد؟ أضف اسمه هنا، وإلا توقف المولّد برسالة */
-const GROUPS = [
-  { t: 'uni', n: 'طلاب الجامعات', s: [
-    { id: 'grad', n: 'التخرج والمقررات', d: 'لعروض المقررات ومشروع التخرج ومناقشة الرسالة', of: 'riwaq riwaq-takharruj intilaqa tatweej dukkan oboor tahleeq' },
-    { id: 'research', n: 'الأبحاث العلمية', d: 'من خطة البحث إلى النتائج والمؤتمر', of: 'bosla minassa tabshoor khayt miadad muharrik balsam tatabo fihris adasa muallaqa' }] },
-  { t: 'teach', n: 'المعلمون', s: [
-    { id: 'games', n: 'المسابقات والألعاب', d: 'مسابقات فرق وألعاب مراجعة يقودها الطلاب بالنقر', of: 'tahaddi suood halaba dawwara tatabuq makhraj kanz' },
-    { id: 'lessons', n: 'الدروس والحصص', d: 'حصص تفاعلية للعلوم والرياضيات واللغة العربية', of: 'madar fudool jozaya burhan malaab yaraa' },
-    { id: 'training', n: 'ملفات المعلم والتدريب', d: 'ملف الإنجاز والورش والدورات والخطط الفردية', of: 'shawahid labina qabas ala-mahl' }] },
-  { t: 'work', n: 'الأعمال والإدارة', s: [
-    { id: 'plans', n: 'الخطط والتقارير', d: 'للخطة الاستراتيجية والتشغيلية وتقارير الأداء', of: 'tharwa hasad muashir rafia eeqa sada atheer' },
-    { id: 'company', n: 'الشركات والاستثمار', d: 'للملف التعريفي وعروض الأسعار والمستثمرين', of: 'sarh noqta meezan qeema ofoq ataa' },
-    { id: 'staff', n: 'الموظفون والسياسات', d: 'للتهيئة والأدلة والسلامة والأمن السيبراني', of: 'mahatta hisn yaqza miftah meethaq daffa' }] },
-  { t: '', n: 'مجالات أخرى', s: [
-    { id: 'medical', n: 'الصحة', d: 'للحالات السريرية والتوعية وجودة المستشفيات', of: 'wateen afiya jahiziya insat' },
-    { id: 'occasions', n: 'المناسبات', d: 'ليوم التأسيس ورمضان والعيد والحج', of: 'asala nafahat' }] }];
+/* أقسام صفحة المتجر من store-sections.js، وكل قالب يذكر قسمه في shelf. القسم الفارغ لا يظهر */
+new Function('window', fs.readFileSync(path.join(__dirname, 'store-sections.js'), 'utf8'))(w);
+const seen = {};
+S.forEach((t) => {
+  const bad = (m) => { throw new Error(`المتجر: القالب «${t.name || t.slug}» ${m}`); };
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug || '') || seen[t.slug]) bad('رابطه غير صالح أو مكرر: ' + t.slug);
+  seen[t.slug] = 1;
+  if (!w.STORE_SECTIONS.some((g) => g.s.some((s) => s.id === t.shelf))) bad('قسمه غير معروف: ' + t.shelf);
+  const need = ['card', 'cover', 'wall'].map((f) => f + '.webp');
+  for (let p = 0; p < sets(t); p++) for (let i = 1; i <= SHOWN; i++) need.push(`${p}-${pad(i)}.webp`);
+  vids(t).forEach((v) => { need.push(v + '.mp4'); if (v === 'colors') need.push('colors.webp'); });
+  const miss = need.filter((f) => !fs.existsSync(path.join(__dirname, 'store', t.slug, f)));
+  if (miss.length) bad('تنقصه ملفات: ' + miss.join(' '));
+});
+const GROUPS = w.STORE_SECTIONS.map((g) => ({ t: g.t, n: g.n, s: g.s.map((s) => ({ ...s, items: S.filter((t) => t.shelf === s.id) })).filter((s) => s.items.length) })).filter((g) => g.s.length);
 const SHELVES = GROUPS.reduce((a, g) => a.concat(g.s), []);
-SHELVES.forEach((s) => { s.items = s.of.split(' ').map((x) => { const t = S.find((y) => y.slug === x); if (!t) throw new Error('الأقسام: لا يوجد قالب ' + x); if (t.shelf) throw new Error('الأقسام: مكرر ' + x); t.shelf = s.id; return t; }); });
-S.forEach((t) => { if (!t.shelf) throw new Error('الأقسام: أضف القالب ' + t.slug + ' إلى قسم في GROUPS'); });
 
 const count = (n) => n === 1 ? 'قالب واحد' : n === 2 ? 'قالبان' : n < 11 ? n + ' قوالب' : n + ' قالباً';
-const pad = (n) => String(n).padStart(2, '0');
 const sar = (p) => Math.round(p * 3.75);
 const list = (a, cls) => `<ul class="${cls}">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 /* قوالب المتجر عربية، فصفحاته عربية دائماً: نحذف زر اللغة */
@@ -62,8 +64,11 @@ function page(t) {
   const tall = t.size[1] > t.size[0];
   const thumbs = Array.from({ length: SHOWN }, (_, i) =>
     `<button type="button" class="cx-th${i ? '"' : ' on" aria-current="true"'} aria-label="الشريحة ${i + 1}"><img ${i > 5 ? 'loading="lazy" ' : ''}decoding="async" width="${t.size[0]}" height="${t.size[1]}" src="${dir}0-${pad(i + 1)}.webp" alt="" /></button>`).join('');
-  const colors = t.colors.map((c, i) =>
-    `<button type="button" class="cx-c" aria-pressed="${!i}" aria-label="${esc(c[0])}" title="${esc(c[0])}">${c[1].map((h) => `<i style="background:#${h}"></i>`).join('')}</button>`).join('');
+  const bars = (c) => c[1].map((h) => `<i style="background:#${h}"></i>`).join('');
+  const colors = t.colors.map((c, i) => i < sets(t)
+    ? `<button type="button" class="cx-c" aria-pressed="${!i}" aria-label="${esc(c[0])}" title="${esc(c[0])}">${bars(c)}</button>`
+    : `<span class="cx-c" title="${esc(c[0])}">${bars(c)}</span>`).join('');
+  const V = vids(t);
   const shelf = SHELVES.find((s) => s.id === t.shelf);
   const buy = (id) => `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ القالب بـ ${t.price} دولارات</a>`;
   const video = (f, poster, s, d) => `<figure class="st-v"><video controls preload="none" playsinline poster="${dir}${poster}" src="${dir}${f}" aria-label="${s}"></video><figcaption><b>${s}</b><span>${d}</span></figcaption></figure>`;
@@ -79,7 +84,7 @@ function page(t) {
             <ul class="cx-meta"><li>${t.slides} شريحة</li><li>${t.colors.length} ألوان</li><li>حركة مورف</li></ul>
             <p class="cx-lead">${esc(t.lead)}</p>
             <div class="cx-cols"><div id="stColors" role="group" aria-label="جرّب الألوان">${colors}</div><span id="cxCn" aria-live="polite">${esc(t.colors[0][0])}</span></div>
-            <div class="cx-buy">${buy(' id="stBuy"')}<button type="button" class="cx-play" id="cxPlay" aria-label="شاهد القالب يتحرك" title="شاهد القالب يتحرك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+            <div class="cx-buy">${buy(' id="stBuy"')}${V.length ? `<button type="button" class="cx-play" id="cxPlay" aria-label="شاهد القالب يتحرك" title="شاهد القالب يتحرك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>` : ''}</div>
             <p class="cx-note">نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%. الدفع والتحميل عبر بيكاليكا' : ''}</p>
             <div class="tp-rt" id="stRt"></div>
           </div>
@@ -87,10 +92,10 @@ function page(t) {
         <div class="cx-strip" id="stRail" role="group" aria-label="شرائح القالب">${thumbs}</div>
       </div>
       <dialog class="cx-zoom" id="cxZoom" aria-label="معاينة الشريحة"><img id="cxZi" alt="" /><div><button type="button" data-d="-1">السابقة</button><span id="stNo">1 من ${SHOWN}</span><button type="button" data-d="1">التالية</button><button type="button" data-d="0">إغلاق</button></div></dialog>
-      <section class="st-sec"><h2>شاهده يتحرك</h2><div class="st-vs">
-        ${video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها')}
-        ${video('colors.mp4', 'colors.webp', 'تغيير ألوان العرض كله', 'من داخل بوربوينت، في أقل من دقيقة')}
-      </div></section>
+      ${V.length ? `<section class="st-sec"><h2>شاهده يتحرك</h2><div class="st-vs">
+        ${[V.includes('motion') && video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها'),
+      V.includes('colors') && video('colors.mp4', 'colors.webp', 'تغيير ألوان العرض كله', 'من داخل بوربوينت، في أقل من دقيقة')].filter(Boolean).join('\n        ')}
+      </div></section>` : ''}
       <section class="st-sec st-two st-three"><div><h2>ماذا يصلك؟</h2>${list(t.gets, 'st-list')}</div><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
       <section class="st-sec st-faq"><h2>قبل أن تشتري</h2>
         <details><summary>هل يعمل على إصدار بوربوينت عندي؟</summary><p>يحتاج ${esc(t.needs)}</p></details>
@@ -154,6 +159,7 @@ function index() {
 }
 
 fs.writeFileSync(path.join(__dirname, 'store.html'), index());
+fs.readdirSync(path.join(__dirname, 'store')).forEach((f) => { if (f.endsWith('.html') && !seen[f.slice(0, -5)]) fs.unlinkSync(path.join(__dirname, 'store', f)); });
 S.forEach((t) => fs.writeFileSync(path.join(__dirname, 'store', t.slug + '.html'), page(t)));
 
 /* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
@@ -163,8 +169,8 @@ const put = (f, fn) => { const p = path.join(__dirname, f), a = fs.readFileSync(
 put('sitemap.xml', (x) => {
   const old = {}, today = new Date().toISOString().slice(0, 10), re = /\s*<url>\s*<loc>([^<]*\/store[^<]*)<\/loc>[\s\S]*?<\/url>/g;
   x = x.replace(/\r\n/g, '\n').replace(re, (m, u) => { old[u] = (m.match(/<lastmod>([^<]*)/) || [])[1]; return ''; });
-  const add = [['store.html', '0.9', 'weekly']].concat(S.map((t) => [`store/${t.slug}.html`, '0.8', 'monthly'])).map(([u, p, c]) =>
-    `  <url>\n    <loc>${B.SITE}${u}</loc>\n    <lastmod>${old[B.SITE + u] || today}</lastmod>\n    <changefreq>${c}</changefreq>\n    <priority>${p}</priority>\n  </url>\n`).join('');
+  const add = [['store.html', '0.9', 'weekly']].concat(S.map((t) => [`store/${t.slug}.html`, '0.8', 'monthly', t.date])).map(([u, p, c, d]) =>
+    `  <url>\n    <loc>${B.SITE}${u}</loc>\n    <lastmod>${old[B.SITE + u] || d || today}</lastmod>\n    <changefreq>${c}</changefreq>\n    <priority>${p}</priority>\n  </url>\n`).join('');
   return x.replace(/\s*<\/urlset>/, '\n' + add + '</urlset>');
 });
 console.log('store pages:', S.length);
