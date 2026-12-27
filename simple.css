@@ -526,5 +526,5 @@ html[dir="rtl"] .st-track .tl-card { direction: rtl; }
 @media (max-width: 768px) { .strip-grid:not(.has-live) .strip-item:last-child { grid-column: 1 / -1; } }
 
 /* خط الموجة الفاصل أحمر في الوضعين (أول الموقع وأعلى الفوتر) */
-body.simple .hx-wave .edge, body.simple .ft-wave .edge { stroke: #d91110; stroke-width: 2px; }
-body.simple:not(.light-mode) .hx-wave .edge, body.simple:not(.light-mode) .ft-wave .edge { stroke: #e61312; }
+body.simple .hx-wave .edge, body.simple .ft-wave .edge { stroke: #d91110; stroke-width: 1px; stroke-opacity: .45; }
+body.simple:not(.light-mode) .hx-wave .edge, body.simple:not(.light-mode) .ft-wave .edge { stroke: #e61312; stroke-opacity: .6; }
