@@ -37,6 +37,8 @@ const list = (a, cls) => `<ul class="${cls}">${a.map((x) => `<li>${esc(x)}</li>`
 /* قوالب المتجر عربية، فصفحاته عربية دائماً: نحذف زر اللغة */
 const NAV = B.NAV.replace(/\s*<button class="lang-toggle"[\s\S]*?<\/button>/, '').replace(/ if \(l === 'en'\) \{[^}]*\}/, '');
 if (/lang-toggle|'en'/.test(NAV)) throw new Error('NAV: تغيّر شكل زر اللغة في blog-gen.js');
+/* صفحات القوالب المدفوعة بلا واتساب: رابطها يوضع معاينةً في بيكاليكا، وهي تمنع وسائل التواصل الخارجية */
+const PNAV = NAV.replace(/\s*<a [^>]*wa\.me[^>]*>[\s\S]*?<\/a>/g, '');
 const head = B.head;
 const crumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) });
 
@@ -73,7 +75,7 @@ function page(t) {
   const buy = (id) => `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ القالب بـ ${t.price} دولارات</a>`;
   const video = (f, poster, s, d) => `<figure class="st-v"><video controls preload="none" playsinline poster="${dir}${poster}" src="${dir}${f}" aria-label="${s}"></video><figcaption><b>${s}</b><span>${d}</span></figcaption></figure>`;
 
-  return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img }) + NAV + `
+  return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img }) + PNAV + `
     <main class="bl-main tp-main st${tall ? ' st-tall' : ''}" data-dir="${dir}" lang="ar" dir="rtl">
       <div class="cx" id="cx">
         <div class="cx-in">
@@ -160,7 +162,11 @@ function index() {
 
 fs.writeFileSync(path.join(__dirname, 'store.html'), index());
 fs.readdirSync(path.join(__dirname, 'store')).forEach((f) => { if (f.endsWith('.html') && !seen[f.slice(0, -5)]) fs.unlinkSync(path.join(__dirname, 'store', f)); });
-S.forEach((t) => fs.writeFileSync(path.join(__dirname, 'store', t.slug + '.html'), page(t)));
+S.forEach((t) => {
+  const h = page(t);
+  if (/wa\.me|whatsapp/i.test(h)) throw new Error('رابط واتساب في صفحة قالب مدفوع: ' + t.slug);
+  fs.writeFileSync(path.join(__dirname, 'store', t.slug + '.html'), h);
+});
 
 /* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
 fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(S.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy }))) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
