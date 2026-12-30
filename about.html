@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- أيقونة المتصفح (Favicon) -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="image/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="image/icon-192.png" />
+    <link rel="apple-touch-icon" href="image/icon-180.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="تعرّف على Mr PowerPoint: قناة وموقع عربي لعروض بوربوينت. دروس مجانية، وقوالب جاهزة، وتصميم عروض حسب الطلب."
+    />
+    <title>من نحن - Mr PowerPoint</title>
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://mr-powerpoint.com/about.html" />
+    <meta name="theme-color" content="#E61312" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Mr PowerPoint" />
+    <meta property="og:title" content="من نحن - Mr PowerPoint" />
+    <meta property="og:description" content="تعرّف على Mr PowerPoint: قناة وموقع عربي لعروض بوربوينت. دروس مجانية، وقوالب جاهزة، وتصميم عروض حسب الطلب." />
+    <meta property="og:url" content="https://mr-powerpoint.com/about.html" />
+    <meta property="og:image" content="https://mr-powerpoint.com/image/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="simple.css" />
+    <style>
+      .ab-lead { margin: 0; font-size: 19px; line-height: 1.9; color: var(--ink); text-wrap: pretty; }
+      .privacy-content { font-size: 17px; line-height: 1.9; }
+      .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      .inner .privacy-content .ab-grid a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--mute); text-decoration: none; transition: border-color .2s; }
+      .inner .privacy-content .ab-grid a:hover { border-color: var(--rt); }
+      .ab-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      .ab-grid b { display: block; font-size: 19px; line-height: 1.6; color: var(--ink); }
+      .ab-grid span { display: block; font-size: 16px; line-height: 1.8; }
+      .privacy-content ul { padding-inline-start: 22px; }
+      @media (max-width: 640px) { .ab-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body class="simple inner">
+    <script>
+      /* تطبيق الثيم واللغة المحفوظين قبل أول رسم لمنع الوميض */
+      (function () {
+        try {
+          var t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
+          if (t !== 'dark') document.body.classList.add('light-mode');
+          if (l === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+            document.body.dir = 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <nav id="navbar">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logoo.png" alt="Mr PowerPoint" class="logo-img" />
+      </a>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button class="lang-toggle" onclick="toggleLang()">
+          <span class="lang-text lang-ar">عربي</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-text lang-en">EN</span>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="https://wa.me/963935919037" target="_blank" class="nav-cta" data-translate="nav_cta">تواصل معنا</a>
+      </div>
+    </nav>
+
+    <main class="privacy-page" style="padding: 100px 20px 24px; max-width: 940px; margin: 0 auto;">
+      <h1 class="section-title" data-translate="about_title" style="margin: 0 0 12px">من نحن</h1>
+      <p class="ab-lead" data-translate="about_lead">Mr PowerPoint قناة على يوتيوب وموقع عربي متخصص في عروض بوربوينت. نعلّمك كيف تصمم عرضك بنفسك، ونعطيك قوالب جاهزة تبدأ منها، ونصممه لك إن كان وقتك ضيقاً.</p>
+      <article class="privacy-content" data-translate-html="about_content">
+        <h2>ماذا تجد عندنا؟</h2>
+        <div class="ab-grid">
+          <a href="index.html#academy"><b>دروس مجانية</b><span>شروحات بالعربية على قناتنا في يوتيوب، خطوة بخطوة من داخل بوربوينت.</span></a>
+          <a href="templates.html"><b>37 قالباً مجانياً</b><span>نماذج الدروس نفسها، تحمّلها وتعدّل عليها مباشرة.</span></a>
+          <a href="store.html"><b>متجر الـ10 دولار</b><span>61 قالباً احترافياً للجامعة والمدرسة والعمل، كل واحد أكثر من 20 شريحة.</span></a>
+          <a href="index.html#services"><b>تصميم حسب الطلب</b><span>نصمم عرضك من الصفر، أو نحوّل عرضك الحالي إلى عرض احترافي.</span></a>
+        </div>
+        <h2>لمن نعمل؟</h2>
+        <p>لطالب يستعد لمناقشة مشروعه، ولمعلم يريد حصة تشد طلابه، ولموظف سيعرض خطته أو تقريره أمام الإدارة، ولكل من يريد أن يقدّم فكرته بشكل واضح ومرتب.</p>
+        <h2>كيف نعمل معك؟</h2>
+        <ul>
+          <li>نسلّم العرض المطلوب غالباً خلال 48 إلى 72 ساعة، حسب عدد الشرائح.</li>
+          <li>لك مراجعتان مجانيتان بعد التسليم.</li>
+          <li>تستلم ملف بوربوينت قابلاً للتعديل بالكامل.</li>
+          <li>ملفاتك سرية، ولا نستخدمها إلا لتنفيذ طلبك.</li>
+        </ul>
+      </article>
+      <aside class="bl-cta">
+        <h2 data-translate="about_cta_t">عندك عرض قادم؟</h2>
+        <p data-translate="about_cta_p">أخبرنا عن موضوعك وموعدك، ونرد عليك بعرض سعر بدون التزام.</p>
+        <div class="bl-cta-b">
+          <a class="btn-primary" href="index.html#request" data-translate="about_cta_1">اطلب تصميمك</a>
+          <a class="btn-outline" href="https://www.youtube.com/@Mr.PowerPoint.O" target="_blank" rel="noopener" data-translate="about_cta_2">قناتنا على يوتيوب</a>
+        </div>
+      </aside>
+    </main>
+
+    <script src="store-cards.js"></script>
+    <script src="templates-data.js"></script>
+    <script src="main.js"></script>
+    <script src="scrollbar.js"></script>
+  </body>
+</html>

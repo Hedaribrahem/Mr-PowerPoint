@@ -344,7 +344,30 @@ const translations = {
         <p>يحق لإدارة الموقع تعليق أو إيقاف الوصول إلى الموقع أو الخدمات في حال مخالفة هذه الشروط أو إساءة استخدام الموقع.</p>
         <h2>10. التواصل</h2>
         <p>في حال وجود أي استفسار يتعلق بشروط الاستخدام، يمكن التواصل معنا عبر وسائل الاتصال الرسمية الموجودة في الموقع.</p>`,
-    terms_back_home: 'العودة إلى الصفحة الرئيسية'
+    terms_back_home: 'العودة إلى الصفحة الرئيسية',
+    footer_about: 'من نحن',
+    about_title: 'من نحن',
+    about_lead: 'Mr PowerPoint قناة على يوتيوب وموقع عربي متخصص في عروض بوربوينت. نعلّمك كيف تصمم عرضك بنفسك، ونعطيك قوالب جاهزة تبدأ منها، ونصممه لك إن كان وقتك ضيقاً.',
+    about_content: `<h2>ماذا تجد عندنا؟</h2>
+        <div class="ab-grid">
+          <a href="index.html#academy"><b>دروس مجانية</b><span>شروحات بالعربية على قناتنا في يوتيوب، خطوة بخطوة من داخل بوربوينت.</span></a>
+          <a href="templates.html"><b>{templates} قالباً مجانياً</b><span>نماذج الدروس نفسها، تحمّلها وتعدّل عليها مباشرة.</span></a>
+          <a href="store.html"><b>متجر الـ10 دولار</b><span>{store} قالباً احترافياً للجامعة والمدرسة والعمل، كل واحد أكثر من 20 شريحة.</span></a>
+          <a href="index.html#services"><b>تصميم حسب الطلب</b><span>نصمم عرضك من الصفر، أو نحوّل عرضك الحالي إلى عرض احترافي.</span></a>
+        </div>
+        <h2>لمن نعمل؟</h2>
+        <p>لطالب يستعد لمناقشة مشروعه، ولمعلم يريد حصة تشد طلابه، ولموظف سيعرض خطته أو تقريره أمام الإدارة، ولكل من يريد أن يقدّم فكرته بشكل واضح ومرتب.</p>
+        <h2>كيف نعمل معك؟</h2>
+        <ul>
+          <li>نسلّم العرض المطلوب غالباً خلال 48 إلى 72 ساعة، حسب عدد الشرائح.</li>
+          <li>لك مراجعتان مجانيتان بعد التسليم.</li>
+          <li>تستلم ملف بوربوينت قابلاً للتعديل بالكامل.</li>
+          <li>ملفاتك سرية، ولا نستخدمها إلا لتنفيذ طلبك.</li>
+        </ul>`,
+    about_cta_t: 'عندك عرض قادم؟',
+    about_cta_p: 'أخبرنا عن موضوعك وموعدك، ونرد عليك بعرض سعر بدون التزام.',
+    about_cta_1: 'اطلب تصميمك',
+    about_cta_2: 'قناتنا على يوتيوب'
   },
   en: {
     nav_home: 'Home',
@@ -704,7 +727,30 @@ const translations = {
         <p>The site administration may suspend or terminate access to the site or services in case of breach of these terms or misuse of the site.</p>
         <h2>10. Contact</h2>
         <p>If you have any questions about the terms of use, you can contact us through the official contact methods available on the site.</p>`,
-    terms_back_home: 'Return to Home'
+    terms_back_home: 'Return to Home',
+    footer_about: 'About Us',
+    about_title: 'About Us',
+    about_lead: 'Mr PowerPoint is a YouTube channel and an Arabic website dedicated to PowerPoint presentations. We teach you how to design your own, give you ready templates to start from, and design it for you when time is short.',
+    about_content: `<h2>What will you find here?</h2>
+        <div class="ab-grid">
+          <a href="index.html#academy"><b>Free lessons</b><span>Arabic tutorials on our YouTube channel, step by step inside PowerPoint.</span></a>
+          <a href="templates.html"><b>{templates} free templates</b><span>The same designs from the lessons, ready to download and edit.</span></a>
+          <a href="store.html"><b>The $10 store</b><span>{store} professional Arabic templates for university, school and work, each with more than 20 slides.</span></a>
+          <a href="index.html#services"><b>Custom design</b><span>We design your presentation from scratch, or turn your current one into a professional one.</span></a>
+        </div>
+        <h2>Who is it for?</h2>
+        <p>Students preparing to defend a project, teachers who want an engaging lesson, employees presenting a plan or a report, and anyone who wants to present an idea clearly.</p>
+        <h2>How do we work with you?</h2>
+        <ul>
+          <li>We usually deliver within 48 to 72 hours, depending on the number of slides.</li>
+          <li>You get two free revisions after delivery.</li>
+          <li>You receive a fully editable PowerPoint file.</li>
+          <li>Your files are confidential and used only to complete your request.</li>
+        </ul>`,
+    about_cta_t: 'Have a presentation coming up?',
+    about_cta_p: 'Tell us your topic and deadline, and we will reply with a quote, no commitment.',
+    about_cta_1: 'Request a design',
+    about_cta_2: 'Our YouTube channel'
   }
 };
 
