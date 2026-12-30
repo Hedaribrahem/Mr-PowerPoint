@@ -1,9 +1,12 @@
-/* متجر الـ10 دولار في الصفحة الرئيسية: دليل بالفئات وأقسامها، وتحته قوالب القسم المختار (8 كحد أقصى) مع رابط لبقيتها.
+/* متجر الـ10 دولار في الصفحة الرئيسية: سطران من أفضل القوالب (BEST)، ثم دليل بالفئات وأقسامها.
+   عند اختيار قسم تظهر تحته قوالبه (8 كحد أقصى) مع رابط لبقيتها.
    الأقسام من store-sections.js، والقوالب من store-cards.js (يولّده store-gen.js)، والبطاقة نفسها بطاقة صفحة المتجر.
    تقليب الشرائح عند المرور والتقييم من store-page.js، ولذلك يُحمَّل بعد هذا الملف. */
 (function () {
   var S = window.STORE_CARDS || [], G = window.STORE_SECTIONS || [], host = document.getElementById('storeHome'), MAX = 8;
   if (!host || !S.length || !G.length) return;
+  /* أفضل القوالب التي يراها الزائر أولاً: ثمانية (سطران)، اثنان من كل فئة. لتغييرها بدّل الأسماء أو ترتيبها */
+  var BEST = ['intilaqa', 'dawwara', 'tharwa', 'asala', 'dukkan', 'madar', 'ofoq', 'wateen'];
   /* الترجمة الإنجليزية للأقسام. القسم الذي لا ترجمة له يظهر باسمه العربي */
   var TR = {
     uni: ['University students'], teach: ['Teachers'], work: ['Business'], more: ['Other fields'],
@@ -36,26 +39,29 @@
   };
 
   function card(t) {
-    return '<a class="st-card" hidden dir="rtl" lang="ar" href="store/' + t.s + '.html" data-s="' + t.s + '">' +
+    return '<a class="st-card" dir="rtl" lang="ar" href="store/' + t.s + '.html" data-s="' + t.s + '">' +
       '<span class="st-ci"><img loading="lazy" decoding="async" width="640" height="360" src="store/' + t.s + '/card.webp" alt="' + esc(t.t) + '" /><span class="st-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>' +
       '<span class="st-ct"><b>' + esc(t.c) + '</b><span>' + esc(t.n) + ' · ' + t.l + ' شريحة</span><span class="st-rt" data-k="t_store_' + t.s + '"></span></span>' +
       '<span class="st-cs"><span class="st-cp" dir="ltr">$' + t.p + '</span><span class="st-pal" title="' + t.k.length + ' ألوان جاهزة">' + t.k.map(function (c) { return '<i style="background:#' + c + '"></i>'; }).join('') + '</span></span></a>';
   }
-  host.innerHTML = '<div class="sh-dir" id="shDir" role="group">' + groups.map(function (g) {
+  var best = BEST.map(function (s) { return S.filter(function (t) { return t.s === s; })[0]; }).filter(Boolean);
+  host.innerHTML = '<div class="sh-grid sh-best">' + best.map(card).join('') + '</div>' +
+    '<h3 class="sh-ask" id="shAsk"></h3><div class="sh-dir" id="shDir" role="group" aria-labelledby="shAsk">' + groups.map(function (g) {
     return '<div class="sh-g"><button type="button" class="sh-h" data-t="' + g.id + '" aria-controls="shGrid"></button><div class="sh-l">' + g.s.map(function (x) {
       return '<button type="button" class="sh-i" data-t="' + x.id + '" aria-controls="shGrid"><span></span><small>' + x.all.length + '</small></button>';
     }).join('') + '</div></div>';
   }).join('') + '</div>' +
-    '<div class="sh-top"><div aria-live="polite"><h3 id="shT"></h3><p id="shD"></p></div><a class="st-all" id="shAll"></a></div>' +
-    '<div class="sh-grid" id="shGrid">' + S.map(card).join('') + '</div>';
+    '<div id="shRes" hidden><div class="sh-top"><div aria-live="polite"><h3 id="shT"></h3><p id="shD"></p></div><a class="st-all" id="shAll"></a></div>' +
+    '<div class="sh-grid" id="shGrid">' + S.map(card).join('') + '</div></div>';
 
   var $ = function (i) { return document.getElementById(i); };
   var dir = $('shDir'), grid = $('shGrid'), btns = [].slice.call(dir.querySelectorAll('button')), el = {}, cur;
   [].forEach.call(grid.children, function (c) { el[c.getAttribute('data-s')] = c; });
   function text() {
     var x = by[cur], en = EN();
-    dir.setAttribute('aria-label', en ? 'Store sections' : 'أقسام المتجر');
+    $('shAsk').textContent = en ? 'Find templates for your field' : 'اختر مجالك لترى قوالبه';
     btns.forEach(function (b) { (b.querySelector('span') || b).textContent = name(by[b.getAttribute('data-t')]); });
+    if (!x) return;
     $('shT').textContent = name(x); $('shD').textContent = about(x);
     $('shAll').textContent = en ? 'See all in the store' : 'عرض الكل في المتجر';
     $('shAll').href = 'store.html' + (x.to ? '#' + x.to : '');
@@ -68,13 +74,20 @@
     grid.scrollLeft = 0;
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === id ? 'true' : 'false'); });
     [].forEach.call(dir.children, function (d, i) { d.classList.toggle('on', groups[i] === g); });
+    $('shRes').hidden = false;
     text();
+  }
+  /* إن كانت القوالب المختارة أسفل الشاشة نرفع الدليل إلى أعلاها لتظهر مع الدليل */
+  function reveal() {
+    if ($('shRes').getBoundingClientRect().top < innerHeight * 0.55) return;
+    var n = document.querySelector('nav'), y = $('shAsk').getBoundingClientRect().top + pageYOffset - (n ? n.offsetHeight : 0) - 16;
+    window.scrollTo({ top: y, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   dir.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    pick(b.getAttribute('data-t'));
+    pick(b.getAttribute('data-t')); reveal();
     if (window.mrTrack) window.mrTrack('store_section_click', { section: cur, link_location: 'home_store' });
   });
-  pick(groups[0].id);
+  text();
   new MutationObserver(text).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
