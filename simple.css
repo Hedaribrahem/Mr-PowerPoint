@@ -497,6 +497,8 @@ a.st-all { display: inline-flex; align-items: center; text-decoration: none; }
   .sh-grid .st-card { flex: none; width: 272px; scroll-snap-align: start; }
 }
 
+@media (max-width: 560px) { .sh-top h3 { font-size: 18px; } .sh-top p { display: none; } }
+
 /* لا تبقى كلمة وحيدة في السطر الأخير */
 .simple .hx-sub { text-wrap: balance; }
 
