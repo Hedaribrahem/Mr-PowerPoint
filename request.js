@@ -16,10 +16,13 @@
   ];
   var S = {
     ar: {
-      label: 'اطلب خدمتك', title: 'أخبرنا عن مشروعك', sub: 'املأ النموذج وسنتواصل معك في أقرب وقت. بدون التزام.',
+      label: 'اطلب خدمتك', title: 'اطلب عرضاً مخصصاً لك', sub: 'نصمم عرضك من الصفر حسب موضوعك وهويتك. أرسل التفاصيل، ونرد عليك بعرض سعر واضح.',
+      from: function (n) { return 'تبدأ الأسعار من ' + n + (n > 2 && n < 11 ? ' دولارات' : ' دولاراً'); }, fromD: 'السعر النهائي حسب عدد الشرائح ونوع العمل، وتعرفه قبل أن نبدأ.',
+      pts: [['تصميم خاص بك', 'لا قالب مكرر: ألوانك وشعارك ومحتواك.'], ['تسليم خلال 48 إلى 72 ساعة غالباً', 'وإن كان موعدك أقرب فاكتبه في الطلب.'], ['مراجعتان بعد التسليم', 'ضمن السعر نفسه، بلا رسوم إضافية.'], ['ملف بوربوينت قابل للتعديل', 'تغيّر النصوص والصور بنفسك لاحقاً.']],
       name: 'الاسم', contact: 'واتساب أو بريد إلكتروني', service: 'الخدمة المطلوبة', pick: 'اختر الخدمة…',
       desc: 'تفاصيل المشروع', descPh: 'عدد الشرائح تقريباً، موضوع العرض، المناسبة، أي ملاحظات…', dl: 'الموعد المطلوب (اختياري)', dlPh: 'مثال: خلال أسبوع',
-      send: 'إرسال الطلب', sending: 'جارٍ الإرسال…',
+      send: 'اطلب عرض السعر', sending: 'جارٍ الإرسال…',
+      free: 'تعرف السعر أولاً، ثم تقرر.',
       legal: 'بإرسال الطلب أنت توافق على <a href="privacy.html">سياسة الخصوصية</a>. نستخدم بياناتك للرد على طلبك فقط.',
       cta: 'اطلب عبر النموذج',
       eName: 'اكتب اسمك.', eContact: 'اكتب رقم واتساب (مع رمز الدولة) أو بريداً إلكترونياً صحيحاً.', eService: 'اختر الخدمة المطلوبة.', eDesc: 'اكتب تفاصيل أكثر قليلاً عن مشروعك (10 أحرف على الأقل).',
@@ -29,10 +32,13 @@
       waMsg: function (r, sv, n) { return 'مرحباً، أرسلت طلباً من الموقع (رقم ' + r + ').\nالخدمة: ' + sv + '\nالاسم: ' + n; }
     },
     en: {
-      label: 'Request a service', title: 'Tell us about your project', sub: "Fill in the form and we'll get back to you soon. No commitment.",
+      label: 'Request a service', title: 'Order a custom presentation', sub: 'We design your presentation from scratch around your topic and brand. Send the details and we will reply with a clear quote.',
+      from: function (n) { return 'Prices start at $' + n; }, fromD: 'The final price depends on the number of slides and the type of work, and you know it before we start.',
+      pts: [['Designed for you', 'Not a reused template: your colors, logo and content.'], ['Usually delivered in 48 to 72 hours', 'If your deadline is closer, write it in the request.'], ['Two revisions after delivery', 'Included in the price, no extra fees.'], ['Editable PowerPoint file', 'Change texts and images yourself later.']],
       name: 'Name', contact: 'WhatsApp or email', service: 'Service needed', pick: 'Choose a service…',
       desc: 'Project details', descPh: 'Approx. number of slides, topic, occasion, any notes…', dl: 'Deadline (optional)', dlPh: 'e.g. within a week',
-      send: 'Send request', sending: 'Sending…',
+      send: 'Get my quote', sending: 'Sending…',
+      free: 'You see the price first, then decide.',
       legal: 'By sending this request you agree to the <a href="privacy.html">Privacy Policy</a>. We use your details only to reply to you.',
       cta: 'Request via form',
       eName: 'Please enter your name.', eContact: 'Enter a WhatsApp number (with country code) or a valid email.', eService: 'Please choose a service.', eDesc: 'Please add a few more details (at least 10 characters).',
@@ -59,12 +65,22 @@
     if (old) { dr = {}; ['n', 'c', 'v', 'd', 'dl'].forEach(function (k) { dr[k] = old.elements[k].value; }); }
     sec.innerHTML =
       '<div class="section-header"><div><div class="section-label">' + s.label + '</div><h2 class="section-title">' + s.title + '</h2><p class="section-subtitle">' + s.sub + '</p></div></div>' +
-      '<div class="rq-card">' + (done ? ok(done) : form()) + '</div>';
+      '<div class="rq-lay"><aside class="rq-side">' + side() + '</aside><div class="rq-card">' + (done ? ok(done) : form()) + '</div></div>';
     var cta = document.getElementById('rqCta'); if (cta) cta.textContent = s.cta;
     var nf = sec.querySelector('.rq-form');
     if (dr && nf) Object.keys(dr).forEach(function (k) { nf.elements[k].value = dr[k]; });
     if (nf && pre && !(dr && dr.v)) nf.elements.v.value = pre;
     bind();
+  }
+  /* أقل سعر من pricing-data.js (لوحة التحكم ← الأسعار). لا يظهر إن كان قسم الأسعار مخفياً أو بلا أرقام */
+  function minPrice() {
+    var P = window.PRICING || {}, a = !P.show ? [] : (P.items || []).map(function (x) { return +(/\d+/.exec(x.p || '') || [0])[0]; }).filter(Boolean);
+    return a.length ? Math.min.apply(null, a) : 0;
+  }
+  function side() {
+    var s = L(), m = minPrice();
+    return (m ? '<div class="rq-price"><b>' + s.from(m) + '</b><span>' + s.fromD + '</span></div>' : '') +
+      '<ul>' + s.pts.map(function (p) { return '<li><b>' + p[0] + '</b><span>' + p[1] + '</span></li>'; }).join('') + '</ul>';
   }
   function form() {
     var s = L(), en = EN();
@@ -76,7 +92,7 @@
       '<label class="rq-f"><span>' + s.desc + '</span><textarea class="cm-text" name="d" maxlength="1500" rows="5" placeholder="' + esc(s.descPh) + '" required></textarea></label>' +
       '<label class="rq-f"><span>' + s.dl + '</span><input class="cm-name" name="dl" maxlength="60" placeholder="' + esc(s.dlPh) + '" /></label>' +
       '<input class="cm-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
-      '<div class="rq-act"><button class="cm-send" type="submit">' + s.send + '</button><span class="cm-msg" role="status"></span></div>' +
+      '<div class="rq-act"><button class="cm-send" type="submit">' + s.send + '</button><span class="rq-free">' + s.free + '</span><span class="cm-msg" role="status"></span></div>' +
       '<p class="cm-legal">' + s.legal + '</p></form>';
   }
   function ok(d) {

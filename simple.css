@@ -503,6 +503,21 @@ a.st-all { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 860px) { .sh-best { display: grid; grid-template: repeat(2, auto) / none; grid-auto-flow: column; grid-auto-columns: 244px; gap: 12px; } .sh-best .st-card { width: auto; } .sh-ask { margin-top: 30px; } }
 @media (max-width: 560px) { .sh-top h3 { font-size: 18px; } .sh-top p { display: none; } }
 
+/* قسم الطلب المخصص: السعر وما يحصل عليه العميل بجانب النموذج */
+.rq-lay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 48px; align-items: start; }
+.rq-lay .rq-card { width: 100%; max-width: none; margin: 0; }
+.rq-price { padding: 20px 22px; border-radius: 16px; background: var(--tint); }
+.rq-price b { display: block; font-size: 23px; line-height: 1.5; color: var(--rt); }
+.rq-price span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.7; color: var(--ink); }
+.rq-side ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.rq-side li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rq-side li:last-child { border: 0; }
+.rq-side li b { display: block; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.rq-side li span { font-size: 16px; line-height: 1.7; color: var(--mute); }
+.rq-free { font-size: 15px; color: var(--mute); }
+.rq-act:has(.cm-msg:not(:empty)) .rq-free { display: none; }
+@media (max-width: 900px) { .rq-lay { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rq-side li { padding: 10px 0; } }
+
 /* لا تبقى كلمة وحيدة في السطر الأخير */
 .simple .hx-sub { text-wrap: balance; }
 
