@@ -169,7 +169,7 @@ S.forEach((t) => {
 });
 
 /* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
-fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(S.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy }))) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
+fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(S.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy, h: t.shelf, c: t.cat, l: t.slides, k: t.colors.map((c) => c[1][0]) }))) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
 const put = (f, fn) => { const p = path.join(__dirname, f), a = fs.readFileSync(p, 'utf8'), b = fn(a); if (b !== a) fs.writeFileSync(p, b); };
 /* sitemap: نحافظ على تاريخ كل رابط موجود، ونضيف الجديد بتاريخ اليوم */
 put('sitemap.xml', (x) => {

@@ -463,20 +463,39 @@ a.st-all { display: inline-flex; align-items: center; text-decoration: none; }
 .st-tall .st-v video { object-fit: contain; }
 @media (max-width: 560px) {
 }
-/* الرئيسية: صفّا المتجر المتحركان */
-.st-rows { display: grid; gap: 20px; margin-inline: calc(50% - 50vw); padding-block: 4px; }
-.st-row { overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.st-track { display: flex; column-gap: 20px; width: max-content; will-change: transform; }
-.simple .st-track .tl-card { flex: none; display: flex; flex-direction: column; width: 330px; cursor: pointer; }
-html[dir="rtl"] .st-track .tl-card { direction: rtl; }
-.simple .st-track .tl-card:focus-visible { box-shadow: inset 0 0 0 3px var(--rt); }
-.simple .st-track .tl-glass { flex: 1; align-items: flex-start; }
-.simple .st-track .tl-desc { -webkit-line-clamp: 1; }
-.simple .st-track .tl-dl { flex: none; min-height: 44px; padding: 8px 16px; border: 0; font-family: inherit; cursor: pointer; }
-.simple .st-track .tl-cms { min-height: 84px; }
-.simple .st-track .tl-cmt { -webkit-line-clamp: 1; }
+/* الرئيسية: دليل أقسام المتجر (كل فئة عمود) وتحته قوالب القسم المختار */
+.sh-dir { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.sh-g { padding: 18px 14px 16px; }
+.sh-g + .sh-g { border-inline-start: 1px solid var(--line); }
+.sh-h, .sh-i { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0; border-radius: 10px; background: none; color: var(--ink); font-family: inherit; text-align: start; cursor: pointer; }
+.sh-h { min-height: 46px; padding: 6px 12px; font-size: 19px; font-weight: 700; }
+.sh-i { min-height: 44px; padding: 6px 12px; font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--mute); }
+.sh-i small { font-size: 14px; }
+.sh-h:hover, .sh-i:hover { background: var(--soft); color: var(--ink); }
+.sh-dir button[aria-pressed="true"] { background: #d91110; color: #fff; }
+.sh-dir button:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; }
+.sh-top { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 32px 0 18px; }
+.sh-top h3 { margin: 0; font-size: clamp(21px, 2vw, 26px); font-weight: 700; line-height: 1.5; color: var(--ink); }
+.sh-top p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--mute); }
+.sh-top p:empty { display: none; }
+.sh-top .st-all { display: inline-flex; align-items: center; text-decoration: none; }
+.sh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 18px; }
 .no-ic svg { display: none; }
-@media (max-width: 560px) { .st-rows { gap: 14px; } .st-track { column-gap: 14px; } .simple .st-track .tl-card { width: 280px; } }
+@media (max-width: 1180px) { .sh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sh-h { font-size: 17px; } .sh-i { font-size: 15px; } }
+@media (max-width: 860px) {
+  /* الجوال: الفئات أربعة أزرار، وتحتها أقسام الفئة المفتوحة، والقوالب صف يُسحب بالإصبع */
+  .sh-dir { grid-template-columns: 1fr 1fr; gap: 8px; border: 0; background: none; }
+  .sh-g { display: contents; }
+  .sh-h { justify-content: center; min-height: 52px; border: 1px solid var(--line); background: var(--card); font-size: 16px; text-align: center; }
+  .sh-g.on .sh-h { border-color: var(--rt); }
+  .sh-l { display: none; order: 1; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .sh-g.on .sh-l { display: flex; }
+  .sh-i { width: auto; padding: 6px 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .sh-top { align-items: center; margin: 24px 0 14px; }
+  .sh-top p { font-size: 15px; }
+  .sh-grid { display: flex; gap: 12px; margin-inline: -20px; padding: 2px 20px 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .sh-grid .st-card { flex: none; width: 272px; scroll-snap-align: start; }
+}
 
 /* لا تبقى كلمة وحيدة في السطر الأخير */
 .simple .hx-sub { text-wrap: balance; }
