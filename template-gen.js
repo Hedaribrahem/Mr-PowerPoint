@@ -108,7 +108,7 @@
       '          </div>\n        </div>\n' +
       (o ? infoHtml(t) :
       '        <section class="tp-text"><h2 data-en="About this template">عن هذا القالب</h2><p data-en="' + esc(t.pe || ds[1]) + '">' + esc(t.p || ds[0]) + '</p>' +
-      '<h2 data-en="How to use it">كيف تستخدمه؟</h2><ol><li data-en="Press Download and open the file from Google Drive.">اضغط «تحميل القالب» وافتح الملف من Google Drive.</li>' +
+      '<h2 data-en="How to use it">كيف تستخدمه؟</h2><ol><li data-en="Press Download, save the ZIP from Google Drive, then extract it.">اضغط «تحميل القالب»، ونزّل الملف المضغوط من Google Drive، ثم استخرجه.</li>' +
       '<li data-en="Open it in PowerPoint and replace the text, colors and images with yours.">افتحه في PowerPoint، واستبدل النصوص والألوان والصور بمحتواك.</li>' +
       '<li data-en="Need a custom design? Message us on WhatsApp.">تحتاج تصميماً خاصاً بهويتك؟ راسلنا على واتساب.</li></ol></section>\n') +
       '        <section class="tp-cm" id="tpCm" aria-label="تعليقات"></section>\n' +
