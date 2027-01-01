@@ -6,6 +6,9 @@
   var B = root.BlogGen || (typeof require !== 'undefined' ? require('./blog-gen.js') : null);
   var SITE = B.SITE, esc = B.esc;
   var YT = 'https://www.youtube.com/@Mr.PowerPoint.O';
+  /* يضبطهما scripts/build-pages.js قبل التوليد: شرح القوالب (template-info.js)، وعناوين المقالات، وفيديوهات الدروس */
+  var X = { info: {}, posts: {}, videos: {} };
+  function inf(t) { return X.info[num(t)] || null; }
 
   function slug(t) { return String(t.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function url(t) { return SITE + 'template/' + slug(t) + '.html'; }
@@ -30,14 +33,34 @@
     'عرض 3D': ['قالب عرض ثلاثي الأبعاد يضيف عمقاً وحركة لعرضك التقديمي ويجعله أكثر لفتاً للانتباه، ويعمل داخل PowerPoint مباشرة.',
       'A 3D-style template that adds depth and motion to your presentation and makes it stand out. Works directly inside PowerPoint.']
   };
+  function short(s) { return s && s.length < 40 ? s : ''; }
   function kind(t) { return KIND[t.d] || ['قالب عرض تقديمي احترافي بتصميم عصري وقابل للتعديل بالكامل داخل PowerPoint.', 'A modern, fully editable professional PowerPoint presentation template.']; }
 
-  function titleOf(t) { return 'قالب PowerPoint جاهز: ' + (t.d || 'عرض تقديمي') + ' (' + t.name + ') | Mr PowerPoint'; }
-  function descOf(t) { return 'حمّل قالب PowerPoint جاهزاً مجاناً: ' + (t.d || 'عرض تقديمي') + ' رقم ' + num(t) + '. معاينة الشرائح، تقييمات وتعليقات الزوار، وقابل للتعديل بالكامل.'; }
+  function titleOf(t) { var o = inf(t); if (o) return o.t + ' (مجاني) | Mr PowerPoint'; return 'قالب PowerPoint جاهز: ' + (t.d || 'عرض تقديمي') + ' (' + t.name + ') | Mr PowerPoint'; }
+  function h1Of(t) { var o = inf(t); return o ? o.t : 'قالب PowerPoint جاهز: ' + (t.d || t.name) + ' (' + t.name + ')'; }
+  function list(a, tag) { return '<' + (tag || 'ul') + '>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</' + (tag || 'ul') + '>'; }
+  /* الشرح الخاص بالقالب. عربي فقط، ويختفي في العرض الإنجليزي */
+  function infoHtml(t) {
+    var o = inf(t); if (!o) return '';
+    var v = X.videos[num(t)], posts = (o.a || []).filter(function (s) { return X.posts[s]; });
+    return '        <section class="tp-info" lang="ar" dir="rtl">\n' +
+      '          <dl class="ti-facts"><div><dt>الشرائح</dt><dd>' + esc(o.f[0]) + '</dd></div><div><dt>الخط</dt><dd>' + esc(o.f[1]) + '</dd></div><div><dt>الحركة</dt><dd>' + esc(o.f[2]) + '</dd></div><div><dt>المقاس</dt><dd>عريض 16:9</dd></div></dl>\n' +
+      '          <div class="ti-g">\n' +
+      '            <div><h2>ماذا في الملف؟</h2>' + o.in.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>\n' +
+      '            <div><h2>متى يناسبك؟</h2>' + list(o.use) + '</div>\n' +
+      '            <div class="ti-ex"><h2>مثال: ' + esc(o.ex[0]) + '</h2>' + list(o.ex[1]) + '</div>\n' +
+      '            <div><h2>كيف تعدّله؟</h2>' + list(o.how, 'ol') + (v ? '<p><a href="https://www.youtube.com/watch?v=' + esc(v) + '" target="_blank" rel="noopener">شاهد كيف صُمم هذا القالب</a></p>' : '') + '</div>\n' +
+      '            <div><h2>انتبه قبل العرض</h2>' + list(o.w) + '</div>\n' +
+      '            <div class="ti-q"><h2>أسئلة عن هذا القالب</h2>' + o.q.map(function (q) { return '<h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p>'; }).join('') + '</div>\n' +
+      '          </div>\n' +
+      (posts.length ? '          <div class="ti-a"><h2>مقالات تساعدك في هذا العرض</h2><ul>' + posts.map(function (s) { return '<li><a href="blog/' + s + '.html">' + esc(X.posts[s]) + '</a></li>'; }).join('') + '</ul></div>\n' : '') +
+      '          <p class="ti-l">القالب مجاني لدراستك وعملك. اقرأ <a href="terms.html">شروط استخدام القوالب</a>.</p>\n        </section>\n';
+  }
+  function descOf(t) { var o = inf(t); if (o) return o.d + ' حمّله مجاناً.'; return 'حمّل قالب PowerPoint جاهزاً مجاناً: ' + (t.d || 'عرض تقديمي') + ' رقم ' + num(t) + '. معاينة الشرائح، تقييمات وتعليقات الزوار، وقابل للتعديل بالكامل.'; }
 
   function relCard(t) {
-    return '<a class="tp-rc" href="template/' + slug(t) + '.html"><span class="tp-rci"><img loading="lazy" decoding="async" src="' + esc(ip(t.img)) + '" alt="' + esc('قالب PowerPoint جاهز ' + (t.d || '') + ' رقم ' + num(t)) + '" /></span>' +
-      '<b>' + esc(t.name) + '</b><span>' + esc(t.d || '') + '</span></a>';
+    return '<a class="tp-rc" href="template/' + slug(t) + '.html"><span class="tp-rci"><img loading="lazy" decoding="async" src="' + esc(ip(t.img)) + '" alt="' + esc(h1Of(t)) + '" /></span>' +
+      '<b' + (inf(t) ? ' data-en="' + esc(inf(t).te) + '"' : '') + '>' + esc(inf(t) ? inf(t).t : t.name) + '</b><span>' + esc(inf(t) ? t.name : t.d || '') + '</span></a>';
   }
 
   function pageHtml(t, list) {
@@ -46,10 +69,10 @@
     var rel = same.slice(0, 4);
     if (rel.length < 4) all.forEach(function (x) { if (rel.length < 4 && x !== t && rel.indexOf(x) < 0) rel.push(x); });
     var thumbs = [t.img].concat(t.imgs || []).filter(function (p, i, a) { return a.indexOf(p) === i; });
-    var alt = 'قالب PowerPoint جاهز ' + (t.d || '') + ' رقم ' + num(t);
+    var alt = h1Of(t), o = inf(t), lead = o ? o.d : t.p || ds[0], leadEn = o ? o.de : t.pe || ds[1];
     var image = SITE + ip(t.img);
     var ld = { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'CreativeWork', '@id': u + '#template', url: u, name: 'قالب PowerPoint: ' + (t.d || t.name) + ' (' + t.name + ')', description: descOf(t), inLanguage: 'ar',
+      { '@type': 'CreativeWork', '@id': u + '#template', url: u, name: h1Of(t), description: descOf(t), inLanguage: 'ar',
         image: image, genre: t.d || 'PowerPoint template', isAccessibleForFree: true, isPartOf: { '@id': SITE + 'templates.html#page' }, publisher: { '@id': SITE + '#org' } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE },
@@ -61,7 +84,7 @@
       '    <main class="bl-main tp-main" data-name="' + esc(t.name) + '">\n' +
       '      <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html" data-en="Home">الرئيسية</a><span>/</span><a href="templates.html" data-en="Templates">القوالب</a><span>/</span><span>' + esc(t.name) + '</span></div>\n' +
       '      <article class="tp">\n' +
-      '        <header class="bl-head"><span class="bl-tag" data-en="' + esc(t.e || '') + '">' + esc(t.d || 'قالب') + '</span><h1 data-en="Ready PowerPoint template: ' + esc(t.e || t.name) + ' (' + esc(t.name) + ')">قالب PowerPoint جاهز: ' + esc(t.d || t.name) + ' (' + esc(t.name) + ')</h1></header>\n' +
+      '        <header class="bl-head"><span class="bl-tag" data-en="' + esc(short(t.e) || 'Presentation') + '">' + esc(short(t.d) || 'عرض تقديمي') + '</span><h1 data-en="' + esc(o ? o.te : 'Ready PowerPoint template: ' + (t.e || t.name) + ' (' + t.name + ')') + '">' + esc(h1Of(t)) + '</h1></header>\n' +
       '        <div class="tp-grid">\n' +
       '          <div class="tp-media pw"><div class="pw-bar"><i></i><i></i><i></i><span class="pw-file">' + esc(t.name) + '</span></div><div class="pw-body">' +
       (thumbs.length > 1 ? '<div class="pw-rail" id="tpThumbs">' + thumbs.map(function (p, i) {
@@ -70,7 +93,7 @@
       '<figure class="pw-stage"><img id="tpMain" src="' + esc(ip(t.img)) + '" alt="' + esc(alt) + '" width="1280" height="720" fetchpriority="high" decoding="async" /></figure></div>' +
       '<div class="pw-foot"><span id="tpNo">الشريحة 1 من ' + thumbs.length + '</span><span dir="ltr">Mr PowerPoint</span></div></div>\n' +
       '          <div class="tp-side">\n' +
-      '            <p class="tp-desc" data-en="' + esc(t.pe || ds[1]) + '">' + esc(t.p || ds[0]) + '</p>\n' +
+      '            <p class="tp-desc" data-en="' + esc(leadEn) + '">' + esc(lead) + '</p>\n' +
       '            <div class="tp-line"><div class="tp-rt" id="tpRt"></div><span class="tp-ct" id="tpCt"></span></div>\n' +
       '            <a class="btn-primary tp-dl" id="tpDl" href="' + esc(t.url) + '" target="_blank" rel="noopener" data-en="Download template">تحميل القالب مجاناً</a>\n' +
       '            <p class="tp-yt"><span data-en="This template is free. Support us by subscribing to the channel.">القالب مجاني، ادعمنا بالاشتراك في القناة</span>' +
@@ -81,10 +104,11 @@
         return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" class="tp-gift" data-name="' + esc(x.name) + '">' + esc(x.d || 'هدية') + ' ' + (i + 1) + '</a>';
       }).join('') + '</div>\n' : '') +
       '          </div>\n        </div>\n' +
+      (o ? infoHtml(t) :
       '        <section class="tp-text"><h2 data-en="About this template">عن هذا القالب</h2><p data-en="' + esc(t.pe || ds[1]) + '">' + esc(t.p || ds[0]) + '</p>' +
       '<h2 data-en="How to use it">كيف تستخدمه؟</h2><ol><li data-en="Press Download and open the file from Google Drive.">اضغط «تحميل القالب» وافتح الملف من Google Drive.</li>' +
       '<li data-en="Open it in PowerPoint and replace the text, colors and images with yours.">افتحه في PowerPoint، واستبدل النصوص والألوان والصور بمحتواك.</li>' +
-      '<li data-en="Need a custom design? Message us on WhatsApp.">تحتاج تصميماً خاصاً بهويتك؟ راسلنا على واتساب.</li></ol></section>\n' +
+      '<li data-en="Need a custom design? Message us on WhatsApp.">تحتاج تصميماً خاصاً بهويتك؟ راسلنا على واتساب.</li></ol></section>\n') +
       '        <section class="tp-cm" id="tpCm" aria-label="تعليقات"></section>\n' +
       '      </article>\n' +
       '      <section class="bl-more tp-more"><h2 data-en="Similar templates">قوالب مشابهة</h2><div class="tp-rg">' + rel.map(relCard).join('') + '</div></section>\n' +
@@ -108,6 +132,14 @@
     return xml.replace('</urlset>', add + '\n</urlset>');
   }
 
-  var api = { slug: slug, url: url, pageHtml: pageHtml, sitemap: sitemap, mains: mains, kind: kind };
+  /* فهرس القوالب في templates.html، ثابت في الصفحة ليقرأه Google */
+  function indexHtml(all) {
+    return '<h2 data-en="All free templates by use">كل القوالب المجانية حسب استخدامها</h2><div class="tpl-index-g">' + mains(all).map(function (t) {
+      var o = inf(t);
+      return '<a href="template/' + slug(t) + '.html"><b data-en="' + esc(o ? o.te : t.e || t.name) + '">' + esc(o ? o.t : t.d || t.name) + '</b><span data-en="' + esc(o ? o.de : t.name) + '">' + esc(o ? o.d : t.name) + '</span></a>';
+    }).join('') + '</div>';
+  }
+
+  var api = { X: X, indexHtml: indexHtml, slug: slug, url: url, pageHtml: pageHtml, sitemap: sitemap, mains: mains, kind: kind };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TemplateGen = api;
 })(typeof window !== 'undefined' ? window : this);

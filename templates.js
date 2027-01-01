@@ -281,13 +281,10 @@
     grid.querySelectorAll('.tpl-cell').forEach(function (c) { io2.observe(c); });
     grid.querySelectorAll('.tl-card').forEach(function (c, i) { peekInto(c, fullList[i], true); });
     initTools(grid);
-    var idx = document.createElement('details');
-    idx.className = 'tpl-index';
-    idx.innerHTML = '<summary></summary><div class="tpl-index-g">' + fullList.filter(function (t) { return !t.bonus; }).map(function (t) {
-      return '<a href="template/' + slugT(t.name) + '.html"><b>' + escH(t.name) + '</b><span>' + escH(t.d || '') + '</span></a>';
-    }).join('') + '</div>';
-    grid.parentNode.appendChild(idx);
-    var idxL = function () { idx.firstChild.textContent = EN() ? 'Browse every template page' : 'تصفّح صفحة كل قالب'; };
+    /* الفهرس ثابت في templates.html (يولّده template-gen.js)، وهنا تبديل لغته فقط */
+    var idx = [].slice.call(document.querySelectorAll('#tplIndex [data-en]'));
+    idx.forEach(function (e) { e._ar = e.textContent; });
+    var idxL = function () { idx.forEach(function (e) { e.textContent = EN() ? e.getAttribute('data-en') : e._ar; }); };
     idxL(); new MutationObserver(idxL).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 

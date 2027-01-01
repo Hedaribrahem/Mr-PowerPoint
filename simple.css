@@ -752,3 +752,36 @@ body.simple .in-foot { margin-top: 56px; padding: 26px 20px 30px; border-top: 1p
 .in-foot a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .in-foot p { margin: 8px 0 0; font-size: 15px; color: var(--mute); }
 @media (max-width: 860px) { body.simple .st ~ .in-foot { padding-bottom: 110px; } }
+
+/* شرح القالب المجاني (template-info.js) */
+.tp-info { margin-top: 44px; font-size: 17px; line-height: 1.9; color: var(--mute); }
+html[lang="en"] .tp-info { display: none; }
+.tp-info h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.5; }
+.tp-info h3 { margin: 16px 0 2px; font-size: 17px; line-height: 1.7; }
+.tp-info p { margin: 0 0 12px; text-wrap: pretty; }
+.tp-info ul, .tp-info ol { margin: 0 0 12px; padding-inline-start: 24px; }
+.tp-info li { margin-bottom: 6px; }
+.tp-info li::marker { color: var(--rt); font-weight: 700; }
+.tp-info a { color: var(--rt); }
+.ti-facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 40px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.ti-facts div { padding: 16px 22px; }
+.ti-facts div + div { border-inline-start: 1px solid var(--line); }
+.ti-facts dt { font-size: 15px; line-height: 1.5; }
+.ti-facts dd { margin: 0; font-weight: 700; color: var(--ink); line-height: 1.6; }
+.ti-g { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; }
+.ti-ex { padding: 22px 26px 12px; border-radius: 16px; background: var(--tint); color: var(--ink); }
+.ti-a { margin-top: 40px; }
+.ti-l { margin-top: 20px; }
+@media (max-width: 860px) {
+  .ti-g { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ti-facts { grid-template-columns: 1fr 1fr; margin-bottom: 32px; }
+  .ti-facts div { padding: 12px 16px; }
+  .ti-facts div:nth-child(3) { border-inline-start: 0; }
+  .ti-facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+.simple.inner section.tpl-index:not(#home) { max-width: none; margin: 56px 0 0; }
+section.tpl-index h2 { font-size: 24px; }
+.simple .tpl-index .tpl-index-g { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.simple .tpl-index-g a { padding: 16px 18px; border-radius: 14px; }
+.simple .tpl-index-g b { font-size: 17px; line-height: 1.6; color: var(--ink); }
+.simple .tpl-index-g span { font-size: 15px; line-height: 1.7; color: var(--mute); opacity: 1; }
