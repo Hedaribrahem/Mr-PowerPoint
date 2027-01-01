@@ -8,7 +8,18 @@ var MOVED = { 'use-ready-templates-professionally': 'write-on-ready-powerpoint-t
   'add-audio-powerpoint-phone-ipad': 'add-music-audio-to-powerpoint',
   'record-voice-narration-powerpoint': 'add-music-audio-to-powerpoint',
   'poster-design-powerpoint': 'powerpoint-slide-size',
-  'print-powerpoint-slides': 'powerpoint-slide-size' };
+  'print-powerpoint-slides': 'powerpoint-slide-size',
+  'free-ai-presentation-tools': 'ai-powerpoint-presentation',
+  'ai-prompts-for-presentations': 'ai-powerpoint-presentation',
+  'gamma-ai-presentation': 'ai-powerpoint-presentation',
+  'copilot-in-powerpoint': 'ai-powerpoint-presentation',
+  'convert-powerpoint-to-images': 'convert-powerpoint-to-pdf',
+  'convert-powerpoint-to-word': 'convert-powerpoint-to-pdf',
+  'convert-word-to-powerpoint': 'convert-powerpoint-to-pdf',
+  'convert-pdf-to-powerpoint': 'convert-powerpoint-to-pdf',
+  'remove-image-background-powerpoint': 'insert-edit-pictures-powerpoint',
+  'text-over-image-powerpoint': 'insert-edit-pictures-powerpoint',
+  'powerpoint-file-not-opening': 'recover-unsaved-powerpoint' };
 Object.keys(MOVED).forEach(function (o) {
   var u = G.SITE + 'blog/' + MOVED[o] + '.html';
   fs.writeFileSync(path.join(root, 'blog', o + '.html'), '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8" />\n<title>انتقل هذا المقال | Mr PowerPoint</title>\n<link rel="canonical" href="' + u + '" />\n<meta http-equiv="refresh" content="0; url=' + MOVED[o] + '.html" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n</head>\n<body><p>انتقل هذا المقال إلى <a href="' + MOVED[o] + '.html">صفحته الجديدة</a>.</p></body>\n</html>\n');
