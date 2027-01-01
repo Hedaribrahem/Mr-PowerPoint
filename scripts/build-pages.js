@@ -49,6 +49,3 @@ const smp = path.join(root, 'sitemap.xml');
 const sm = G.sitemap(fs.readFileSync(smp, 'utf8'), T, today, dates);
 fs.writeFileSync(smp, sm);
 console.log('template pages:', M.length, '| sitemap urls:', (sm.match(/<loc>/g) || []).length);
-
-/* المتجر: store.html وصفحات القوالب وبطاقات الرئيسية من store-data.js */
-require(path.join(root, 'store-gen.js'));

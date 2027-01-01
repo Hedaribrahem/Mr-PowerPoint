@@ -102,7 +102,7 @@
   /* تذييل الصفحات الداخلية. نفسه مكتوب في about/contact/privacy/terms/templates.html، فغيّره فيها أيضاً */
   function fl(u, k, t) { return '<a href="' + u + '" data-translate="' + k + '">' + t + '</a>'; }
   var FOOTER = '    <footer class="in-foot">\n      <div class="in-fl" role="navigation" aria-label="روابط الموقع">' +
-    fl('templates.html', 'footer_free', 'القوالب المجانية') + fl('store.html', 'nav_store', 'المتجر') + fl('blog.html', 'footer_link_2', 'المدونة') +
+    fl('templates.html', 'footer_free', 'القوالب المجانية') + fl('blog.html', 'footer_link_2', 'المدونة') +
     fl('about.html', 'footer_about', 'من نحن') + fl('contact.html', 'footer_contact', 'اتصل بنا') +
     fl('privacy.html', 'footer_link_3', 'سياسة الخصوصية') + fl('terms.html', 'footer_terms', 'شروط الاستخدام') +
     '</div>\n      <p>© Mr PowerPoint. <span data-translate="copyright">جميع الحقوق محفوظة</span></p>\n    </footer>\n';

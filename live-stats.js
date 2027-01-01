@@ -7,9 +7,7 @@
   var EN = function () { return document.documentElement.lang === 'en'; };
   var defs = [
     { id: 'dl', ar: 'تحميل للقوالب', en: 'template downloads', total: function () { var s = 0; (window.TEMPLATES || []).forEach(function (t) { s += MrStats.get('t_' + t.name).n; }); return s; } },
-    { id: 'vw', ar: 'مشاهدة للدروس', en: 'lesson views', total: function () { var s = 0; (window.LESSONS || []).forEach(function (l) { s += MrStats.get('l_' + l.id).n; }); return s; } },
-    /* مشتريات المتجر: مجموع sold في store-data.js، ولا تظهر قبل 10 */
-    { id: 'buy', ar: 'عملية شراء من المتجر', en: 'store purchases', min: 10, total: function () { return +window.STORE_SOLD || 0; } }
+    { id: 'vw', ar: 'مشاهدة للدروس', en: 'lesson views', total: function () { var s = 0; (window.LESSONS || []).forEach(function (l) { s += MrStats.get('l_' + l.id).n; }); return s; } }
   ];
   var BASE = grid.querySelectorAll('.strip-item').length;
   var els = {}, shown = {}, io = null;

@@ -4,16 +4,6 @@ const translations = {
     nav_services: 'الخدمات',
     nav_works: 'الأعمال',
     nav_templates: 'القوالب',
-    nav_store: 'المتجر',
-    store_label: 'جديد',
-    store_title: 'متجر الـ10 دولار للعروض الاحترافية',
-    store_subtitle: 'يحوي {store} عرضاً. أرخص متجر للعروض العملية التي تتجاوز 20 سلايد، قابلة للتخصيص وجاهزة للعمل، فقط بـ10 دولار.',
-    store_btn: 'ادخل المتجر',
-    hs_tag: 'متجر الـ10 دولار',
-    hs_t1: 'عروض احترافية جاهزة',
-    hs_hl: 'بـ10 دولار فقط',
-    hs_sub: '{store} عرضاً عملياً، في كل واحد أكثر من 20 شريحة. غيّر النص والألوان وقدّم عرضك اليوم.',
-    stat_store: 'عرض في متجر الـ10 دولار',
     nav_academy: 'الأكاديمية',
     nav_courses: 'الكورسات',
     nav_testimonials: 'الآراء',
@@ -33,7 +23,7 @@ const translations = {
     s2_tag: 'قوالب جاهزة',
     s2_t1: 'قوالب احترافية',
     s2_hl: 'توفّر وقتك',
-    s2_sub: '{templates} قالباً مجانياً من دروس اليوتيوب جاهزة للتحميل، و{store} قالباً احترافياً في متجر الـ10 دولار.',
+    s2_sub: '{templates} قالباً مجانياً من دروس اليوتيوب. حمّل القالب واكتب عليه بالعربي مباشرة.',
     s2_btn: 'تصفّح القوالب',
     s3_tag: 'الأكاديمية',
     s3_t1: 'تعلّم PowerPoint',
@@ -383,7 +373,6 @@ const translations = {
         <div class="ab-grid">
           <a href="index.html#academy"><b>دروس مجانية</b><span>شروحات بالعربية على قناتنا في يوتيوب، خطوة بخطوة من داخل بوربوينت.</span></a>
           <a href="templates.html"><b>{templates} قالباً مجانياً</b><span>أغلبها نماذج الدروس نفسها، تحمّلها وتكتب عليها مباشرة.</span></a>
-          <a href="store.html"><b>متجر الـ10 دولار</b><span>{store} قالباً احترافياً للجامعة والمدرسة والعمل، كل واحد أكثر من 20 شريحة.</span></a>
           <a href="index.html#services"><b>تصميم حسب الطلب</b><span>نصمم عرضك من الصفر، أو نحوّل عرضك الحالي إلى عرض احترافي.</span></a>
         </div>
         <h2>من أين بدأنا؟</h2>
@@ -416,16 +405,6 @@ const translations = {
     nav_services: 'Services',
     nav_works: 'Portfolio',
     nav_templates: 'Templates',
-    nav_store: 'Store',
-    store_label: 'New',
-    store_title: 'The $10 Store for Professional Presentations',
-    store_subtitle: '{store} presentations inside. The cheapest store for practical decks of more than 20 slides, customizable and ready to use, for only $10.',
-    store_btn: 'Visit the Store',
-    hs_tag: 'The $10 store',
-    hs_t1: 'Professional decks, ready to use',
-    hs_hl: 'for only $10',
-    hs_sub: '{store} practical Arabic presentations, each with more than 20 slides. Change the text and colors and present today.',
-    stat_store: 'Decks in the $10 store',
     nav_academy: 'Academy',
     nav_courses: 'Courses',
     nav_testimonials: 'Testimonials',
@@ -445,7 +424,7 @@ const translations = {
     s2_tag: 'Ready Templates',
     s2_t1: 'Professional templates',
     s2_hl: 'that save your time',
-    s2_sub: '{templates} free templates from our YouTube lessons, ready to download, plus {store} professional templates in the $10 store.',
+    s2_sub: '{templates} free templates from our YouTube lessons, ready to download and edit.',
     s2_btn: 'Browse Templates',
     s3_tag: 'Academy',
     s3_t1: 'Learn PowerPoint',
@@ -808,7 +787,6 @@ const translations = {
         <div class="ab-grid">
           <a href="index.html#academy"><b>Free lessons</b><span>Arabic tutorials on our YouTube channel, step by step inside PowerPoint.</span></a>
           <a href="templates.html"><b>{templates} free templates</b><span>Mostly the same designs from the lessons, ready to download and edit.</span></a>
-          <a href="store.html"><b>The $10 store</b><span>{store} professional Arabic templates for university, school and work, each with more than 20 slides.</span></a>
           <a href="index.html#services"><b>Custom design</b><span>We design your presentation from scratch, or turn your current one into a professional one.</span></a>
         </div>
         <h2>Where did we start?</h2>
@@ -840,26 +818,6 @@ const translations = {
 
 let currentLang = 'ar';
 
-// أثناء الإيقاف المؤقت للمتجر (STORE_LIVE في store-sections.js) تتحدث النصوص عن الحقيبة وحدها
-if (window.STORE_KIT) {
-  Object.assign(translations.ar, {
-    store_title: 'حقيبة معلم الرياضيات', store_btn: 'شاهد الحقيبة',
-    store_subtitle: 'قالب بوربوينت تفاعلي لأي درس رياضيات: اكتب مكان العبارات واعرض. 54 شريحة وستة ألوان ودليل كامل بـ10 دولارات.',
-    hs_tag: 'للمعلمين والمعلمات', hs_t1: 'حقيبة معلم الرياضيات', hs_hl: 'بـ10 دولارات',
-    hs_sub: 'اكتب مكان العبارات واعرض. 41 تخطيطاً، و12 أداة رياضية، وأسئلة يظهر جوابها حين تنقر.',
-    s2_sub: '{templates} قالباً مجانياً من دروس اليوتيوب جاهزة للتحميل، ومعها حقيبة معلم الرياضيات في المتجر.',
-  });
-  Object.assign(translations.en, {
-    store_title: 'The Math Teacher Kit', store_btn: 'See the kit',
-    store_subtitle: 'An interactive Arabic PowerPoint template for any math lesson: write over the prompts and present. 54 slides, six color sets and a full guide for $10.',
-    hs_tag: 'For teachers', hs_t1: 'The Math Teacher Kit', hs_hl: 'for $10',
-    hs_sub: 'Write over the prompts and present. 41 layouts, 12 math tools, and questions whose answers appear on click.',
-    s2_sub: '{templates} free templates from our YouTube lessons, ready to download, plus the Math Teacher Kit in the store.',
-  });
-  translations.ar.about_content = translations.ar.about_content.replace(/<a href="store\.html">.*?<\/a>/, '<a href="store.html"><b>حقيبة معلم الرياضيات</b><span>قالب تفاعلي لأي درس رياضيات، بستة ألوان ودليل كامل، بـ10 دولارات.</span></a>');
-  translations.en.about_content = translations.en.about_content.replace(/<a href="store\.html">.*?<\/a>/, '<a href="store.html"><b>The Math Teacher Kit</b><span>An interactive Arabic template for any math lesson, with six color sets and a full guide, for $10.</span></a>');
-}
-
 // تخزين آمن: قد يرمي localStorage خطأً (وضع خاص / تخزين محظور)
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -868,7 +826,7 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function fillTokens(str) {
   const T = (window.TEMPLATES || []).filter((t) => !t.bonus).length;
   const L = (window.LESSONS || []).length;
-  return str.replace(/\{templates\}/g, T).replace(/\{lessons\}/g, L).replace(/\{store\}/g, (window.STORE_CARDS || []).length);
+  return str.replace(/\{templates\}/g, T).replace(/\{lessons\}/g, L);
 }
 
 // نصوص الوصول (aria/alt) التي تُولَّد أو تُكتب بالعربية، تتبدّل مع اللغة
@@ -1282,7 +1240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('light-mode');
   }
   const savedLang = lsGet('lang');
-  if (savedLang === 'ar' || savedLang === 'en' || window.STORE_KIT) {
+  if (savedLang === 'ar' || savedLang === 'en') {
     currentLang = savedLang === 'en' ? 'en' : 'ar';
     updateTranslations();
   } else {
