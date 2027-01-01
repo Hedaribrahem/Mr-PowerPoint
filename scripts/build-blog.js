@@ -3,6 +3,12 @@ var fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'
 var G = require('../blog-gen.js'), w = {};
 new Function('window', fs.readFileSync(path.join(root, 'blog-data.js'), 'utf8'))(w);
 w.BLOG.filter(function (a) { return !a.draft; }).forEach(function (a) { fs.writeFileSync(path.join(root, 'blog', a.slug + '.html'), G.articleHtml(a, w.BLOG)); });
+/* مقالات دُمجت في غيرها: يبقى العنوان القديم صفحة تحويل حتى لا تنكسر الروابط */
+var MOVED = { 'use-ready-templates-professionally': 'write-on-ready-powerpoint-template' };
+Object.keys(MOVED).forEach(function (o) {
+  var u = G.SITE + 'blog/' + MOVED[o] + '.html';
+  fs.writeFileSync(path.join(root, 'blog', o + '.html'), '<!doctype html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="UTF-8" />\n<title>انتقل هذا المقال | Mr PowerPoint</title>\n<link rel="canonical" href="' + u + '" />\n<meta http-equiv="refresh" content="0; url=' + MOVED[o] + '.html" />\n<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n</head>\n<body><p>انتقل هذا المقال إلى <a href="' + MOVED[o] + '.html">صفحته الجديدة</a>.</p></body>\n</html>\n');
+});
 fs.writeFileSync(path.join(root, 'blog.html'), G.indexHtml(w.BLOG));
 var sm = path.join(root, 'sitemap.xml');
 fs.writeFileSync(sm, G.sitemap(fs.readFileSync(sm, 'utf8'), w.BLOG));
