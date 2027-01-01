@@ -7,8 +7,10 @@
   var SITE = B.SITE, esc = B.esc;
   var YT = 'https://www.youtube.com/@Mr.PowerPoint.O';
   /* يضبطهما scripts/build-pages.js قبل التوليد: شرح القوالب (template-info.js)، وعناوين المقالات، وفيديوهات الدروس */
-  var X = { info: {}, posts: {}, videos: {} };
+  var X = { info: {}, posts: {}, videos: {}, hide: [], groups: [] };
   function inf(t) { return X.info[num(t)] || null; }
+
+  function hidden(t) { return X.hide.indexOf(num(t)) > -1; }
 
   function slug(t) { return String(t.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
   function url(t) { return SITE + 'template/' + slug(t) + '.html'; }
@@ -80,7 +82,7 @@
         { '@type': 'ListItem', position: 3, name: t.name, item: u } ] }
     ] };
     var shareTx = 'حمّل هذا القالب من Mr PowerPoint: ' + t.name + '\n' + u;
-    return B.head({ title: titleOf(t), desc: descOf(t), url: u, type: 'website', ld: ld, base: true, image: image }) + B.NAV +
+    return B.head({ title: titleOf(t), desc: descOf(t), url: u, type: 'website', ld: ld, base: true, image: image, noindex: hidden(t) }) + B.NAV +
       '    <main class="bl-main tp-main" data-name="' + esc(t.name) + '">\n' +
       '      <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html" data-en="Home">الرئيسية</a><span>/</span><a href="templates.html" data-en="Templates">القوالب</a><span>/</span><span>' + esc(t.name) + '</span></div>\n' +
       '      <article class="tp">\n' +
@@ -126,18 +128,26 @@
     xml = xml.replace(/\s*<url>\s*<loc>[^<]*\/template\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
     var add = '';
     mains(list).forEach(function (t) {
+      if (hidden(t)) return;
       var u = url(t);
       add += '\n  <url>\n    <loc>' + u + '</loc>\n    <lastmod>' + (old[u] || (dates && dates[u]) || today) + '</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>';
     });
     return xml.replace('</urlset>', add + '\n</urlset>');
   }
 
-  /* فهرس القوالب في templates.html، ثابت في الصفحة ليقرأه Google */
+  /* دليل القوالب في templates.html، ثابت في الصفحة ليقرأه Google، ومنه يأخذ templates.js عنوان كل بطاقة */
   function indexHtml(all) {
-    return '<h2 data-en="All free templates by use">كل القوالب المجانية حسب استخدامها</h2><div class="tpl-index-g">' + mains(all).map(function (t) {
+    var left = mains(all).slice(), out = '';
+    function row(t) {
       var o = inf(t);
-      return '<a href="template/' + slug(t) + '.html"><b data-en="' + esc(o ? o.te : t.e || t.name) + '">' + esc(o ? o.t : t.d || t.name) + '</b><span data-en="' + esc(o ? o.de : t.name) + '">' + esc(o ? o.d : t.name) + '</span></a>';
-    }).join('') + '</div>';
+      return '<li><a href="template/' + slug(t) + '.html" data-en="' + esc(o ? o.te : t.e || t.name) + '">' + esc(o ? o.t : t.d || t.name) + '</a></li>';
+    }
+    X.groups.concat([['قوالب أخرى', 'More templates', null]]).forEach(function (g) {
+      var L = g[2] ? g[2].map(function (n) { return left.filter(function (t) { return num(t) === n; })[0]; }).filter(Boolean) : left.slice();
+      left = left.filter(function (t) { return L.indexOf(t) < 0; });
+      if (L.length) out += '<div><h3 data-en="' + esc(g[1]) + '">' + esc(g[0]) + '</h3><ul>' + L.map(row).join('') + '</ul></div>';
+    });
+    return '<h2 data-en="Pick a template by what you will present">اختر القالب حسب ما ستعرضه</h2><div class="tpl-pick">' + out + '</div>';
   }
 
   var api = { X: X, indexHtml: indexHtml, slug: slug, url: url, pageHtml: pageHtml, sitemap: sitemap, mains: mains, kind: kind };

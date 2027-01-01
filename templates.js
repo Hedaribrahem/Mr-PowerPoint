@@ -6,6 +6,10 @@
   var EN = function () { return document.documentElement.lang === 'en'; };
   var DD = { ar: 'قالب عرض تقديمي احترافي بتصميم عصري وقابل للتعديل بالكامل.', en: 'A modern, fully editable professional presentation template.' };
   function descOf(t) { return EN() ? (t.e || DD.en) : (t.d || DD.ar); }
+  // عنوان القالب من دليل الصفحة (tpl-pick)، فيظهر على البطاقة ويدخل في البحث. خارج صفحة القوالب يبقى الوصف العام
+  var TT = {};
+  [].forEach.call(document.querySelectorAll('.tpl-pick a'), function (a) { TT[a.getAttribute('href')] = { ar: a.textContent, en: a.getAttribute('data-en') }; });
+  function titleOf(t) { return TT['template/' + slugT(t.name) + '.html']; }
   function keyOf(t) { return t.k || 't_' + t.name; } // قوالب المتجر لها مفتاح خاص (t_store_...)
   function escH(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   var DL_ICON = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -24,12 +28,12 @@
       var p = t.imgs[k] || t.img;
       return '<span class="tl-sheet" style="--img:url(\'' + escH(encodeURI(p).replace(/'/g, '%27')) + '\')"></span>';
     }).join('') + '</span>' : '';
-    var im = '<img loading="lazy" decoding="async" src="' + encodeURI(t.img) + '" alt="قالب PowerPoint جاهز رقم ' + num + '" />';
+    var im = '<img loading="lazy" decoding="async" src="' + encodeURI(t.img) + '" alt="' + escH(titleOf(t) ? titleOf(t).ar : 'قالب PowerPoint جاهز رقم ' + num) + '" />';
     return '<article class="tl-card' + (hs ? ' has-s' : '') + '" data-i="' + T.indexOf(t) + '" tabindex="0" role="button" aria-label="معاينة ' + t.name + '">' +
       sheets + (hs ? '<span class="tl-clip">' + im + '</span>' : im) +
       (isNew ? '<span class="tl-badge" data-translate="new_badge">جديد</span>' : '') +
       '<span class="tl-zoom" aria-hidden="true">' + ZOOM_ICON + '</span>' +
-      '<div class="tl-glass"><div class="tl-info"><span class="tl-name">' + t.name + '</span><span class="tl-desc">' + escH(descOf(t)) + '</span><span class="tl-meta"><span class="rt-ro" data-rt="t_' + escH(t.name) + '"></span><span class="ct-d" data-cd="t_' + escH(t.name) + '"></span></span></div>' +
+      '<div class="tl-glass"><div class="tl-info"><span class="tl-name">' + t.name + '</span><span class="tl-desc">' + escH(titleOf(t) ? titleOf(t)[EN() ? 'en' : 'ar'] : descOf(t)) + '</span><span class="tl-meta"><span class="rt-ro" data-rt="t_' + escH(t.name) + '"></span><span class="ct-d" data-cd="t_' + escH(t.name) + '"></span></span></div>' +
       '<a href="' + t.url + '" target="_blank" rel="noreferrer noopener" class="tl-dl">' + DL_ICON + '<span data-translate="download">تحميل</span></a></div></article>';
   }
 
@@ -294,7 +298,7 @@
   function initTools(grid) {
   var SEARCH_ICON = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     var cells = [].slice.call(grid.children);
-    var items = fullList.map(function (t, i) { return { t: t, el: cells[i], pos: fullList.length - i, h: norm([t.name, t.d, t.e].join(' ')) }; });
+    var items = fullList.map(function (t, i) { return { t: t, el: cells[i], pos: fullList.length - i, h: norm([t.name, t.d, t.e].concat(titleOf(t) ? [titleOf(t).ar, titleOf(t).en] : []).join(' ')) }; });
     var cats = {};
     fullList.forEach(function (t) { var k = t.d || ''; (cats[k] = cats[k] || { ar: t.d || '', en: t.e || t.d || '', n: 0 }).n++; });
     var catKeys = Object.keys(cats).sort(function (a, b) { return cats[b].n - cats[a].n; });
@@ -374,7 +378,7 @@
     [].forEach.call(document.querySelectorAll('.rt-ro[data-rt]'), function (el) { if (window.MrRating) MrRating.mount(el, el.getAttribute('data-rt'), true); });
     [].forEach.call(document.querySelectorAll('.ct-d[data-cd]'), function (el) { if (window.MrCount) MrCount.mount(el, el.getAttribute('data-cd'), 'd'); });
   }
-  function relang() { [].forEach.call(document.querySelectorAll('.tl-card:not([data-s])'), function (c) { var d = c.querySelector('.tl-desc'); if (d) d.textContent = descOf(T[+c.getAttribute('data-i')]); }); }
+  function relang() { [].forEach.call(document.querySelectorAll('.tl-card:not([data-s])'), function (c) { var d = c.querySelector('.tl-desc'); var t = T[+c.getAttribute('data-i')], n = titleOf(t); if (d) d.textContent = n ? n[EN() ? 'en' : 'ar'] : descOf(t); }); }
   // فتح قالب مباشرة من رابط مشاركة: templates.html#t=اسم_القالب
   function openFromHash() {
     var m = /^#t=(.+)$/.exec(location.hash), n;

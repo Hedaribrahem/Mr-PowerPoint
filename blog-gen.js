@@ -137,7 +137,7 @@
       '<div class="bl-cta-b"><a class="btn-primary" href="index.html#request">اطلب عبر النموذج</a><a class="btn-outline" href="https://wa.me/' + WA + '" target="_blank" rel="noopener">واتساب</a></div></aside>\n' +
       '        <p class="bl-share">شارك المقال: <a href="' + esc(share) + '" target="_blank" rel="noopener">واتساب</a></p>\n      </article>\n' +
       (others.length ? '      <section class="bl-more"><h2>مقالات أخرى</h2><div class="bl-grid">' + others.map(card).join('') + '</div></section>\n' : '') +
-      '      <p class="bl-back"><a class="btn-outline" href="blog.html">كل المقالات</a></p>\n    </main>\n' + FOOT;
+      '      <p class="bl-back"><a class="btn-outline" href="blog.html">كل المقالات</a></p>\n    </main>\n    <script src="rating-config.js"></script>\n' + FOOT;
   }
 
   /* بحث وتصنيف وعرض 12 مقالاً في كل مرة. كل الروابط موجودة في الصفحة أصلاً (لمحركات البحث ولمن عطّل JavaScript) */
@@ -178,7 +178,7 @@
       (cats.length > 1 ? '      <div class="bl-chips" id="blChips"><button type="button" class="bl-chip on" data-c="">الكل</button>' + cats.map(function (c) { return '<button type="button" class="bl-chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>\n' : '') +
       '      <div class="bl-grid" id="blGrid">' + (P.map(card).join('') || '<p class="bl-empty">لا توجد مقالات بعد.</p>') + '</div>\n      <p class="bl-empty" id="blNone" hidden>لا توجد نتائج. جرّب كلمة أخرى.</p>\n      <p class="bl-back"><button type="button" class="btn-outline" id="blMore" hidden>عرض المزيد</button></p>\n' +
       '      <p class="bl-back"><a class="btn-outline" href="index.html">العودة إلى الرئيسية</a></p>\n    </main>\n' +
-      '    <script>\n' + LISTJS + '    </script>\n' + FOOT;
+      '    <script>\n' + LISTJS + '    </script>\n    <script src="rating-config.js"></script>\n' + FOOT;
   }
 
   /* ───── تحديث sitemap.xml: نحذف روابط المدونة القديمة ونضيف الحالية ───── */

@@ -142,8 +142,8 @@ const translations = {
     view_all: 'عرض جميع النماذج',
     new_badge: 'جديد',
     back_home: 'العودة إلى الرئيسية',
-    templates_page_title: 'جميع النماذج الجاهزة',
-    templates_page_subtitle: 'اختر القالب المناسب وحمّله مباشرة، ونضيف قوالب جديدة باستمرار',
+    templates_page_title: 'قوالب بوربوينت جاهزة مجانية للتحميل',
+    templates_page_subtitle: 'حمّل القالب بصيغة PPT، واكتب عليه بالعربي مباشرة',
     show_more: 'إظهار المزيد',
     ac_newest: 'الأحدث',
     ac_older: 'الدروس السابقة',
@@ -382,19 +382,30 @@ const translations = {
     about_content: `<h2>ماذا تجد عندنا؟</h2>
         <div class="ab-grid">
           <a href="index.html#academy"><b>دروس مجانية</b><span>شروحات بالعربية على قناتنا في يوتيوب، خطوة بخطوة من داخل بوربوينت.</span></a>
-          <a href="templates.html"><b>{templates} قالباً مجانياً</b><span>نماذج الدروس نفسها، تحمّلها وتعدّل عليها مباشرة.</span></a>
+          <a href="templates.html"><b>{templates} قالباً مجانياً</b><span>أغلبها نماذج الدروس نفسها، تحمّلها وتكتب عليها مباشرة.</span></a>
           <a href="store.html"><b>متجر الـ10 دولار</b><span>{store} قالباً احترافياً للجامعة والمدرسة والعمل، كل واحد أكثر من 20 شريحة.</span></a>
           <a href="index.html#services"><b>تصميم حسب الطلب</b><span>نصمم عرضك من الصفر، أو نحوّل عرضك الحالي إلى عرض احترافي.</span></a>
         </div>
+        <h2>من أين بدأنا؟</h2>
+        <p>بدأنا قناة على يوتيوب تشرح كيف تصنع داخل بوربوينت ما يظنه كثيرون يحتاج برنامج تصميم: مجسمات تدور، وخرائط تتحرك، وشرائح ينتقل بعضها إلى بعض بسلاسة. ثم أنشأنا هذا الموقع لنجمع فيه ملفات الدروس والقوالب والمقالات في مكان واحد.</p>
         <h2>لمن نعمل؟</h2>
-        <p>لطالب يستعد لمناقشة مشروعه، ولمعلم يريد حصة تشد طلابه، ولموظف سيعرض خطته أو تقريره أمام الإدارة، ولكل من يريد أن يقدّم فكرته بشكل واضح ومرتب.</p>
-        <h2>كيف نعمل معك؟</h2>
+        <p>لطالب يستعد لمناقشة مشروعه، ولمعلم يريد حصة تشد طلابه، ولموظف سيعرض خطته أو تقريره أمام الإدارة، ولكل من يريد أن يقدّم فكرته بشكل واضح ومرتب. لا تحتاج خبرة في التصميم لتبدأ معنا.</p>
+        <h2>كيف نكتب مقالاتنا؟</h2>
+        <ul>
+          <li>نبدأ من مهمة حقيقية، مثل تجهيز درس أو تقرير أو عرض تخرج، لا من قائمة أزرار.</li>
+          <li>نكتب أسماء الأزرار بالعربية ومعها الاسم الإنجليزي، لأن كثيراً من الأجهزة في الجامعات والشركات بالإنجليزية.</li>
+          <li>نراجع المقالات القديمة ونوسّعها بأمثلة وصور من البرنامج، ونكتب تاريخ التحديث في المقال.</li>
+          <li>إن وجدت خطأ أو خطوة تغيّرت فأخبرنا من <a href="contact.html">صفحة التواصل</a>، ونصححها.</li>
+        </ul>
+        <h2>كيف نعمل معك إن طلبت تصميماً؟</h2>
         <ul>
           <li>نسلّم العرض المطلوب غالباً خلال 48 إلى 72 ساعة، حسب عدد الشرائح.</li>
           <li>لك مراجعتان مجانيتان بعد التسليم.</li>
           <li>تستلم ملف بوربوينت قابلاً للتعديل بالكامل.</li>
           <li>ملفاتك سرية، ولا نستخدمها إلا لتنفيذ طلبك.</li>
-        </ul>`,
+        </ul>
+        <h2>كيف يستمر الموقع؟</h2>
+        <p>الدروس والمقالات والقوالب المجانية مفتوحة للجميع دون تسجيل. ويأتي دخلنا من تصميم العروض حسب الطلب ومن القوالب المدفوعة. نحن جهة مستقلة ولا نتبع شركة Microsoft، وPowerPoint علامة تجارية لها.</p>`,
     about_cta_t: 'عندك عرض قادم؟',
     about_cta_p: 'أخبرنا عن موضوعك وموعدك، ونرد عليك بعرض سعر بدون التزام.',
     about_cta_1: 'اطلب تصميمك',
@@ -548,8 +559,8 @@ const translations = {
     view_all: 'View All Templates',
     new_badge: 'New',
     back_home: 'Back to Home',
-    templates_page_title: 'All Ready-made Templates',
-    templates_page_subtitle: 'Pick the right template and download it instantly. New ones added regularly',
+    templates_page_title: 'Free PowerPoint Templates to Download',
+    templates_page_subtitle: 'Download a PPT template and write over its text',
     show_more: 'Show More',
     ac_newest: 'Newest',
     ac_older: 'Previous Lessons',
@@ -796,19 +807,30 @@ const translations = {
     about_content: `<h2>What will you find here?</h2>
         <div class="ab-grid">
           <a href="index.html#academy"><b>Free lessons</b><span>Arabic tutorials on our YouTube channel, step by step inside PowerPoint.</span></a>
-          <a href="templates.html"><b>{templates} free templates</b><span>The same designs from the lessons, ready to download and edit.</span></a>
+          <a href="templates.html"><b>{templates} free templates</b><span>Mostly the same designs from the lessons, ready to download and edit.</span></a>
           <a href="store.html"><b>The $10 store</b><span>{store} professional Arabic templates for university, school and work, each with more than 20 slides.</span></a>
           <a href="index.html#services"><b>Custom design</b><span>We design your presentation from scratch, or turn your current one into a professional one.</span></a>
         </div>
+        <h2>Where did we start?</h2>
+        <p>We started as a YouTube channel showing how to build, inside PowerPoint, things many people think need design software: rotating models, moving maps and slides that flow into each other. We then built this site to keep the lesson files, templates and articles in one place.</p>
         <h2>Who is it for?</h2>
-        <p>Students preparing to defend a project, teachers who want an engaging lesson, employees presenting a plan or a report, and anyone who wants to present an idea clearly.</p>
-        <h2>How do we work with you?</h2>
+        <p>Students preparing to defend a project, teachers who want an engaging lesson, employees presenting a plan or a report, and anyone who wants to present an idea clearly. You need no design experience to start.</p>
+        <h2>How do we write our articles?</h2>
+        <ul>
+          <li>We start from a real task, such as a lesson, a report or a graduation project, not from a list of buttons.</li>
+          <li>We give button names in Arabic and English.</li>
+          <li>We review older articles, add examples and screenshots, and show the update date in the article.</li>
+          <li>If you find a mistake or a step that changed, tell us on the <a href="contact.html">contact page</a> and we will fix it.</li>
+        </ul>
+        <h2>How do we work with you on a custom design?</h2>
         <ul>
           <li>We usually deliver within 48 to 72 hours, depending on the number of slides.</li>
           <li>You get two free revisions after delivery.</li>
           <li>You receive a fully editable PowerPoint file.</li>
           <li>Your files are confidential and used only to complete your request.</li>
-        </ul>`,
+        </ul>
+        <h2>How is the site funded?</h2>
+        <p>The lessons, articles and free templates are open to everyone without signing up. Our income comes from custom design and paid templates. We are independent and not affiliated with Microsoft; PowerPoint is its trademark.</p>`,
     about_cta_t: 'Have a presentation coming up?',
     about_cta_p: 'Tell us your topic and deadline, and we will reply with a quote, no commitment.',
     about_cta_1: 'Request a design',

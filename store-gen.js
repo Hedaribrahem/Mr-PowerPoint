@@ -138,6 +138,7 @@ function indexKit(t) {
       </div>
       <aside class="st-end"><div><h2>بقية القوالب متوقفة مؤقتاً</h2><p>نركّز الآن على الحقيبة. وتجد عندنا قوالب مجانية، أو نصمم لك عرضاً خاصاً بموضوعك.</p></div><div><a class="btn-primary" href="templates.html">النماذج المجانية</a><a class="btn-outline" href="index.html#request">اطلب تصميماً خاصاً</a></div></aside>
     </main>
+    <script src="rating-config.js"></script>
 ` + B.FOOT;
 }
 

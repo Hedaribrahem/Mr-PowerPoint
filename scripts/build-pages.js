@@ -12,6 +12,8 @@ if (!M.length) { console.error('templates-data.js: لا توجد قوالب'); p
 const read = (f) => new Function('window', fs.readFileSync(path.join(root, f), 'utf8'))(w);
 ['template-info.js', 'blog-data.js', 'lessons-data.js'].forEach(read);
 G.X.info = w.TPL_INFO;
+G.X.hide = w.TPL_HIDE || [];
+G.X.groups = w.TPL_GROUPS || [];
 w.BLOG.filter((a) => !a.draft).forEach((a) => { G.X.posts[a.slug] = a.title; });
 w.LESSONS.forEach((l) => { const n = String(l.n).padStart(3, '0'); if (n !== '006') G.X.videos[n] = l.id; });
 M.forEach((t) => { const k = (t.name.match(/\d+/) || [''])[0]; if (!w.TPL_INFO[k]) console.warn('تنبيه: لا شرح للقالب ' + t.name + ' في template-info.js'); });
