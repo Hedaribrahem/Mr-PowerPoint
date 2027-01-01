@@ -756,6 +756,26 @@ const translations = {
 
 let currentLang = 'ar';
 
+// أثناء الإيقاف المؤقت للمتجر (STORE_LIVE في store-sections.js) تتحدث النصوص عن الحقيبة وحدها
+if (window.STORE_KIT) {
+  Object.assign(translations.ar, {
+    store_title: 'حقيبة معلم الرياضيات', store_btn: 'شاهد الحقيبة',
+    store_subtitle: 'قالب بوربوينت تفاعلي لأي درس رياضيات: اكتب مكان العبارات واعرض. 54 شريحة وستة ألوان ودليل كامل بـ10 دولارات.',
+    hs_tag: 'للمعلمين والمعلمات', hs_t1: 'حقيبة معلم الرياضيات', hs_hl: 'بـ10 دولارات',
+    hs_sub: 'اكتب مكان العبارات واعرض. 41 تخطيطاً، و12 أداة رياضية، وأسئلة يظهر جوابها حين تنقر.',
+    s2_sub: '{templates} قالباً مجانياً من دروس اليوتيوب جاهزة للتحميل، ومعها حقيبة معلم الرياضيات في المتجر.',
+  });
+  Object.assign(translations.en, {
+    store_title: 'The Math Teacher Kit', store_btn: 'See the kit',
+    store_subtitle: 'An interactive Arabic PowerPoint template for any math lesson: write over the prompts and present. 54 slides, six color sets and a full guide for $10.',
+    hs_tag: 'For teachers', hs_t1: 'The Math Teacher Kit', hs_hl: 'for $10',
+    hs_sub: 'Write over the prompts and present. 41 layouts, 12 math tools, and questions whose answers appear on click.',
+    s2_sub: '{templates} free templates from our YouTube lessons, ready to download, plus the Math Teacher Kit in the store.',
+  });
+  translations.ar.about_content = translations.ar.about_content.replace(/<a href="store\.html">.*?<\/a>/, '<a href="store.html"><b>حقيبة معلم الرياضيات</b><span>قالب تفاعلي لأي درس رياضيات، بستة ألوان ودليل كامل، بـ10 دولارات.</span></a>');
+  translations.en.about_content = translations.en.about_content.replace(/<a href="store\.html">.*?<\/a>/, '<a href="store.html"><b>The Math Teacher Kit</b><span>An interactive Arabic template for any math lesson, with six color sets and a full guide, for $10.</span></a>');
+}
+
 // تخزين آمن: قد يرمي localStorage خطأً (وضع خاص / تخزين محظور)
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -1178,8 +1198,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('light-mode');
   }
   const savedLang = lsGet('lang');
-  if (savedLang === 'ar' || savedLang === 'en') {
-    currentLang = savedLang;
+  if (savedLang === 'ar' || savedLang === 'en' || window.STORE_KIT) {
+    currentLang = savedLang === 'en' ? 'en' : 'ar';
     updateTranslations();
   } else {
     // العربية افتراضياً: نملأ الأرقام الديناميكية فقط ونحدّث نصوص الوصول

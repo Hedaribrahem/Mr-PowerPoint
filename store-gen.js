@@ -16,6 +16,10 @@ const vids = (t) => t.vids || ['motion', 'colors'];
 
 /* أقسام صفحة المتجر من store-sections.js، وكل قالب يذكر قسمه في shelf. القسم الفارغ لا يظهر */
 new Function('window', fs.readFileSync(path.join(__dirname, 'store-sections.js'), 'utf8'))(w);
+/* STORE_LIVE: إن لم تكن فارغة فلا يظهر في المتجر والرئيسية إلا ما فيها، وبقية الصفحات مفتوحة وعليها «متوقف مؤقتاً» */
+const ON = (w.STORE_LIVE || []).length ? S.filter((t) => w.STORE_LIVE.includes(t.slug)) : S;
+if (!ON.length) throw new Error('المتجر: STORE_LIVE لا تطابق أي قالب');
+const KIT = ON.length < S.length ? ON.find((t) => t.kit) : null;
 const seen = {};
 S.forEach((t) => {
   const bad = (m) => { throw new Error(`المتجر: القالب «${t.name || t.slug}» ${m}`); };
@@ -28,7 +32,7 @@ S.forEach((t) => {
   const miss = need.filter((f) => !fs.existsSync(path.join(__dirname, 'store', t.slug, f)));
   if (miss.length) bad('تنقصه ملفات: ' + miss.join(' '));
 });
-const GROUPS = w.STORE_SECTIONS.map((g) => ({ t: g.t, n: g.n, s: g.s.map((s) => ({ ...s, items: S.filter((t) => t.shelf === s.id) })).filter((s) => s.items.length) })).filter((g) => g.s.length);
+const GROUPS = w.STORE_SECTIONS.map((g) => ({ t: g.t, n: g.n, s: g.s.map((s) => ({ ...s, items: ON.filter((t) => t.shelf === s.id) })).filter((s) => s.items.length) })).filter((g) => g.s.length);
 const SHELVES = GROUPS.reduce((a, g) => a.concat(g.s), []);
 
 const count = (n) => n === 1 ? 'قالب واحد' : n === 2 ? 'قالبان' : n < 11 ? n + ' قوالب' : n + ' قالباً';
@@ -53,13 +57,13 @@ function card(t, eager) {
 function related(t) {
   const score = (x) => (x.shelf === t.shelf ? 10 : 0) + x.tags.filter((g) => t.tags.includes(g)).length;
   const i = S.indexOf(t), dist = (x) => (S.indexOf(x) - i + S.length) % S.length;
-  return S.filter((x) => x !== t).sort((a, b) => score(b) - score(a) || dist(a) - dist(b)).slice(0, 8);
+  return ON.filter((x) => x !== t).sort((a, b) => score(b) - score(a) || dist(a) - dist(b)).slice(0, 8);
 }
 
 function page(t) {
   const dir = `store/${t.slug}/`, url = `${B.SITE}store/${t.slug}.html`, full = `${t.name}: ${t.title}`, img = `${B.SITE}${dir}0-01.webp`;
   const ld = { '@context': 'https://schema.org', '@graph': [
-    t.buy ? { '@type': 'Product', name: full, description: t.lead, image: img, url, sku: t.id, brand: { '@type': 'Brand', name: 'Mr PowerPoint' },
+    t.buy && !off ? { '@type': 'Product', name: full, description: t.lead, image: img, url, sku: t.id, brand: { '@type': 'Brand', name: 'Mr PowerPoint' },
       offers: { '@type': 'Offer', price: t.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: t.buy } }
       : { '@type': 'CreativeWork', name: full, description: t.lead, image: img, url, inLanguage: 'ar', creator: { '@type': 'Organization', name: 'Mr PowerPoint', url: B.SITE } },
     crumb([['الرئيسية', B.SITE], ['المتجر', B.SITE + 'store.html'], [t.name, url]])] };
@@ -71,8 +75,8 @@ function page(t) {
     ? `<button type="button" class="cx-c" aria-pressed="${!i}" aria-label="${esc(c[0])}" title="${esc(c[0])}">${bars(c)}</button>`
     : `<span class="cx-c" title="${esc(c[0])}">${bars(c)}</span>`).join('');
   const V = vids(t);
-  const shelf = SHELVES.find((s) => s.id === t.shelf);
-  const buy = (id) => `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ القالب بـ ${t.price} دولارات</a>`;
+  const shelf = [].concat(...w.STORE_SECTIONS.map((g) => g.s)).find((s) => s.id === t.shelf), off = !ON.includes(t), near = related(t), kit = t.kit ? require('./store-kit.js')(t, esc) : null;
+  const buy = (id) => off ? `<a class="btn-primary st-buy"${id} href="${KIT ? `store/${KIT.slug}.html` : 'store.html'}">${KIT ? 'شاهد ' + esc(KIT.name) : 'ادخل المتجر'}</a>` : `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ ${t.kit ? 'الحقيبة' : 'القالب'} بـ ${t.price} دولارات</a>`;
   const video = (f, poster, s, d) => `<figure class="st-v"><video controls preload="none" playsinline poster="${dir}${poster}" src="${dir}${f}" aria-label="${s}"></video><figcaption><b>${s}</b><span>${d}</span></figcaption></figure>`;
 
   return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img }) + PNAV + `
@@ -83,36 +87,55 @@ function page(t) {
           <div class="cx-side">
             <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="store.html">المتجر</a><span>/</span><a href="store.html#${shelf.id}">${shelf.n}</a></div>
             <h1><span class="st-name">${esc(t.name)}</span><span class="st-title">${esc(t.title)}</span></h1>
-            <ul class="cx-meta"><li>${t.slides} شريحة</li><li>${t.colors.length} ألوان</li><li>حركة مورف</li></ul>
+            <ul class="cx-meta"><li>${t.slides} شريحة</li>${t.kit ? `<li>${t.layouts} تخطيطاً</li><li>12 أداة</li>` : ''}<li>${t.colors.length} ألوان</li>${t.kit ? '' : '<li>حركة مورف</li>'}</ul>
             <p class="cx-lead">${esc(t.lead)}</p>
             <div class="cx-cols"><div id="stColors" role="group" aria-label="جرّب الألوان">${colors}</div><span id="cxCn" aria-live="polite">${esc(t.colors[0][0])}</span></div>
             <div class="cx-buy">${buy(' id="stBuy"')}${V.length ? `<button type="button" class="cx-play" id="cxPlay" aria-label="شاهد القالب يتحرك" title="شاهد القالب يتحرك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>` : ''}</div>
-            <p class="cx-note">نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%. الدفع والتحميل عبر بيكاليكا' : ''}</p>
+            ${off ? `<p class="kt-off">هذا القالب متوقف مؤقتاً${KIT ? '، ونقدّم الآن ' + esc(KIT.name) : ''}.</p>` : `<p class="cx-note">نحو ${sar(t.price)} ريالاً سعودياً${t.buy ? '، وتُضاف رسوم الدفع 2.75%. الدفع والتحميل عبر بيكاليكا' : ''}</p>`}
             <div class="tp-rt" id="stRt"></div>
           </div>
         </div>
         <div class="cx-strip" id="stRail" role="group" aria-label="شرائح القالب">${thumbs}</div>
       </div>
       <dialog class="cx-zoom" id="cxZoom" aria-label="معاينة الشريحة"><img id="cxZi" alt="" /><div><button type="button" data-d="-1">السابقة</button><span id="stNo">1 من ${SHOWN}</span><button type="button" data-d="1">التالية</button><button type="button" data-d="0">إغلاق</button></div></dialog>
-      ${V.length ? `<section class="st-sec"><h2>شاهده يتحرك</h2><div class="st-vs">
-        ${[V.includes('motion') && video('motion.mp4', `0-${pad(tall ? 3 : 7)}.webp`, 'العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها'),
+      ${kit ? kit.nav : ''}
+      ${V.length ? `<section class="st-sec"><h2>${kit ? 'شاهدها تتحرك' : 'شاهده يتحرك'}</h2><div class="st-vs">
+        ${[V.includes('motion') && video('motion.mp4', `0-${pad(kit ? 9 : tall ? 3 : 7)}.webp`, ...(kit ? ['الخطوات تظهر بالترتيب', 'أمثلة مكتوبة بالحقيبة، ثم الشروح المتحركة الجاهزة'] : ['العرض كاملاً بحركته', 'بكل انتقالاته، من أول شريحة إلى آخرها'])),
       V.includes('colors') && video('colors.mp4', 'colors.webp', 'تغيير ألوان العرض كله', 'من داخل بوربوينت، في أقل من دقيقة')].filter(Boolean).join('\n        ')}
       </div></section>` : ''}
-      <section class="st-sec st-two st-three"><div><h2>ماذا يصلك؟</h2>${list(t.gets, 'st-list')}</div><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
+      ${kit ? kit.body : ''}
+      <section class="st-sec st-two st-three" id="gets"><div><h2>ماذا يصلك؟</h2>${list(t.gets, 'st-list')}</div><div><h2>ماذا يفيدك؟</h2>${list(t.helps, 'st-list')}</div><div><h2>متى تستخدمه؟</h2>${list(t.uses, 'st-list')}</div></section>
       <section class="st-sec st-faq"><h2>قبل أن تشتري</h2>
         <details><summary>هل يعمل على إصدار بوربوينت عندي؟</summary><p>يحتاج ${esc(t.needs)}</p></details>
-        <details><summary>كيف أضع ألوان جهتي؟</summary><p>من تبويب «تصميم»، ثم «متغيرات»، ثم «ألوان». اختر مجموعة جاهزة أو أدخل ألوانك، فيتغيّر العرض كله.</p></details>
+        <details><summary>كيف أضع ألوان جهتي؟</summary><p>من تبويب «تصميم»${t.kit ? '' : '، ثم «متغيرات»'}، ثم «ألوان». اختر مجموعة جاهزة أو أدخل ألوانك، فيتغيّر العرض كله.</p></details>
         ${t.buy ? '<details><summary>كيف أستلم القالب؟</summary><p>تشتريه من بيكاليكا، متجر المنتجات الرقمية التابع لشركة حسوب، ثم تحمّل الملف من حسابك هناك. في بعض الحالات يراجع الموقع الطلب قبل فتح التحميل.</p></details>' : ''}
         ${t.note ? `<details><summary>هل المحتوى جاهز للعرض؟</summary><p>${esc(t.note)}</p></details>` : ''}
       </section>
       <section class="st-sec tp-cm" id="stCm" aria-label="تعليقات"></section>
-      <section class="st-sec"><div class="st-sh"><h2>قوالب قريبة منه</h2><a class="st-all" href="store.html#${shelf.id}">شاهد الكل</a></div><div class="st-reel">${related(t).map((x) => card(x)).join('')}</div></section>
-      <div class="st-bar" id="stBar"><span><b dir="ltr">$${t.price}</b><span>${esc(t.name)}</span></span>${buy('')}</div>
-      ${t.buy ? '' : SOON}
+      ${near.length ? `<section class="st-sec"><div class="st-sh"><h2>${off ? 'المتاح الآن' : 'قوالب قريبة منه'}</h2><a class="st-all" href="store.html#${shelf.id}">شاهد الكل</a></div><div class="st-reel">${near.map((x) => card(x)).join('')}</div></section>` : ''}
+      <div class="st-bar" id="stBar"><span>${off ? '<span>متوقف مؤقتاً</span>' : `<b dir="ltr">$${t.price}</b><span>${esc(t.name)}</span>`}</span>${buy('')}</div>
+      ${t.buy || off ? '' : SOON}
     </main>
     <script src="rating-config.js"></script>
     <script src="rating.js"></script>
     <script src="store-page.js"></script>
+` + B.FOOT;
+}
+
+/* صفحة المتجر أثناء الإيقاف المؤقت: الحقيبة وحدها */
+function indexKit(t) {
+  const url = B.SITE + 'store.html', d = `store/${t.slug}/`, link = `store/${t.slug}.html`;
+  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'متجر قوالب بوربوينت', description: t.lead, url, inLanguage: 'ar' }, crumb([['الرئيسية', B.SITE], ['المتجر', url]])] };
+  return head({ title: `${t.name}: ${t.title} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: false }) + NAV + `
+    <main class="bl-main tp-main st-shop" lang="ar" dir="rtl">
+      <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>المتجر</span></div>
+      <div class="kt-one">
+        <a href="${link}"><img src="${d}0-01.webp" width="1280" height="720" alt="${esc(t.name)}" fetchpriority="high" decoding="async" /></a>
+        <div><h1 class="kt-h">${esc(t.name)}</h1><p>${esc(t.lead)}</p>${list(t.helps, 'st-list')}<div class="kt-go"><a class="btn-primary" href="${link}">شاهد الحقيبة بالتفصيل</a><b dir="ltr">$${t.price}</b></div></div>
+        <div class="kt-strip">${['02', '04', '06', '08', '09', '10'].map((n) => `<img loading="lazy" decoding="async" width="1280" height="720" src="${d}0-${n}.webp" alt="" />`).join('')}</div>
+      </div>
+      <aside class="st-end"><div><h2>بقية القوالب متوقفة مؤقتاً</h2><p>نركّز الآن على الحقيبة. وتجد عندنا قوالب مجانية، أو نصمم لك عرضاً خاصاً بموضوعك.</p></div><div><a class="btn-primary" href="templates.html">النماذج المجانية</a><a class="btn-outline" href="index.html#request">اطلب تصميماً خاصاً</a></div></aside>
+    </main>
 ` + B.FOOT;
 }
 
@@ -160,7 +183,7 @@ function index() {
 ` + B.FOOT;
 }
 
-fs.writeFileSync(path.join(__dirname, 'store.html'), index());
+fs.writeFileSync(path.join(__dirname, 'store.html'), KIT ? indexKit(KIT) : index());
 fs.readdirSync(path.join(__dirname, 'store')).forEach((f) => { if (f.endsWith('.html') && !seen[f.slice(0, -5)]) fs.unlinkSync(path.join(__dirname, 'store', f)); });
 S.forEach((t) => {
   const h = page(t);
@@ -169,7 +192,7 @@ S.forEach((t) => {
 });
 
 /* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
-fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(S.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy, h: t.shelf, c: t.cat, l: t.slides, k: t.colors.map((c) => c[1][0]) }))) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
+fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(ON.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy, h: t.shelf, c: t.cat, l: t.slides, k: t.colors.map((c) => c[1][0]) }))) + ';\nwindow.STORE_KIT = ' + JSON.stringify(KIT ? { s: KIT.slug, n: KIT.name, p: KIT.price } : null) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
 const put = (f, fn) => { const p = path.join(__dirname, f), a = fs.readFileSync(p, 'utf8'), b = fn(a); if (b !== a) fs.writeFileSync(p, b); };
 /* sitemap: نحافظ على تاريخ كل رابط موجود، ونضيف الجديد بتاريخ اليوم */
 put('sitemap.xml', (x) => {

@@ -5,6 +5,21 @@
 (function () {
   var S = window.STORE_CARDS || [], G = window.STORE_SECTIONS || [], host = document.getElementById('storeHome'), MAX = 8;
   if (!host || !S.length || !G.length) return;
+  /* أثناء الإيقاف المؤقت (STORE_LIVE في store-sections.js) تظهر الحقيبة وحدها */
+  var K = window.STORE_KIT;
+  if (K) {
+    var kd = 'store/' + K.s + '/', kl = 'store/' + K.s + '.html';
+    var draw = function () {
+      var en = document.documentElement.lang === 'en';
+      host.innerHTML = '<div class="kt-one"><a href="' + kl + '"><img loading="lazy" decoding="async" width="1280" height="720" src="' + kd + '0-01.webp" alt="' + K.n + '" /></a><div><h3>' + (en ? 'Write your lesson and present' : 'اكتب درسك واعرض') + '</h3><ul class="st-list">' +
+        (en ? ['41 ready layouts inside "New Slide"', '12 math tools that change with the numbers', 'Questions whose answers appear on click', 'Six color sets and a full Arabic guide'] : ['41 تخطيطاً جاهزاً داخل «شريحة جديدة»', '12 أداة رياضية، منها رسوم تتغير حين تغيّر الرقم', 'أسئلة وتمارين يظهر جوابها حين تنقر', 'ستة ألوان متناسقة، ودليل عربي كامل']).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div><div class="kt-strip">' +
+        ['02', '04', '06', '08', '09', '10'].map(function (n) { return '<img loading="lazy" decoding="async" width="1280" height="720" src="' + kd + '0-' + n + '.webp" alt="" />'; }).join('') + '</div></div>';
+      var a = document.querySelector('#store .tl-cta a'); if (a) a.href = kl;
+    };
+    draw();
+    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return;
+  }
   /* أفضل القوالب التي يراها الزائر أولاً: ثمانية (سطران)، اثنان من كل فئة. لتغييرها بدّل الأسماء أو ترتيبها */
   var BEST = ['intilaqa', 'dawwara', 'tharwa', 'asala', 'dukkan', 'madar', 'ofoq', 'wateen'];
   /* الترجمة الإنجليزية للأقسام. القسم الذي لا ترجمة له يظهر باسمه العربي */

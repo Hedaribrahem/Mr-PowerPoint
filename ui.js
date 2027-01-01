@@ -13,6 +13,7 @@
 
   // ── أرقام القوالب والدروس تُقرأ من ملفات البيانات بدل كتابتها يدوياً ──
   [].forEach.call(document.querySelectorAll('.strip-num[data-count]'), function (el) {
+    if (window.STORE_KIT && el.getAttribute('data-count') === 'store') { var si = el.closest('.strip-item'); if (si) si.remove(); return; }
     var n = el.getAttribute('data-count') === 'templates'
       ? (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).length
       : el.getAttribute('data-count') === 'store' ? (window.STORE_CARDS || []).length : (window.LESSONS || []).length;

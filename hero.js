@@ -16,6 +16,7 @@
     var kind = el.getAttribute('data-wall'), S = window.STORE_CARDS || [], src, i;
     if (kind === 'free') src = (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).reverse().map(function (t) { return ['templates/wall/' + encodeURIComponent(t.name) + '.webp', t.img]; });
     else if (kind === 'lessons') src = (window.LESSONS || []).slice().reverse().map(function (l) { return ['https://i.ytimg.com/vi/' + l.id + '/mqdefault.jpg']; });
+    else if (window.STORE_KIT) for (src = [], i = 2; i <= 54; i++) src.push(['store/' + window.STORE_KIT.s + '/s-' + (i < 10 ? '0' : '') + i + '.webp']);
     else if (kind === 'covers') src = S.slice(0, 30).map(function (t) { return ['store/' + t.s + '/cover.webp']; });
     else src = S.map(function (t) { return ['store/' + t.s + '/wall.webp']; });
     if (!src.length) return;
