@@ -275,77 +275,108 @@ const translations = {
     whatsapp_tooltip: 'تواصل معنا',
     privacy_label: 'قانوني',
     privacy_title: 'سياسة الخصوصية',
-    privacy_updated: 'آخر تحديث: مايو 2026',
-    privacy_content: `<p>مرحباً بكم في موقع Mr PowerPoint. نحن نحرص على حماية خصوصية زوارنا وعملائنا، ونلتزم بالحفاظ على سرية المعلومات التي يتم مشاركتها معنا أثناء استخدام الموقع أو خدماتنا.</p>
-        <h2>1. المعلومات التي نقوم بجمعها</h2>
-        <p>قد نقوم بجمع بعض المعلومات عند استخدام الموقع أو التواصل معنا، مثل:</p>
-        <ul>
-          <li>الاسم</li>
-          <li>البريد الإلكتروني</li>
-          <li>رقم الهاتف</li>
-          <li>تفاصيل المشروع أو الملفات المرسلة</li>
-          <li>بيانات الاستخدام مثل نوع المتصفح والجهاز والصفحات التي يتم زيارتها</li>
-        </ul>
-        <h2>2. كيفية استخدام المعلومات</h2>
-        <p>نستخدم المعلومات التي يتم جمعها من أجل:</p>
-        <ul>
-          <li>تقديم خدمات تصميم العروض التقديمية</li>
-          <li>التواصل مع العملاء والرد على الاستفسارات</li>
-          <li>تحسين تجربة المستخدم وتطوير الموقع</li>
-          <li>متابعة المشاريع وإرسال التحديثات المتعلقة بالخدمة</li>
-        </ul>
-        <p>ونحن لا نقوم ببيع أو مشاركة معلومات المستخدمين مع أي طرف ثالث لأغراض تجارية.</p>
-        <h2>3. سرية الملفات والمحتوى</h2>
-        <p>جميع الملفات والعروض والمستندات التي يتم إرسالها إلينا تُعامل بسرية تامة، ويتم استخدامها فقط لتنفيذ الخدمة المطلوبة.</p>
-        <h2>4. ملفات تعريف الارتباط</h2>
-        <p>قد يستخدم الموقع ملفات تعريف الارتباط وتقنيات التحليل لتحسين الأداء ومعرفة كيفية استخدام الزوار للموقع.</p>
-        <p>يمكن للمستخدم تعطيل ملفات تعريف الارتباط من خلال إعدادات المتصفح في أي وقت.</p>
-        <h2>5. الروابط والخدمات الخارجية</h2>
-        <p>قد يحتوي الموقع على روابط لمنصات خارجية مثل واتساب أو مواقع التواصل الاجتماعي. نحن غير مسؤولين عن سياسات الخصوصية الخاصة بتلك المواقع الخارجية.</p>
-        <h2>6. حماية البيانات</h2>
-        <p>نحن نتخذ إجراءات مناسبة لحماية المعلومات من الوصول غير المصرح به أو الاستخدام أو التعديل أو الإفصاح.</p>
-        <p>ومع ذلك، لا يمكن ضمان الأمان الكامل لأي عملية نقل بيانات عبر الإنترنت.</p>
-        <h2>7. حقوق المستخدم</h2>
-        <p>يحق للمستخدم:</p>
-        <ul>
-          <li>طلب الاطلاع على بياناته الشخصية</li>
-          <li>طلب تعديل المعلومات غير الصحيحة</li>
-          <li>طلب حذف بياناته من سجلاتنا</li>
-        </ul>
-        <p>ويمكن تقديم أي طلب من خلال وسائل التواصل المتوفرة في الموقع.</p>
-        <h2>8. التعديلات على سياسة الخصوصية</h2>
-        <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر، وسيتم نشر أي تعديلات في هذه الصفحة مع تحديث تاريخ المراجعة.</p>
-        <h2>9. التواصل معنا</h2>
-        <p>إذا كانت لديك أي استفسارات حول سياسة الخصوصية، يمكنك التواصل معنا عبر وسائل الاتصال الرسمية الموجودة في الموقع.</p>`,
+    privacy_updated: 'آخر تحديث: 1 يناير 2027',
+    privacy_content: `<p>توضح هذه الصفحة ما يجمعه موقع Mr PowerPoint من بيانات، ولماذا، ومن يعالجها معنا، وكيف تتحكم بها.</p>
+<h2>1. البيانات التي ترسلها أنت</h2>
+<ul>
+<li><strong>طلب خدمة أو رسالة:</strong> الاسم، ورقم واتساب أو البريد الإلكتروني، والخدمة المطلوبة، وتفاصيل المشروع والموعد.</li>
+<li><strong>تعليق أو رأي أو تقييم:</strong> الاسم الذي تكتبه ونص التعليق وعدد النجوم. التعليقات والآراء تظهر للزوار بعد موافقتنا، فلا تكتب فيها بيانات خاصة.</li>
+<li><strong>القائمة البريدية:</strong> البريد الإلكتروني، والاسم إن كتبته، ولغة الموقع، ووقت موافقتك. يمكنك إلغاء الاشتراك من رابط «إلغاء الاشتراك» في أي رسالة.</li>
+</ul>
+<p>ملفات مشروعك سرية، ولا نستخدمها إلا لتنفيذ طلبك.</p>
+<h2>2. البيانات التي تُجمع تلقائياً</h2>
+<ul>
+<li><strong>إحصاءات الزيارة:</strong> نستخدم Google Analytics لمعرفة الصفحات التي تُزار، ونوع الجهاز والمتصفح، والبلد التقريبي، والنقر على روابط مثل التحميل وواتساب.</li>
+<li><strong>التخزين في متصفحك:</strong> نحفظ فيه اللغة والمظهر الذي اخترته والاسم الذي كتبته في التعليق، حتى لا تعيد اختيارها.</li>
+<li><strong>الحماية من الرسائل الآلية:</strong> يستخدم الموقع Google reCAPTCHA عند إرسال النماذج والتقييمات.</li>
+</ul>
+<h2>3. كيف نستخدم بياناتك؟</h2>
+<p>للرد على طلبك وتنفيذه، ولنشر تعليقك بعد مراجعته، ولإرسال الأخبار إلى من اشترك في القائمة البريدية، ولتحسين الموقع وحمايته. ولا نبيع بياناتك الشخصية.</p>
+<h2>4. ملفات تعريف الارتباط (Cookies)</h2>
+<p>ملفات تعريف الارتباط ملفات صغيرة يحفظها المتصفح. يستخدمها Google Analytics لتمييز الزيارات، وقد تستخدمها شبكات الإعلانات كما في الفقرة التالية. يمكنك حذفها أو منعها من إعدادات متصفحك، ويبقى تصفح الموقع وتحميل القوالب متاحاً.</p>
+<h2>5. إعلانات Google وجهات خارجية</h2>
+<p>قد نعرض في الموقع إعلانات من Google AdSense. وعند عرضها:</p>
+<ul>
+<li>تستخدم جهات خارجية، منها Google، ملفات تعريف الارتباط لعرض إعلانات حسب زياراتك السابقة لهذا الموقع أو لمواقع أخرى.</li>
+<li>تتيح ملفات تعريف ارتباط الإعلانات لشركة Google وشركائها عرض إعلانات لك حسب زيارتك لهذا الموقع أو لمواقع أخرى على الإنترنت.</li>
+<li>قد تضع هذه الجهات ملفات تعريف الارتباط في متصفحك أو تقرؤها، وقد تستخدم إشارات الويب (Web beacons) وعنوان IP ومعرّفات أخرى عند عرض الإعلانات.</li>
+<li>يمكنك إيقاف الإعلانات المخصصة من <a href="https://adssettings.google.com/" target="_blank" rel="noopener">إعدادات الإعلانات في Google</a>، أو إيقاف ملفات بعض الجهات الأخرى من <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
+</ul>
+<p>لمعرفة المزيد: <a href="https://policies.google.com/technologies/partner-sites?hl=ar" target="_blank" rel="noopener">كيف تستخدم Google البيانات من المواقع التي تستخدم خدماتها</a>.</p>
+<h2>6. الخدمات التي نعتمد عليها</h2>
+<ul>
+<li><strong>Google:</strong> قاعدة البيانات Firebase التي تُحفظ فيها الطلبات والتعليقات، وAnalytics، وreCAPTCHA، وخطوط Google، وفيديوهات YouTube، وملفات القوالب على Google Drive.</li>
+<li><strong>GitHub وCloudflare:</strong> استضافة الموقع وتشغيله، وقد تسجل عنوان IP لأغراض الأمان.</li>
+<li><strong>خدمة إرسال بريد مثل Brevo:</strong> قد نستخدمها لإرسال رسائل القائمة البريدية.</li>
+<li><strong>بيكاليكا:</strong> إذا اشتريت منتجاً، يتم الدفع والتحميل في موقعها، ولا تصلنا بيانات بطاقتك.</li>
+</ul>
+<p>لكل خدمة سياسة خصوصية خاصة بها، وكذلك المواقع التي نضع روابطها مثل واتساب ويوتيوب وخمسات. وقد تُعالج بياناتك في بلد غير بلدك.</p>
+<h2>7. مدة الاحتفاظ والحماية</h2>
+<p>نحتفظ ببياناتك ما دمنا نحتاجها للغرض الذي أرسلتها من أجله، أو حتى تطلب حذفها. ونحصر الوصول إليها فيمن يدير الموقع، لكن لا توجد وسيلة نقل أو حفظ على الإنترنت آمنة بالكامل.</p>
+<h2>8. حقوقك</h2>
+<p>يمكنك أن تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو حذف تعليق كتبته. راسلنا من صفحة <a href="contact.html">اتصل بنا</a>، واذكر ما يساعدنا على إيجاد بياناتك.</p>
+<h2>9. تعديل هذه السياسة</h2>
+<p>إذا غيّرنا هذه السياسة ننشر النسخة الجديدة هنا مع تاريخ التحديث.</p>`,
     privacy_back_home: 'العودة إلى الصفحة الرئيسية',
     terms_label: 'قانوني',
     terms_title: 'شروط الاستخدام',
-    terms_updated: 'آخر تحديث: مايو 2026',
+    terms_updated: 'آخر تحديث: 1 يناير 2027',
     terms_content: `<p>مرحباً بكم في موقع Mr PowerPoint. باستخدامك لهذا الموقع أو طلبك لأي من خدماتنا، فإنك توافق على الالتزام بالشروط والأحكام التالية. يرجى قراءتها بعناية قبل استخدام الموقع.</p>
         <h2>1. استخدام الموقع</h2>
         <p>يُسمح باستخدام الموقع للأغراض القانونية فقط، ويُمنع استخدامه بأي طريقة قد تؤدي إلى الإضرار بالموقع أو تعطيل خدماته أو التأثير على تجربة المستخدمين الآخرين.</p>
         <h2>2. الخدمات المقدمة</h2>
         <p>يقدم الموقع خدمات تصميم وتطوير العروض التقديمية والمحتوى المرئي المرتبط بها. وقد تختلف تفاصيل الخدمات أو الأسعار أو مدة التنفيذ حسب طبيعة كل مشروع.</p>
-        <h2>3. حقوق الملكية الفكرية</h2>
-        <p>جميع التصاميم والمحتويات والشعارات والعناصر الموجودة في الموقع محمية بحقوق الملكية الفكرية، ولا يجوز نسخها أو إعادة استخدامها أو إعادة نشرها دون إذن مسبق.</p>
-        <p>ويحتفظ العميل بحق استخدام العمل النهائي بعد تسليمه وفق الاتفاق المبرم بين الطرفين.</p>
-        <h2>4. مسؤولية المستخدم</h2>
+        <h2>3. القوالب المجانية</h2>
+<p>يمكنك تحميل القوالب المجانية وتعديلها واستخدامها في عروضك الشخصية والدراسية وفي عملك، بلا مقابل.</p>
+<ul>
+<li>لا تبع القالب، ولا تعد نشره أو رفعه ملفاً للتحميل، سواء عدّلته أم لا. يمكنك أن تشارك رابط صفحته في الموقع.</li>
+<li>لا تنسب تصميم القالب إلى نفسك.</li>
+<li>القالب مقدّم كما هو. قد يختلف ظهور الخطوط أو الحركات بين إصدارات بوربوينت.</li>
+</ul>
+<h2>4. المنتجات المدفوعة</h2>
+<p>تخضع المنتجات المدفوعة لرخصة المتجر الذي تشتريها منه ولشروط الدفع والاسترداد فيه.</p>
+<h2>5. حقوق الملكية الفكرية</h2>
+<p>ما عدا الاستخدام المسموح به أعلاه، لا يجوز نسخ مقالات الموقع وتصاميمه وشعاره أو إعادة نشرها دون إذن مسبق.</p>
+<p>ويحتفظ العميل بحق استخدام العمل النهائي بعد تسليمه وفق الاتفاق بين الطرفين.</p>
+<p>إن رأيت في الموقع محتوى يخصك ونُشر دون حق، فأبلغنا من صفحة <a href="contact.html">اتصل بنا</a> مع رابط الصفحة.</p>
+        <h2>6. مسؤولية المستخدم</h2>
         <p>يقر المستخدم بأن جميع المعلومات أو الملفات التي يقوم بإرسالها لا تنتهك أي حقوق ملكية أو حقوق قانونية تخص أي جهة أخرى.</p>
         <p>ويتحمل المستخدم المسؤولية الكاملة عن المحتوى الذي يقدمه.</p>
-        <h2>5. الدفع والاسترداد</h2>
+        <h2>7. الدفع والاسترداد</h2>
         <p>قد تتطلب بعض الخدمات دفع مبلغ مقدم قبل بدء العمل. وسياسة الاسترداد أو التعديل يتم تحديدها حسب نوع المشروع والاتفاق مع العميل.</p>
-        <h2>6. حدود المسؤولية</h2>
+        <h2>8. حدود المسؤولية</h2>
         <p>نسعى لتقديم أفضل جودة ممكنة، ومع ذلك فإن الموقع غير مسؤول عن أي خسائر مباشرة أو غير مباشرة قد تنتج عن استخدام الخدمات أو تأخرها أو انقطاع الموقع.</p>
-        <h2>7. الروابط الخارجية</h2>
+        <h2>9. الروابط الخارجية</h2>
         <p>قد يحتوي الموقع على روابط لمواقع أو خدمات خارجية، ونحن غير مسؤولين عن محتوى أو سياسات تلك المواقع.</p>
-        <h2>8. التعديلات على الشروط</h2>
+        <h2>10. التعديلات على الشروط</h2>
         <p>يحق لنا تعديل أو تحديث شروط الاستخدام في أي وقت دون إشعار مسبق، ويعتبر استمرار استخدام الموقع موافقة على الشروط المحدثة.</p>
-        <h2>9. إنهاء الاستخدام</h2>
+        <h2>11. إنهاء الاستخدام</h2>
         <p>يحق لإدارة الموقع تعليق أو إيقاف الوصول إلى الموقع أو الخدمات في حال مخالفة هذه الشروط أو إساءة استخدام الموقع.</p>
-        <h2>10. التواصل</h2>
-        <p>في حال وجود أي استفسار يتعلق بشروط الاستخدام، يمكن التواصل معنا عبر وسائل الاتصال الرسمية الموجودة في الموقع.</p>`,
+        <h2>12. التواصل</h2>
+        <p>في حال وجود أي استفسار يتعلق بشروط الاستخدام، يمكن التواصل معنا من صفحة <a href="contact.html">اتصل بنا</a>.</p>`,
     terms_back_home: 'العودة إلى الصفحة الرئيسية',
     footer_about: 'من نحن',
+    footer_contact: 'اتصل بنا',
+    footer_free: 'القوالب المجانية',
+    ct_title: 'اتصل بنا',
+    ct_lead: 'سؤال عن قالب، أو مشكلة في التحميل، أو عرض تريد أن نصممه لك: اختر الطريقة الأسهل عليك.',
+    ct_content: `<h2>طرق التواصل</h2>
+<div class="ab-grid">
+<a href="https://wa.me/963935919037" target="_blank" rel="noopener"><b>واتساب</b><span>الأسرع للأسئلة القصيرة ومتابعة طلب سابق.</span></a>
+<a href="index.html#request"><b>نموذج الطلب</b><span>لتصميم عرض خاص بك: اكتب الموضوع والموعد، ونرد بعرض سعر.</span></a>
+<a href="https://khamsat.com/designing/presentation/4121621" target="_blank" rel="noopener"><b>خمسات</b><span>إن كنت تفضل الطلب والدفع من خلال منصة وسيطة.</span></a>
+<a href="https://www.youtube.com/@Mr.PowerPoint.O" target="_blank" rel="noopener"><b>يوتيوب</b><span>لسؤال عن درس، اكتب تعليقاً تحت الفيديو نفسه.</span></a>
+</div>
+<p>وتجدنا أيضاً على <a href="https://www.facebook.com/profile.php?id=61580898852109" target="_blank" rel="noopener">فيسبوك</a> و<a href="https://www.instagram.com/mrpowerpoint0/" target="_blank" rel="noopener">إنستغرام</a>.</p>
+<h2>ماذا تكتب في رسالتك؟</h2>
+<ul>
+<li><strong>مشكلة في قالب:</strong> اسم القالب، وإصدار بوربوينت عندك، وصورة للمشكلة.</li>
+<li><strong>رابط تحميل لا يعمل:</strong> اسم القالب أو رابط صفحته.</li>
+<li><strong>طلب تصميم:</strong> الموضوع، وعدد الشرائح تقريباً، والموعد، وشعار جهتك وألوانها إن وجدت.</li>
+<li><strong>خطأ في مقال:</strong> رابط المقال والجملة التي تحتاج تصحيحاً.</li>
+<li><strong>الخصوصية وحقوق النشر:</strong> لحذف بياناتك أو الإبلاغ عن محتوى يخصك، أرسل رابط الصفحة وما تريد فعله.</li>
+</ul>
+<p>لا ترسل كلمات سر أو بيانات بطاقات بنكية، فلن نطلبها منك.</p>`,
     about_title: 'من نحن',
     about_lead: 'Mr PowerPoint قناة على يوتيوب وموقع عربي متخصص في عروض بوربوينت. نعلّمك كيف تصمم عرضك بنفسك، ونعطيك قوالب جاهزة تبدأ منها، ونصممه لك إن كان وقتك ضيقاً.',
     about_content: `<h2>ماذا تجد عندنا؟</h2>
@@ -658,77 +689,108 @@ const translations = {
     whatsapp_tooltip: 'Contact us',
     privacy_label: 'Legal',
     privacy_title: 'Privacy Policy',
-    privacy_updated: 'Last updated: May 2026',
-    privacy_content: `<p>Welcome to Mr PowerPoint. We are committed to protecting the privacy of our visitors and clients, and we keep confidential the information shared with us while using the site or our services.</p>
-        <h2>1. Information We Collect</h2>
-        <p>We may collect some information when using the site or contacting us, such as:</p>
-        <ul>
-          <li>Name</li>
-          <li>Email</li>
-          <li>Phone number</li>
-          <li>Project details or submitted files</li>
-          <li>Usage data such as browser type, device, and visited pages</li>
-        </ul>
-        <h2>2. How We Use Information</h2>
-        <p>We use the collected information to:</p>
-        <ul>
-          <li>Provide presentation design services</li>
-          <li>Communicate with clients and respond to inquiries</li>
-          <li>Improve the user experience and develop the site</li>
-          <li>Follow up on projects and send service updates</li>
-        </ul>
-        <p>We do not sell or share user information with any third party for commercial purposes.</p>
-        <h2>3. Confidentiality of Files and Content</h2>
-        <p>All files, presentations, and documents submitted to us are treated with strict confidentiality and used only to perform the requested service.</p>
-        <h2>4. Cookies</h2>
-        <p>The site may use cookies and analytics technologies to improve performance and learn how visitors use the site.</p>
-        <p>Users can disable cookies through their browser settings at any time.</p>
-        <h2>5. External Links and Services</h2>
-        <p>The site may contain links to external platforms such as WhatsApp or social media sites. We are not responsible for the privacy policies of those external sites.</p>
-        <h2>6. Data Protection</h2>
-        <p>We take appropriate measures to protect information from unauthorized access, use, modification, or disclosure.</p>
-        <p>However, complete security cannot be guaranteed for any data transfer over the Internet.</p>
-        <h2>7. User Rights</h2>
-        <p>The user has the right to:</p>
-        <ul>
-          <li>Request access to their personal data</li>
-          <li>Request correction of inaccurate information</li>
-          <li>Request deletion of their data from our records</li>
-        </ul>
-        <p>Any request can be submitted through the contact methods available on the site.</p>
-        <h2>8. Changes to the Privacy Policy</h2>
-        <p>We may update the privacy policy from time to time, and any changes will be published on this page with an updated review date.</p>
-        <h2>9. Contact Us</h2>
-        <p>If you have any questions about the privacy policy, you can contact us via the official contact methods listed on the site.</p>`,
+    privacy_updated: 'Last updated: 1 January 2027',
+    privacy_content: `<p>This page explains what data Mr PowerPoint collects, why, who processes it with us, and how you can control it.</p>
+<h2>1. Data you send us</h2>
+<ul>
+<li><strong>A service request or message:</strong> your name, WhatsApp number or email, the service you need, project details and deadline.</li>
+<li><strong>A comment, review or rating:</strong> the name you enter, your text and your star rating. Comments and reviews appear publicly once we approve them, so please leave out private details.</li>
+<li><strong>The mailing list:</strong> your email, your name if you entered it, the site language, and the time you agreed. You can leave through the "unsubscribe" link in any message.</li>
+</ul>
+<p>Your project files are confidential, and we use them only to complete your request.</p>
+<h2>2. Data collected automatically</h2>
+<ul>
+<li><strong>Visit statistics:</strong> we use Google Analytics to see which pages are visited, device and browser type, approximate country, and clicks on links such as download and WhatsApp.</li>
+<li><strong>Storage in your browser:</strong> we keep your language, your theme and the name you used in a comment, so you don't have to choose them again.</li>
+<li><strong>Protection from automated messages:</strong> the site uses Google reCAPTCHA when forms and ratings are sent.</li>
+</ul>
+<h2>3. How we use your data</h2>
+<p>To answer and complete your request, to publish your comment after review, to send news to mailing list subscribers, and to improve and protect the site. We do not sell your personal data.</p>
+<h2>4. Cookies</h2>
+<p>Cookies are small files kept by your browser. Google Analytics uses them to tell visits apart, and ad networks may use them as described in the next section. You can delete or block them in your browser settings and still browse the site and download templates.</p>
+<h2>5. Google ads and third parties</h2>
+<p>We may show ads from Google AdSense on this site. When we do:</p>
+<ul>
+<li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other sites.</li>
+<li>Google's advertising cookies enable it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+<li>These third parties may place and read cookies on your browser, and may use web beacons, IP addresses and other identifiers when serving ads.</li>
+<li>You can opt out of personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>, or opt out of some other vendors' cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
+</ul>
+<p>Learn more: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites that use its services</a>.</p>
+<h2>6. Services we rely on</h2>
+<ul>
+<li><strong>Google:</strong> the Firebase database that stores requests and comments, Analytics, reCAPTCHA, Google Fonts, YouTube videos, and template files on Google Drive.</li>
+<li><strong>GitHub and Cloudflare:</strong> hosting and running the site. They may log IP addresses for security.</li>
+<li><strong>An email service such as Brevo:</strong> we may use it to send mailing list messages.</li>
+<li><strong>Picalica:</strong> if you buy a product, payment and download happen on its site, and we do not receive your card details.</li>
+</ul>
+<p>Each service has its own privacy policy, and so do the sites we link to, such as WhatsApp, YouTube and Khamsat. Your data may be processed in a country other than yours.</p>
+<h2>7. Retention and protection</h2>
+<p>We keep your data for as long as we need it for the purpose you sent it for, or until you ask us to delete it. Access is limited to the people who run the site, but no method of sending or storing data online is completely secure.</p>
+<h2>8. Your rights</h2>
+<p>You can ask to see, correct or delete your data, or to remove a comment you wrote. Write to us from the <a href="contact.html">Contact</a> page and include what helps us find your data.</p>
+<h2>9. Changes to this policy</h2>
+<p>If we change this policy, we publish the new version here with its update date.</p>`,
     privacy_back_home: 'Return to Home',
     terms_label: 'Legal',
     terms_title: 'Terms of Use',
-    terms_updated: 'Last updated: May 2026',
+    terms_updated: 'Last updated: 1 January 2027',
     terms_content: `<p>Welcome to Mr PowerPoint. By using this site or requesting any of our services, you agree to comply with the following terms and conditions. Please read them carefully before using the site.</p>
         <h2>1. Site Usage</h2>
         <p>The site may only be used for lawful purposes, and it is prohibited to use it in any way that may damage the site, disrupt its services, or negatively affect other users' experience.</p>
         <h2>2. Provided Services</h2>
         <p>The site provides presentation design and development services and related visual content. Service details, pricing, and delivery time may vary depending on each project's nature.</p>
-        <h2>3. Intellectual Property Rights</h2>
-        <p>All designs, content, logos, and elements on the site are protected by intellectual property rights and may not be copied, reused, or republished without prior permission.</p>
-        <p>The client retains the right to use the final delivered work in accordance with the agreement between the parties.</p>
-        <h2>4. User Responsibility</h2>
+        <h2>3. Free Templates</h2>
+<p>You may download, edit and use the free templates in your personal, study and work presentations at no cost.</p>
+<ul>
+<li>Do not sell a template, or republish or re-upload it as a file, edited or not. You may share the link to its page on this site.</li>
+<li>Do not claim the template design as your own.</li>
+<li>Templates are provided as they are. Fonts or animations may look different between PowerPoint versions.</li>
+</ul>
+<h2>4. Paid Products</h2>
+<p>Paid products are subject to the license of the store you buy them from, and to its payment and refund terms.</p>
+<h2>5. Intellectual Property</h2>
+<p>Apart from the use allowed above, the site's articles, designs and logo may not be copied or republished without prior permission.</p>
+<p>The client keeps the right to use the final work after delivery, according to the agreement between both parties.</p>
+<p>If you see content here that belongs to you and was published without the right to do so, tell us from the <a href="contact.html">Contact</a> page with the page link.</p>
+        <h2>6. User Responsibility</h2>
         <p>The user acknowledges that all information or files they submit do not violate any intellectual property or legal rights of any third party.</p>
         <p>The user assumes full responsibility for the content they provide.</p>
-        <h2>5. Payment and Refund</h2>
+        <h2>7. Payment and Refund</h2>
         <p>Some services may require an advance payment before work begins. Refund or modification policies are determined based on the project type and agreement with the client.</p>
-        <h2>6. Limitation of Liability</h2>
+        <h2>8. Limitation of Liability</h2>
         <p>We strive to deliver the best possible quality, but the site is not liable for any direct or indirect losses resulting from using the services, delays, or site outages.</p>
-        <h2>7. External Links</h2>
+        <h2>9. External Links</h2>
         <p>The site may contain links to external sites or services, and we are not responsible for the content or policies of those sites.</p>
-        <h2>8. Changes to Terms</h2>
+        <h2>10. Changes to Terms</h2>
         <p>We may modify or update the terms of use at any time without prior notice, and continued use of the site constitutes acceptance of the updated terms.</p>
-        <h2>9. Termination of Use</h2>
+        <h2>11. Termination of Use</h2>
         <p>The site administration may suspend or terminate access to the site or services in case of breach of these terms or misuse of the site.</p>
-        <h2>10. Contact</h2>
-        <p>If you have any questions about the terms of use, you can contact us through the official contact methods available on the site.</p>`,
+        <h2>12. Contact</h2>
+        <p>If you have any question about these terms, write to us from the <a href="contact.html">Contact</a> page.</p>`,
     terms_back_home: 'Return to Home',
     footer_about: 'About Us',
+    footer_contact: 'Contact Us',
+    footer_free: 'Free templates',
+    ct_title: 'Contact us',
+    ct_lead: 'A question about a template, a download problem, or a presentation you want designed: pick the easiest way for you.',
+    ct_content: `<h2>Ways to reach us</h2>
+<div class="ab-grid">
+<a href="https://wa.me/963935919037" target="_blank" rel="noopener"><b>WhatsApp</b><span>The fastest way for short questions and existing orders.</span></a>
+<a href="index.html#request"><b>Request form</b><span>For a custom presentation: send your topic and deadline, and we reply with a quote.</span></a>
+<a href="https://khamsat.com/designing/presentation/4121621" target="_blank" rel="noopener"><b>Khamsat</b><span>If you prefer to order and pay through a marketplace.</span></a>
+<a href="https://www.youtube.com/@Mr.PowerPoint.O" target="_blank" rel="noopener"><b>YouTube</b><span>For a question about a lesson, comment under that video.</span></a>
+</div>
+<p>You can also find us on <a href="https://www.facebook.com/profile.php?id=61580898852109" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.instagram.com/mrpowerpoint0/" target="_blank" rel="noopener">Instagram</a>.</p>
+<h2>What to include in your message</h2>
+<ul>
+<li><strong>A template problem:</strong> the template name, your PowerPoint version, and a screenshot.</li>
+<li><strong>A broken download link:</strong> the template name or its page link.</li>
+<li><strong>A design request:</strong> the topic, approximate number of slides, deadline, and your logo and colors if you have them.</li>
+<li><strong>A mistake in an article:</strong> the article link and the sentence that needs fixing.</li>
+<li><strong>Privacy and copyright:</strong> to delete your data or report content that belongs to you, send the page link and what you would like done.</li>
+</ul>
+<p>Please don't send passwords or bank card details. We will never ask for them.</p>`,
     about_title: 'About Us',
     about_lead: 'Mr PowerPoint is a YouTube channel and an Arabic website dedicated to PowerPoint presentations. We teach you how to design your own, give you ready templates to start from, and design it for you when time is short.',
     about_content: `<h2>What will you find here?</h2>

@@ -78,7 +78,7 @@
       '    <link rel="icon" href="favicon.ico" sizes="48x48" />\n    <link rel="icon" type="image/png" sizes="48x48" href="image/icon-48.png" />\n    <link rel="icon" type="image/png" sizes="192x192" href="image/icon-192.png" />\n    <link rel="apple-touch-icon" href="image/icon-180.png" />\n' +
       '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
       '    <title>' + esc(o.title) + '</title>\n    <meta name="description" content="' + esc(o.desc) + '" />\n' +
-      '    <meta name="robots" content="index,follow,max-image-preview:large" />\n    <link rel="canonical" href="' + esc(o.url) + '" />\n    <meta name="theme-color" content="#E61312" />\n' +
+      '    <meta name="robots" content="' + (o.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large') + '" />\n    <link rel="canonical" href="' + esc(o.url) + '" />\n    <meta name="theme-color" content="#E61312" />\n' +
       '    <meta property="og:type" content="' + o.type + '" />\n    <meta property="og:locale" content="ar_AR" />\n    <meta property="og:site_name" content="Mr PowerPoint" />\n' +
       '    <meta property="og:title" content="' + esc(o.title) + '" />\n    <meta property="og:description" content="' + esc(o.desc) + '" />\n    <meta property="og:url" content="' + esc(o.url) + '" />\n' +
       '    <meta property="og:image" content="' + (o.image || SITE + 'image/og-cover.jpg') + '" />\n' + (o.image ? '' : '    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n') +
@@ -94,7 +94,14 @@
     '        <button class="lang-toggle" onclick="toggleLang()"><span class="lang-text lang-ar">عربي</span><span class="lang-sep">|</span><span class="lang-text lang-en">EN</span></button>\n' +
     '        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"><span class="theme-icon"></span></button>\n' +
     '        <a href="https://wa.me/' + WA + '" target="_blank" class="nav-cta" data-translate="nav_cta">تواصل معنا</a>\n      </div>\n    </nav>\n';
-  var FOOT = '    <script src="main.js"></script>\n    <script src="scrollbar.js"></script>\n  </body>\n</html>\n';
+  /* تذييل الصفحات الداخلية. نفسه مكتوب في about/contact/privacy/terms/templates.html، فغيّره فيها أيضاً */
+  function fl(u, k, t) { return '<a href="' + u + '" data-translate="' + k + '">' + t + '</a>'; }
+  var FOOTER = '    <footer class="in-foot">\n      <div class="in-fl" role="navigation" aria-label="روابط الموقع">' +
+    fl('templates.html', 'footer_free', 'القوالب المجانية') + fl('store.html', 'nav_store', 'المتجر') + fl('blog.html', 'footer_link_2', 'المدونة') +
+    fl('about.html', 'footer_about', 'من نحن') + fl('contact.html', 'footer_contact', 'اتصل بنا') +
+    fl('privacy.html', 'footer_link_3', 'سياسة الخصوصية') + fl('terms.html', 'footer_terms', 'شروط الاستخدام') +
+    '</div>\n      <p>© Mr PowerPoint. <span data-translate="copyright">جميع الحقوق محفوظة</span></p>\n    </footer>\n';
+  var FOOT = FOOTER + '    <script src="main.js"></script>\n    <script src="scrollbar.js"></script>\n  </body>\n</html>\n';
 
   /* 3 مقالات ذات صلة: من التصنيف نفسه أولاً، بدءاً مما يلي المقال في القائمة (لتتوزع الروابط على كل المقالات) */
   function related(a, list) {
@@ -185,6 +192,6 @@
   function slugOk(s) { return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s || ''); }
   function slugify(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, ''); }
 
-  var api = { SITE: SITE, WA: WA, head: head, NAV: NAV, FOOT: FOOT, md: md, esc: esc, articleHtml: articleHtml, indexHtml: indexHtml, sitemap: sitemap, card: card, pub: pub, readMin: readMin, fmtDate: fmtDate, slugOk: slugOk, slugify: slugify };
+  var api = { SITE: SITE, WA: WA, head: head, NAV: NAV, FOOT: FOOT, FOOTER: FOOTER, md: md, esc: esc, articleHtml: articleHtml, indexHtml: indexHtml, sitemap: sitemap, card: card, pub: pub, readMin: readMin, fmtDate: fmtDate, slugOk: slugOk, slugify: slugify };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BlogGen = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -743,3 +743,12 @@ body:has(.st-shop) { overflow-x: clip; } /* hidden تمنع ثبات قائمة 
 }
 @media (max-width: 560px) { .kt-grid, .kt-plans { grid-template-columns: minmax(0, 1fr); } .kt-pair > div { grid-template-columns: minmax(0, 1fr); } .kt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .simple .kt-h { margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.35; }
+
+/* تذييل الصفحات الداخلية */
+body.simple .in-foot { margin-top: 56px; padding: 26px 20px 30px; border-top: 1px solid var(--line); background: none; text-align: center; }
+.in-fl { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+.in-foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--ink); text-decoration: none; }
+.in-foot a:hover { color: var(--rt); text-decoration: underline; }
+.in-foot a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.in-foot p { margin: 8px 0 0; font-size: 15px; color: var(--mute); }
+@media (max-width: 860px) { body.simple .st ~ .in-foot { padding-bottom: 110px; } }

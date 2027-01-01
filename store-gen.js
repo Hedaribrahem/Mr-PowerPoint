@@ -43,6 +43,8 @@ const NAV = B.NAV.replace(/\s*<button class="lang-toggle"[\s\S]*?<\/button>/, ''
 if (/lang-toggle|'en'/.test(NAV)) throw new Error('NAV: تغيّر شكل زر اللغة في blog-gen.js');
 /* صفحات القوالب المدفوعة بلا واتساب: رابطها يوضع معاينةً في بيكاليكا، وهي تمنع وسائل التواصل الخارجية */
 const PNAV = NAV.replace(/\s*<a [^>]*wa\.me[^>]*>[\s\S]*?<\/a>/g, '');
+/* وبلا رابط «اتصل بنا» في التذييل للسبب نفسه */
+const PFOOT = B.FOOT.replace(/<a href="contact\.html"[^>]*>[^<]*<\/a>/, '');
 const head = B.head;
 const crumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) });
 
@@ -79,7 +81,7 @@ function page(t) {
   const buy = (id) => off ? `<a class="btn-primary st-buy"${id} href="${KIT ? `store/${KIT.slug}.html` : 'store.html'}">${KIT ? 'شاهد ' + esc(KIT.name) : 'ادخل المتجر'}</a>` : `<a class="btn-primary st-buy"${id} href="${esc(t.buy || '#buy')}"${t.buy ? ' target="_blank" rel="noopener"' : ''}>اشترِ ${t.kit ? 'الحقيبة' : 'القالب'} بـ ${t.price} دولارات</a>`;
   const video = (f, poster, s, d) => `<figure class="st-v"><video controls preload="none" playsinline poster="${dir}${poster}" src="${dir}${f}" aria-label="${s}"></video><figcaption><b>${s}</b><span>${d}</span></figcaption></figure>`;
 
-  return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img }) + PNAV + `
+  return head({ title: `${full} | Mr PowerPoint`, desc: t.lead, url, type: 'website', ld, base: true, image: img, noindex: off }) + PNAV + `
     <main class="bl-main tp-main st${tall ? ' st-tall' : ''}" data-dir="${dir}" lang="ar" dir="rtl">
       <div class="cx" id="cx">
         <div class="cx-in">
@@ -119,7 +121,7 @@ function page(t) {
     <script src="rating-config.js"></script>
     <script src="rating.js"></script>
     <script src="store-page.js"></script>
-` + B.FOOT;
+` + PFOOT;
 }
 
 /* صفحة المتجر أثناء الإيقاف المؤقت: الحقيبة وحدها */
@@ -194,11 +196,11 @@ S.forEach((t) => {
 /* ملف خفيف للصفحة الرئيسية وصفحة النماذج: البطاقات، وعدد المشتريات (مجموع sold) */
 fs.writeFileSync(path.join(__dirname, 'store-cards.js'), '/* يولّده store-gen.js من store-data.js، لا تعدّله يدوياً */\nwindow.STORE_CARDS = ' + JSON.stringify(ON.map((t) => ({ s: t.slug, n: t.name, t: t.title, p: t.price, b: t.buy, h: t.shelf, c: t.cat, l: t.slides, k: t.colors.map((c) => c[1][0]) }))) + ';\nwindow.STORE_KIT = ' + JSON.stringify(KIT ? { s: KIT.slug, n: KIT.name, p: KIT.price } : null) + ';\nwindow.STORE_SOLD = ' + S.reduce((a, t) => a + (+t.sold || 0), 0) + ';\n');
 const put = (f, fn) => { const p = path.join(__dirname, f), a = fs.readFileSync(p, 'utf8'), b = fn(a); if (b !== a) fs.writeFileSync(p, b); };
-/* sitemap: نحافظ على تاريخ كل رابط موجود، ونضيف الجديد بتاريخ اليوم */
+/* sitemap: نحافظ على تاريخ كل رابط موجود، ونضيف الجديد بتاريخ اليوم. المتوقف مؤقتاً خارجها وصفحته noindex */
 put('sitemap.xml', (x) => {
   const old = {}, today = new Date().toISOString().slice(0, 10), re = /\s*<url>\s*<loc>([^<]*\/store[^<]*)<\/loc>[\s\S]*?<\/url>/g;
   x = x.replace(/\r\n/g, '\n').replace(re, (m, u) => { old[u] = (m.match(/<lastmod>([^<]*)/) || [])[1]; return ''; });
-  const add = [['store.html', '0.9', 'weekly']].concat(S.map((t) => [`store/${t.slug}.html`, '0.8', 'monthly', t.date])).map(([u, p, c, d]) =>
+  const add = [['store.html', '0.9', 'weekly']].concat(ON.map((t) => [`store/${t.slug}.html`, '0.8', 'monthly', t.date])).map(([u, p, c, d]) =>
     `  <url>\n    <loc>${B.SITE}${u}</loc>\n    <lastmod>${old[B.SITE + u] || d || today}</lastmod>\n    <changefreq>${c}</changefreq>\n    <priority>${p}</priority>\n  </url>\n`).join('');
   return x.replace(/\s*<\/urlset>/, '\n' + add + '</urlset>');
 });

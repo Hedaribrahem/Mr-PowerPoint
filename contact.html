@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- أيقونة المتصفح (Favicon) -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="image/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="image/icon-192.png" />
+    <link rel="apple-touch-icon" href="image/icon-180.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="تواصل مع Mr PowerPoint عبر واتساب أو نموذج الطلب: سؤال عن قالب، أو مشكلة في التحميل، أو تصميم عرض حسب الطلب."
+    />
+    <title>اتصل بنا - Mr PowerPoint</title>
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://mr-powerpoint.com/contact.html" />
+    <meta name="theme-color" content="#E61312" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Mr PowerPoint" />
+    <meta property="og:title" content="اتصل بنا - Mr PowerPoint" />
+    <meta property="og:description" content="تواصل مع Mr PowerPoint عبر واتساب أو نموذج الطلب: سؤال عن قالب، أو مشكلة في التحميل، أو تصميم عرض حسب الطلب." />
+    <meta property="og:url" content="https://mr-powerpoint.com/contact.html" />
+    <meta property="og:image" content="https://mr-powerpoint.com/image/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="simple.css" />
+    <style>
+      .ab-lead { margin: 0; font-size: 19px; line-height: 1.9; color: var(--ink); text-wrap: pretty; }
+      .privacy-content { font-size: 17px; line-height: 1.9; }
+      .ab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      .inner .privacy-content .ab-grid a { display: block; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--mute); text-decoration: none; transition: border-color .2s; }
+      .inner .privacy-content .ab-grid a:hover { border-color: var(--rt); }
+      .ab-grid a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+      .ab-grid b { display: block; font-size: 19px; line-height: 1.6; color: var(--ink); }
+      .ab-grid span { display: block; font-size: 16px; line-height: 1.8; }
+      .privacy-content ul { padding-inline-start: 22px; }
+      .ab-grid + p { margin-top: 18px; }
+      @media (max-width: 640px) { .ab-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body class="simple inner">
+    <script>
+      /* تطبيق الثيم واللغة المحفوظين قبل أول رسم لمنع الوميض */
+      (function () {
+        try {
+          var t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
+          if (t !== 'dark') document.body.classList.add('light-mode');
+          if (l === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+            document.body.dir = 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <nav id="navbar">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logoo.png" alt="Mr PowerPoint" class="logo-img" />
+      </a>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button class="lang-toggle" onclick="toggleLang()">
+          <span class="lang-text lang-ar">عربي</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-text lang-en">EN</span>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="https://wa.me/963935919037" target="_blank" class="nav-cta" data-translate="nav_cta">تواصل معنا</a>
+      </div>
+    </nav>
+
+    <main class="privacy-page" style="padding: 100px 20px 24px; max-width: 940px; margin: 0 auto;">
+      <h1 class="section-title" data-translate="ct_title" style="margin: 0 0 12px">اتصل بنا</h1>
+      <p class="ab-lead" data-translate="ct_lead">سؤال عن قالب، أو مشكلة في التحميل، أو عرض تريد أن نصممه لك: اختر الطريقة الأسهل عليك.</p>
+      <article class="privacy-content" data-translate-html="ct_content">
+<h2>طرق التواصل</h2>
+<div class="ab-grid">
+<a href="https://wa.me/963935919037" target="_blank" rel="noopener"><b>واتساب</b><span>الأسرع للأسئلة القصيرة ومتابعة طلب سابق.</span></a>
+<a href="index.html#request"><b>نموذج الطلب</b><span>لتصميم عرض خاص بك: اكتب الموضوع والموعد، ونرد بعرض سعر.</span></a>
+<a href="https://khamsat.com/designing/presentation/4121621" target="_blank" rel="noopener"><b>خمسات</b><span>إن كنت تفضل الطلب والدفع من خلال منصة وسيطة.</span></a>
+<a href="https://www.youtube.com/@Mr.PowerPoint.O" target="_blank" rel="noopener"><b>يوتيوب</b><span>لسؤال عن درس، اكتب تعليقاً تحت الفيديو نفسه.</span></a>
+</div>
+<p>وتجدنا أيضاً على <a href="https://www.facebook.com/profile.php?id=61580898852109" target="_blank" rel="noopener">فيسبوك</a> و<a href="https://www.instagram.com/mrpowerpoint0/" target="_blank" rel="noopener">إنستغرام</a>.</p>
+<h2>ماذا تكتب في رسالتك؟</h2>
+<ul>
+<li><strong>مشكلة في قالب:</strong> اسم القالب، وإصدار بوربوينت عندك، وصورة للمشكلة.</li>
+<li><strong>رابط تحميل لا يعمل:</strong> اسم القالب أو رابط صفحته.</li>
+<li><strong>طلب تصميم:</strong> الموضوع، وعدد الشرائح تقريباً، والموعد، وشعار جهتك وألوانها إن وجدت.</li>
+<li><strong>خطأ في مقال:</strong> رابط المقال والجملة التي تحتاج تصحيحاً.</li>
+<li><strong>الخصوصية وحقوق النشر:</strong> لحذف بياناتك أو الإبلاغ عن محتوى يخصك، أرسل رابط الصفحة وما تريد فعله.</li>
+</ul>
+<p>لا ترسل كلمات سر أو بيانات بطاقات بنكية، فلن نطلبها منك.</p>
+      </article>
+    </main>
+
+    <footer class="in-foot">
+      <div class="in-fl" role="navigation" aria-label="روابط الموقع"><a href="templates.html" data-translate="footer_free">القوالب المجانية</a><a href="store.html" data-translate="nav_store">المتجر</a><a href="blog.html" data-translate="footer_link_2">المدونة</a><a href="about.html" data-translate="footer_about">من نحن</a><a href="contact.html" data-translate="footer_contact">اتصل بنا</a><a href="privacy.html" data-translate="footer_link_3">سياسة الخصوصية</a><a href="terms.html" data-translate="footer_terms">شروط الاستخدام</a></div>
+      <p>© Mr PowerPoint. <span data-translate="copyright">جميع الحقوق محفوظة</span></p>
+    </footer>
+
+    <script src="rating-config.js"></script>
+    <script src="main.js"></script>
+    <script src="scrollbar.js"></script>
+  </body>
+</html>
