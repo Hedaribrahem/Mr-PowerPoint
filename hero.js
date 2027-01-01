@@ -11,13 +11,13 @@
   var pending = {}, loaded = false;
   function ensure(k) { var p = pending[k]; if (p) { if (p.wall) wall(p.wall); else p.im.src = p.src; delete pending[k]; } }
   // خلفيات الشرائح: جدران من الصور المصغّرة، ولكل شريحة محتواها وحركتها (التصميم في simple.css: .hx-wall)
-  // covers = أغلفة قوالب المتجر، مائلة | store = شرائحها، صفوف متعاكسة | free = القوالب المجانية، أعمدة | lessons = الدروس، سطح يبتعد
+  // covers = نماذج من تصاميمنا (image/wall)، مائلة | store = شرائحها، صفوف متعاكسة | free = القوالب المجانية، أعمدة | lessons = الدروس، سطح يبتعد
   function wall(el) {
     var kind = el.getAttribute('data-wall'), S = window.STORE_CARDS || [], src, i;
     if (kind === 'free') src = (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).reverse().map(function (t) { return ['templates/wall/' + encodeURIComponent(t.name) + '.webp', t.img]; });
     else if (kind === 'lessons') src = (window.LESSONS || []).slice().reverse().map(function (l) { return ['https://i.ytimg.com/vi/' + l.id + '/mqdefault.jpg']; });
     else if (window.STORE_KIT) for (src = [], i = 2; i <= 54; i++) src.push(['store/' + window.STORE_KIT.s + '/s-' + (i < 10 ? '0' : '') + i + '.webp']);
-    else if (kind === 'covers') src = S.slice(0, 30).map(function (t) { return ['store/' + t.s + '/cover.webp']; });
+    else if (kind === 'covers') for (src = [], i = 1; i <= 14; i++) src.push(['image/wall/' + (i < 10 ? '0' : '') + i + '.webp']);
     else src = S.map(function (t) { return ['store/' + t.s + '/wall.webp']; });
     if (!src.length) return;
     var L = kind === 'store' ? 5 : 6, per = kind === 'store' ? Math.ceil(src.length / L) : 6, step = kind === 'covers' ? 5 : per;
