@@ -4,7 +4,9 @@
    - تحديث sitemap.xml
    صيغة كتابة المقال (بسيطة): فقرات تفصلها سطر فارغ، ## عنوان، ### عنوان فرعي، - للقوائم، 1. للقوائم المرقمة،
    > لمربع نصيحة، **غامق**، [نص الرابط](https://...) أو [نص](templates.html)،
-   ![وصف الصورة](image/blog/name.webp) في سطر وحدها لصورة مع وصفها. أول صورة تُستخدم عند مشاركة المقال */
+   ![وصف الصورة](image/blog/name.webp) في سطر وحدها لصورة مع وصفها. أول صورة تُستخدم عند مشاركة المقال
+   (الصورة 1200×675، أو ينتهي اسمها بمقاسها مثل name-1200x394.webp)
+   @updated 2027-01-01 في أول سطر: تاريخ تحديث المقال، ولا يظهر كنص */
 (function (root) {
   var SITE = 'https://mr-powerpoint.com/';
   var WA = '963935919037';
@@ -25,8 +27,10 @@
   }
   var IMG = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+|image\/[A-Za-z0-9_\/.-]+)\)$/;
   function firstImg(a) { var m = String(a.body || '').match(/^!\[[^\]]*\]\((https:\/\/[^)\s]+|image\/[A-Za-z0-9_\/.-]+)\)\s*$/m); return m ? (/^https:/.test(m[1]) ? m[1] : SITE + m[1]) : ''; }
+  var UPD = /^@updated (\d{4}-\d\d-\d\d)[ \t]*\r?\n?/;
+  function upd(a) { var m = String(a.body || '').match(UPD); return m ? m[1] : ''; }
   function md(src) {
-    var lines = String(src || '').replace(/\r/g, '').split('\n'), out = [], i = 0;
+    var lines = String(src || '').replace(UPD, '').replace(/\r/g, '').split('\n'), out = [], i = 0;
     function flushPara(buf) { if (buf.length) out.push('<p>' + inline(buf.join(' ')) + '</p>'); }
     var para = [];
     while (i < lines.length) {
@@ -35,7 +39,8 @@
       if ((m = l.match(/^(#{2,3})\s+(.+)$/))) { flushPara(para); para = []; out.push('<h' + m[1].length + '>' + inline(m[2]) + '</h' + m[1].length + '>'); i++; continue; }
       if ((m = l.match(IMG))) {
         flushPara(para); para = [];
-        out.push('<figure class="bl-fig"><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" width="1200" height="675" loading="lazy" decoding="async" /><figcaption>' + esc(m[1]) + '</figcaption></figure>'); i++; continue;
+        var z = m[2].match(/-(\d+)x(\d+)\.\w+$/);
+        out.push('<figure class="bl-fig"><img src="' + esc(m[2]) + '" alt="' + esc(m[1]) + '" width="' + (z ? z[1] : 1200) + '" height="' + (z ? z[2] : 675) + '" loading="lazy" decoding="async" /><figcaption>' + esc(m[1]) + '</figcaption></figure>'); i++; continue;
       }
       if (/^[-*]\s+/.test(l)) {
         flushPara(para); para = []; var items = [];
@@ -58,7 +63,7 @@
     return out.join('\n');
   }
 
-  function words(s) { return String(s || '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').trim().split(/\s+/).filter(Boolean).length; }
+  function words(s) { return String(s || '').replace(UPD, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').trim().split(/\s+/).filter(Boolean).length; }
   function readMin(a) { return Math.max(1, Math.ceil(words(a.body) / 180)); }
   function fmtDate(d) { var m = String(d || '').match(/^(\d{4})-(\d\d)-(\d\d)/); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
   function hue(s) { var h = 0; String(s || '').split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) % 360; }); return h; }
@@ -115,7 +120,7 @@
     var u = url(a), others = related(a, list), img = firstImg(a);
     var ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'BlogPosting', '@id': u + '#article', mainEntityOfPage: u, headline: a.title, description: a.desc, inLanguage: 'ar',
-        datePublished: a.date, dateModified: a.date, image: img || SITE + 'image/og-cover.jpg',
+        datePublished: a.date, dateModified: upd(a) || a.date, image: img || SITE + 'image/og-cover.jpg',
         author: { '@type': 'Organization', name: 'Mr PowerPoint', url: SITE }, publisher: { '@id': SITE + '#org' } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE },
@@ -126,7 +131,7 @@
     return head({ title: a.title + ' | Mr PowerPoint', desc: a.desc, url: u, type: 'article', published: a.date, ld: ld, base: true, image: img }) + NAV +
       '    <main class="bl-main">\n      <article class="bl-art">\n' +
       '        <div class="bl-crumb" role="navigation" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="blog.html">المدونة</a></div>\n' +
-      '        <header class="bl-head"><span class="bl-tag">' + esc(a.cat) + '</span><h1>' + esc(a.title) + '</h1><p class="bl-meta">' + esc(fmtDate(a.date)) + ' · ' + readMin(a) + ' دقائق قراءة</p></header>\n' +
+      '        <header class="bl-head"><span class="bl-tag">' + esc(a.cat) + '</span><h1>' + esc(a.title) + '</h1><p class="bl-meta">' + (upd(a) ? 'حُدّث في ' + esc(fmtDate(upd(a))) : esc(fmtDate(a.date))) + ' · ' + readMin(a) + ' دقائق قراءة</p></header>\n' +
       '        <div class="bl-body">\n' + md(a.body) + '\n        </div>\n' +
       '        <aside class="bl-cta"><h2>تحتاج مساعدة في عرضك التقديمي؟</h2><p>أخبرنا عن مشروعك وسنرد عليك بعرض سعر بدون التزام.</p>' +
       '<div class="bl-cta-b"><a class="btn-primary" href="index.html#request">اطلب عبر النموذج</a><a class="btn-outline" href="https://wa.me/' + WA + '" target="_blank" rel="noopener">واتساب</a></div></aside>\n' +
@@ -183,7 +188,7 @@
     function u(loc, d, f, p) { return '\n  <url>\n    <loc>' + loc + '</loc>\n    <lastmod>' + d + '</lastmod>\n    <changefreq>' + f + '</changefreq>\n    <priority>' + p + '</priority>\n  </url>'; }
     if (P.length) {
       add += u(SITE + 'blog.html', P[0].date, 'weekly', '0.8');
-      P.forEach(function (a) { add += u(url(a), a.date, 'monthly', '0.7'); });
+      P.forEach(function (a) { add += u(url(a), upd(a) || a.date, 'monthly', '0.7'); });
     }
     return xml.replace('</urlset>', add + '\n</urlset>');
   }
