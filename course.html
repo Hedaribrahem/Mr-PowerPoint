@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- أيقونة المتصفح (Favicon) -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="image/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="image/icon-192.png" />
+    <link rel="apple-touch-icon" href="image/icon-180.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="كورس بوربوينت مجاني للمبتدئين بالعربية: 12 درساً ومشروع واحد يكبر معك، مع ملفات تدريب لكل درس تحمّلها وتطبّق عليها."
+    />
+    <title>كورس خط الانطلاق في بوربوينت للمبتدئين - Mr PowerPoint</title>
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://mr-powerpoint.com/course.html" />
+    <meta name="theme-color" content="#E61312" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Mr PowerPoint" />
+    <meta property="og:title" content="كورس خط الانطلاق في بوربوينت للمبتدئين - Mr PowerPoint" />
+    <meta property="og:description" content="كورس بوربوينت مجاني للمبتدئين بالعربية: 12 درساً ومشروع واحد يكبر معك، مع ملفات تدريب لكل درس تحمّلها وتطبّق عليها." />
+    <meta property="og:url" content="https://mr-powerpoint.com/course.html" />
+    <meta property="og:image" content="https://mr-powerpoint.com/image/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="simple.css" />
+    <style>
+      .co-lead { max-width: 720px; margin: 0; font-size: 19px; line-height: 1.9; color: var(--ink); text-wrap: pretty; }
+      .co-tip { margin: 10px 0 0; font-size: 16px; line-height: 1.8; color: var(--mute); }
+      .co-list { margin: 30px 0 0; padding: 0; list-style: none; }
+      .co-l { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); scroll-margin-top: 96px; }
+      .co-l:target { border-color: var(--rt); box-shadow: 0 0 0 1px var(--rt); }
+      .co-v { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; padding: 0; background: var(--soft); display: block; width: 100%; }
+      .co-v img, .co-v iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+      button.co-v { cursor: pointer; }
+      button.co-v::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; display: grid; place-items: center; border-radius: 50%; background: #d91110; color: #fff; font-size: 22px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+      button.co-v:focus-visible { outline: 3px solid var(--rt); outline-offset: 2px; }
+      .co-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+      .inner .co-h h2 { margin: 0; font-size: 22px; line-height: 1.5; }
+      .co-h h2 span { color: var(--rt); }
+      .co-when { padding: 3px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: var(--mute); }
+      .co-s { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.7; color: var(--ink); }
+      .co-s li { position: relative; padding-inline-start: 22px; }
+      .co-s li::before { content: ""; position: absolute; inset-inline-start: 3px; top: 7px; width: 5px; height: 10px; border: solid var(--rt); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+      .co-f { margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: var(--mute); }
+      .co-f b { color: var(--ink); }
+      .co-l .btn-primary { display: inline-flex; margin-top: 14px; }
+      .co-cr { margin: 28px 0 0; font-size: 15px; line-height: 1.9; color: var(--mute); }
+      .co-cr a { color: inherit; text-decoration: underline; }
+      @media (max-width: 860px) { .co-l { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+      @media (max-width: 480px) { .co-l { padding: 12px; } .co-s { grid-template-columns: 1fr; } .co-l .btn-primary { display: flex; justify-content: center; } }
+    </style>
+  </head>
+  <body class="simple inner">
+    <script>
+      /* تطبيق الثيم واللغة المحفوظين قبل أول رسم لمنع الوميض */
+      (function () {
+        try {
+          var t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
+          if (t !== 'dark') document.body.classList.add('light-mode');
+          if (l === 'en') {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+            document.body.dir = 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <nav id="navbar">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logoo.png" alt="Mr PowerPoint" class="logo-img" />
+      </a>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button class="lang-toggle" onclick="toggleLang()">
+          <span class="lang-text lang-ar">عربي</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-text lang-en">EN</span>
+        </button>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="https://wa.me/963935919037" target="_blank" class="nav-cta" data-translate="nav_cta">تواصل معنا</a>
+      </div>
+    </nav>
+
+    <main class="privacy-page" style="padding: 100px 20px 24px; max-width: 1040px; margin: 0 auto;">
+      <h1 class="section-title" id="coTitle" style="margin: 0 0 12px">خط الانطلاق في بوربوينت</h1>
+      <p class="co-lead" id="coLead">كورس مجاني للمبتدئين: 12 درساً ومشروع واحد يكبر معك، من أول شريحة إلى عرض كامل. حمّل ملفات كل درس وطبّق معنا خطوة بخطوة.</p>
+      <p class="co-tip" id="coTip">الملفات مضغوطة: انقر الملف بالزر الأيمن واختر «استخراج الكل» قبل فتحه.</p>
+      <ol class="co-list" id="coList"></ol>
+      <noscript><p class="co-tip">فعّل جافاسكربت في متصفحك لعرض الدروس.</p></noscript>
+      <p class="co-cr"><span id="coCr">صور العُلا من ويكيميديا كومنز، مع قصّ وتعديل بسيط:</span>
+        Radosław Botev (<a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>)،
+        Sammy Six (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>).</p>
+    </main>
+
+    <footer class="in-foot">
+      <div class="in-fl" role="navigation" aria-label="روابط الموقع"><a href="templates.html" data-translate="footer_free">القوالب المجانية</a><a href="blog.html" data-translate="footer_link_2">المدونة</a><a href="about.html" data-translate="footer_about">من نحن</a><a href="contact.html" data-translate="footer_contact">اتصل بنا</a><a href="privacy.html" data-translate="footer_link_3">سياسة الخصوصية</a><a href="terms.html" data-translate="footer_terms">شروط الاستخدام</a></div>
+      <p>© Mr PowerPoint. <span data-translate="copyright">جميع الحقوق محفوظة</span></p>
+    </footer>
+
+    <script src="templates-data.js"></script>
+    <script src="rating-config.js"></script>
+    <script src="main.js"></script>
+    <script src="course-data.js"></script>
+    <script src="course.js"></script>
+    <script src="scrollbar.js"></script>
+  </body>
+</html>
