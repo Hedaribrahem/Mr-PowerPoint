@@ -50,7 +50,7 @@
     var bar = el('div', 'dlm-bar'), fill = el('span'); bar.appendChild(fill);
     var go = el('a', 'dlm-go'); go.href = url; go.target = '_blank'; go.rel = 'noopener'; go.setAttribute('aria-disabled', 'true');
     var zip = el('p', 'dlm-zip', en ? 'The file is a ZIP. On a computer: right-click it, then Extract All. On a phone: open it from the Files app, then open the presentation in PowerPoint.' : 'الملف مضغوط (ZIP). على الكمبيوتر: زر أيمن ثم «استخراج الكل». على الجوال: افتحه من تطبيق «الملفات»، ثم افتح العرض في بوربوينت.');
-    card.appendChild(x); card.appendChild(h); card.appendChild(p); card.appendChild(lab); card.appendChild(rt); card.appendChild(cm); card.appendChild(bar); card.appendChild(zip); card.appendChild(go);
+    card.appendChild(x); card.appendChild(h); card.appendChild(p); card.appendChild(lab); card.appendChild(rt); card.appendChild(cm); card.appendChild(bar); if (!/\.pptx$/i.test(url)) card.appendChild(zip); card.appendChild(go);
     root.appendChild(card); document.body.appendChild(root);
     if (window.MrRating && window.MrRating.warm) window.MrRating.warm();
     if (window.MrRating) window.MrRating.mount(rt, 't_' + name); else { rt.hidden = true; lab.hidden = true; }
