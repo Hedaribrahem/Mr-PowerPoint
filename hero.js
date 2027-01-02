@@ -90,8 +90,11 @@
   var holds = { hover: false, view: false, tab: false };
   function sync() { hero.classList.toggle('off', holds.view || holds.tab); hero.classList.toggle('paused', holds.hover || holds.view || holds.tab); }
   if (desktop) {
-    hero.addEventListener('mouseenter', function () { holds.hover = true; sync(); });
-    hero.addEventListener('mouseleave', function () { holds.hover = false; sync(); });
+    // الواجهة تملأ الشاشة، فلا نوقف التقليب إلا والماوس على زر الشريحة أو أدوات التنقل
+    [].forEach.call(hero.querySelectorAll('.hx-actions a, .hx-ctrl'), function (e) {
+      e.addEventListener('mouseenter', function () { holds.hover = true; sync(); });
+      e.addEventListener('mouseleave', function () { holds.hover = false; sync(); });
+    });
   }
   new IntersectionObserver(function (es) { holds.view = !es[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(hero);
   document.addEventListener('visibilitychange', function () { holds.tab = document.hidden; sync(); });
