@@ -526,10 +526,10 @@ a.st-all { display: inline-flex; align-items: center; text-decoration: none; }
 .hx-wr { display: flex; flex: none; will-change: transform; animation: hxWallR 70s linear infinite; }
 .hx .hx-wall img { position: static; flex: none; width: var(--w); height: auto; aspect-ratio: 16 / 9; border-radius: 10px; animation: none !important; }
 /* صفوف أفقية */
-.hx-wall[data-wall="store"], .hx-wall[data-wall="covers"] { flex-direction: column; }
-.hx-wall[data-wall="store"] .hx-wr, .hx-wall[data-wall="covers"] .hx-wr { width: max-content; }
-.hx .hx-wall[data-wall="store"] img, .hx .hx-wall[data-wall="covers"] img { margin-right: 14px; }
-.hx-wall[data-wall="store"] .hx-wr.l { animation-name: hxWallL; }
+.hx-wall[data-wall="course"], .hx-wall[data-wall="store"], .hx-wall[data-wall="covers"] { flex-direction: column; }
+.hx-wall[data-wall="course"] .hx-wr, .hx-wall[data-wall="store"] .hx-wr, .hx-wall[data-wall="covers"] .hx-wr { width: max-content; }
+.hx .hx-wall[data-wall="course"] img, .hx .hx-wall[data-wall="store"] img, .hx .hx-wall[data-wall="covers"] img { margin-right: 14px; }
+.hx-wall[data-wall="course"] .hx-wr.l, .hx-wall[data-wall="store"] .hx-wr.l { animation-name: hxWallL; }
 /* الأولى: مائلة، كلها باتجاه واحد وبسرعتين */
 .hx-wall[data-wall="covers"] { --w: max(300px, 24vw, 38svh); inset: -30%; transform: rotate(-12deg); }
 .hx-wall[data-wall="covers"] .hx-wr { animation-duration: 60s; }
@@ -835,3 +835,24 @@ section.tpl-index h2 { font-size: 24px; }
   .simple .ba-side { padding: 16px 16px 18px; }
   .simple .ba-th { flex-basis: 142px; }
 }
+
+/* ===== الكورس في الرئيسية ===== */
+.hx-wall[data-wall="course"] { --w: max(280px, 21vw, 32svh); inset: -6% 0 0; }
+.ch { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 36px; align-items: center; max-width: 1240px; margin-inline: auto; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); }
+.ch-v { display: block; overflow: hidden; border-radius: 14px; background: var(--soft); }
+.ch-v img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.ch-b { padding-inline-end: 14px; }
+.ch-b .section-title { margin: 0; }
+.ch-st { margin: 14px 0 0; font-size: 17px; font-weight: 700; line-height: 1.7; color: var(--rt); }
+.ch-p { display: grid; grid-template-columns: repeat(6, 44px); gap: 8px 10px; margin-top: 16px; }
+.ch-p a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--soft); color: var(--mute); font-size: 16px; font-weight: 700; text-decoration: none; }
+.ch-p a.on { border-color: #d91110; background: #d91110; color: #fff; }
+.ch-p a.nx { border: 2px solid var(--rt); color: var(--rt); }
+.ch-p a:hover { border-color: var(--rt); }
+.ch-p a:focus-visible { outline: 3px solid var(--rt); outline-offset: 2px; }
+.ch-a { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.simple .ch-a a[hidden] { display: none; }
+.simple .ch-a a { display: inline-flex; justify-content: center; align-items: center; padding: 13px 26px; font-size: 16px; font-weight: 700; text-decoration: none; }
+@media (max-width: 900px) { .ch { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 14px; } .ch-b { padding: 0 4px 6px; } }
+@media (max-width: 480px) { .ch-p { gap: 8px 0; justify-content: space-between; } .ch-a a { flex: 1 1 100%; } }
+@media (min-width: 769px) and (max-width: 1180px) { .nav-links .nav-co { display: none; } }

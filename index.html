@@ -103,6 +103,7 @@
 
       <ul class="nav-links">
         <li><a href="#" data-translate="nav_home">الرئيسية</a></li>
+        <li class="nav-co"><a href="course.html" data-translate="nav_course">الكورس</a></li>
         <li><a href="#templates" data-translate="nav_templates">القوالب</a></li>
         <li><a href="#works" data-translate="nav_works">الأعمال</a></li>
         <li><a href="#services" data-translate="nav_services">الخدمات</a></li>
@@ -146,6 +147,7 @@
     <div class="mobile-menu" id="mobileMenu">
       <ul>
         <li><a href="#" onclick="closeMobileMenu()" data-translate="nav_home">الرئيسية</a></li>
+        <li><a href="course.html" data-translate="nav_course">الكورس</a></li>
         <li><a href="#templates" onclick="closeMobileMenu()" data-translate="nav_templates">القوالب</a></li>
         <li><a href="#works" onclick="closeMobileMenu()" data-translate="nav_works">الأعمال</a></li>
         <li><a href="#services" onclick="closeMobileMenu()" data-translate="nav_services">الخدمات</a></li>
@@ -182,6 +184,18 @@
         </div>
       </div>
       <div class="hx-slide" aria-roledescription="slide">
+        <div class="hx-bg"><div class="hx-wall" data-wall="course" aria-hidden="true"></div></div>
+        <div class="hx-shade"></div>
+        <div class="hx-inner">
+          <div class="hx-text">
+            <div class="hx-tag hx-r" style="--d:.1s" data-translate="sc_tag">كورس مجاني للمبتدئين</div>
+            <div class="hx-title" role="heading" aria-level="2"><span class="ln" style="--i:0"><span data-translate="sc_t1">خط الانطلاق</span></span><span class="ln red" style="--i:1"><span data-translate="sc_hl">في بوربوينت</span></span></div>
+            <p class="hx-sub hx-r" style="--d:.65s" data-translate="sc_sub">12 درساً ومشروع واحد يكبر معك، من أول شريحة إلى عرض كامل، مع ملفات تدريب لكل درس.</p>
+            <div class="hx-actions hx-r" style="--d:.8s"><a href="course.html" class="btn-primary"><span data-translate="sc_btn">ابدأ الكورس</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="hx-slide" aria-roledescription="slide">
         <div class="hx-bg"><div class="hx-wall" data-wall="free" aria-hidden="true"></div></div>
         <div class="hx-shade"></div>
         <div class="hx-inner">
@@ -208,7 +222,7 @@
       </div>
       <div class="hx-ctrl">
         <button class="hx-arrow hx-prev" type="button" aria-label="السابق"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="hx-bars"><button class="hx-bar" type="button" aria-label="1"><i></i></button><button class="hx-bar" type="button" aria-label="2"><i></i></button><button class="hx-bar" type="button" aria-label="3"><i></i></button></div>
+        <div class="hx-bars"><button class="hx-bar" type="button" aria-label="1"><i></i></button><button class="hx-bar" type="button" aria-label="2"><i></i></button><button class="hx-bar" type="button" aria-label="3"><i></i></button><button class="hx-bar" type="button" aria-label="4"><i></i></button></div>
         <button class="hx-arrow hx-next" type="button" aria-label="التالي"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <a href="#stats" class="hx-scroll" aria-label="مرّر للأسفل"><span></span></a>
@@ -222,6 +236,20 @@
         <div class="strip-item reveal reveal-delay-1"><span class="strip-num" data-to="100" data-pre="+" data-count="templates">+100</span><span class="strip-label" data-translate="stat_2">نموذج مجاني</span></div>
         <div class="strip-item reveal reveal-delay-2"><span class="strip-num" data-to="40" data-pre="+" data-count="lessons">+40</span><span class="strip-label" data-translate="stat_3">درس تعليمي</span></div>
         <div class="strip-item reveal reveal-delay-3"><span class="strip-num" data-site="rating" data-to="4.9" data-dec="1" data-suf="★">4.9★</span><span class="strip-label" data-translate="stat_4">تقييم العملاء</span></div>
+      </div>
+    </section>
+
+    <!-- الكورس: يكمله course-home.js من course-data.js (أحدث درس، والموعد القادم، وأرقام الدروس) -->
+    <section id="course">
+      <div class="ch">
+        <a class="ch-v" id="chCover" href="course.html" tabindex="-1" aria-hidden="true"><img src="image/course/lesson-01.webp" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+        <div class="ch-b">
+          <h2 class="section-title" data-translate="ch_title">تعلّم بوربوينت من الصفر، مجاناً</h2>
+          <p class="section-subtitle" data-translate="ch_sub">كورس «خط الانطلاق»: 12 درساً ومشروع واحد تكمله بيدك، وملفات تدريب لكل درس.</p>
+          <p class="ch-st" id="chState" hidden></p>
+          <div class="ch-p" id="chPath"></div>
+          <div class="ch-a"><a class="btn-primary" href="course.html" data-translate="ch_btn">افتح صفحة الكورس</a><a class="btn-outline" id="chYt" hidden href="https://www.youtube.com/playlist?list=PLZjtSgN_boeM" target="_blank" rel="noopener" data-translate="ch_yt">قائمة التشغيل</a></div>
+        </div>
       </div>
     </section>
 
@@ -947,6 +975,7 @@
         <div class="footer-links-col">
           <h4 data-translate="footer_legal_title">قانوني</h4>
           <ul>
+            <li><a href="course.html" data-translate="nav_course">الكورس</a></li>
             <li><a href="about.html" data-translate="footer_about">من نحن</a></li>
             <li><a href="privacy.html" data-translate="footer_link_3">سياسة الخصوصية</a></li>
             <li><a href="terms.html" data-translate="footer_terms">شروط الاستخدام</a></li>
@@ -1015,6 +1044,8 @@
     <script src="templates.js"></script>
     <script src="live-stats.js"></script>
     <script src="faq-data.js"></script>
+    <script src="course-data.js"></script>
+    <script src="course-home.js"></script>
     <script src="ba-data.js"></script>
     <script src="ba.js"></script>
     <script src="pricing-data.js"></script>

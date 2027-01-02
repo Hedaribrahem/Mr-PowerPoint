@@ -15,12 +15,13 @@
   function wall(el) {
     var kind = el.getAttribute('data-wall'), S = window.STORE_CARDS || [], src, i;
     if (kind === 'free') src = (window.TEMPLATES || []).filter(function (t) { return !t.bonus; }).reverse().map(function (t) { return ['templates/wall/' + encodeURIComponent(t.name) + '.webp', t.img]; });
+    else if (kind === 'course') for (src = [], i = 1; i <= 12; i++) src.push(['image/course/lesson-' + (i < 10 ? '0' : '') + i + '.webp']);
     else if (kind === 'lessons') src = (window.LESSONS || []).slice().reverse().map(function (l) { return ['https://i.ytimg.com/vi/' + l.id + '/mqdefault.jpg']; });
     else if (window.STORE_KIT) for (src = [], i = 2; i <= 54; i++) src.push(['store/' + window.STORE_KIT.s + '/s-' + (i < 10 ? '0' : '') + i + '.webp']);
     else if (kind === 'covers') for (src = [], i = 1; i <= 14; i++) src.push(['image/wall/' + (i < 10 ? '0' : '') + i + '.webp']);
     else src = S.map(function (t) { return ['store/' + t.s + '/wall.webp']; });
     if (!src.length) return;
-    var L = kind === 'store' ? 5 : 6, per = kind === 'store' ? Math.ceil(src.length / L) : 6, step = kind === 'covers' ? 5 : per;
+    var L = kind === 'store' ? 5 : 6, per = kind === 'store' ? Math.ceil(src.length / L) : 6, step = kind === 'covers' || kind === 'course' ? 5 : per;
     for (var r = 0; r < L; r++) {
       var d = document.createElement('div'); d.className = 'hx-wr' + (r % 2 ? ' l' : '');
       for (i = 0; i < per * 2; i++) {
