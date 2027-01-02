@@ -35,7 +35,9 @@
     <style>
       .co-lead { max-width: 720px; margin: 0; font-size: 19px; line-height: 1.9; color: var(--ink); text-wrap: pretty; }
       .co-tip { margin: 10px 0 0; font-size: 16px; line-height: 1.8; color: var(--mute); }
-      .co-list { margin: 30px 0 0; padding: 0; list-style: none; }
+      .co-ch { margin: 26px 0 0; }
+      .inner .co-h2 { margin: 40px 0 0; font-size: 28px; }
+      .co-list { margin: 20px 0 0; padding: 0; list-style: none; }
       .co-l { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); scroll-margin-top: 96px; }
       .co-l:target { border-color: var(--rt); box-shadow: 0 0 0 1px var(--rt); }
       .co-v { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; padding: 0; background: var(--soft); display: block; width: 100%; }
@@ -93,7 +95,29 @@
 
     <main class="privacy-page" style="padding: 100px 20px 24px; max-width: 1040px; margin: 0 auto;">
       <h1 class="section-title" id="coTitle" style="margin: 0 0 12px">خط الانطلاق في بوربوينت</h1>
-      <p class="co-lead" id="coLead">كورس مجاني للمبتدئين: 12 درساً ومشروع واحد يكبر معك، من أول شريحة إلى عرض كامل. حمّل ملفات كل درس وطبّق معنا خطوة بخطوة.</p>
+      <p class="co-lead" id="coLead">كورس مجاني على يوتيوب لمن يبدأ الآن ولا يعرف شيئاً عن البرنامج: 12 درساً ومشروع واحد يكبر معك، من أول شريحة إلى عرض كامل تصممه وحدك.</p>
+      <ul class="ch-f"><li data-translate="ch_f1">مجاني بالكامل</li><li data-translate="ch_f2">فيديوهات على يوتيوب</li><li data-translate="ch_f3">12 درساً بالعربية</li><li data-translate="ch_f4">ملفات تدريب</li></ul>
+      <div class="ch co-ch">
+        <div class="cj">
+          <figure><img src="image/course/from.webp" alt="شريحة عنوان بيضاء بنص فقط" width="640" height="360" loading="lazy" decoding="async" /><figcaption data-translate="ch_from">شريحتك في الدرس 1</figcaption></figure>
+          <figure class="to"><img src="image/course/to.webp" alt="شريحة العنوان نفسها بصورة كاملة ونص واضح" width="640" height="360" loading="lazy" decoding="async" /><figcaption data-translate="ch_to">وهي نفسها في الدرس 12</figcaption></figure>
+          <p data-translate="ch_rest">وباقي شرائح مشروعك</p>
+          <img src="image/course/to-2.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+          <img src="image/course/to-3.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+          <img src="image/course/to-4.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+        </div>
+        <div class="ch-b">
+          <h2 data-translate="ch_goal">أين تصل في نهاية الكورس؟</h2>
+          <ul class="ch-g">
+            <li data-translate="ch_g1">تصمم عرضاً كاملاً وحدك من الصفر</li>
+            <li data-translate="ch_g2">ترتب شرائحك وتحركها باحتراف</li>
+            <li data-translate="ch_g3">تفهم باقي دروس القناة وتطبقها</li>
+          </ul>
+          <h2 data-translate="co_who">لمن هذا الكورس؟</h2>
+          <p class="co-who" data-translate="co_who_t">لكل مبتدئ: موظف، معلم، طالب، متقدم على وظيفة، أو صاحب مشروع.</p>
+        </div>
+      </div>
+      <h2 class="co-h2" data-translate="co_lessons">الدروس</h2>
       <p class="co-tip" id="coTip">الملفات مضغوطة: انقر الملف بالزر الأيمن واختر «استخراج الكل» قبل فتحه.</p>
       <ol class="co-list" id="coList"></ol>
       <noscript><p class="co-tip">فعّل جافاسكربت في متصفحك لعرض الدروس.</p></noscript>
@@ -105,7 +129,7 @@
           <a class="btn-outline" href="index.html#request" data-translate="co_cta_2">اطلب تصميمك</a>
         </div>
       </aside>
-      <p class="co-cr"><span id="coCr">صور العُلا من ويكيميديا كومنز، مع قصّ وتعديل بسيط:</span>
+      <p class="co-cr" id="credits"><span id="coCr">صور العُلا من ويكيميديا كومنز، مع قصّ وتعديل بسيط:</span>
         Radosław Botev (<a href="https://creativecommons.org/licenses/by/3.0/pl/" target="_blank" rel="noopener">CC BY 3.0 PL</a>)،
         Sammy Six (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>).</p>
     </main>

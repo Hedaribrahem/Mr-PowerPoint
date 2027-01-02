@@ -4,7 +4,7 @@
   if (!ol) return;
   var T = {
     ar: { title: 'خط الانطلاق في بوربوينت', lead: $('coLead').textContent, tip: $('coTip').textContent, cr: $('coCr').textContent, n: 'الدرس ', soon: 'قريباً', get: 'حمّل ملفات التدريب', files: 'في الملف: ', play: 'شغّل الدرس ', loc: 'ar-u-nu-latn-ca-gregory' },
-    en: { title: 'PowerPoint Starting Line', lead: 'A free course for beginners, in Arabic: 12 lessons and one project that grows with you, from the first slide to a full presentation. Download the files for each lesson and practise along.', tip: 'Files are zipped: right-click the file and choose “Extract All” before opening it.', cr: 'AlUla photos from Wikimedia Commons, cropped and slightly edited:', n: 'Lesson ', soon: 'Coming soon', get: 'Download practice files', files: 'Inside: ', play: 'Play lesson ', loc: 'en-GB' }
+    en: { title: 'PowerPoint Starting Line', lead: 'A free course on YouTube, in Arabic, for people starting now who know nothing about the program: 12 lessons and one project that grows with you, from the first slide to a full presentation you design yourself.', tip: 'Files are zipped: right-click the file and choose “Extract All” before opening it.', cr: 'AlUla photos from Wikimedia Commons, cropped and slightly edited:', n: 'Lesson ', soon: 'Coming soon', get: 'Download practice files', files: 'Inside: ', play: 'Play lesson ', loc: 'en-GB' }
   };
   function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }

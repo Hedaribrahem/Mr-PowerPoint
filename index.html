@@ -188,9 +188,9 @@
         <div class="hx-shade"></div>
         <div class="hx-inner">
           <div class="hx-text">
-            <div class="hx-tag hx-r" style="--d:.1s" data-translate="sc_tag">كورس مجاني للمبتدئين</div>
+            <div class="hx-tag hx-r" style="--d:.1s" data-translate="sc_tag">كورس مجاني على يوتيوب</div>
             <div class="hx-title" role="heading" aria-level="2"><span class="ln" style="--i:0"><span data-translate="sc_t1">خط الانطلاق</span></span><span class="ln red" style="--i:1"><span data-translate="sc_hl">في بوربوينت</span></span></div>
-            <p class="hx-sub hx-r" style="--d:.65s" data-translate="sc_sub">12 درساً ومشروع واحد يكبر معك، من أول شريحة إلى عرض كامل، مع ملفات تدريب لكل درس.</p>
+            <p class="hx-sub hx-r" style="--d:.65s" data-translate="sc_sub">لم تفتح بوربوينت من قبل؟ ابدأ من هنا. 12 درساً توصلك من أول شريحة إلى عرض كامل تصممه وحدك.</p>
             <div class="hx-actions hx-r" style="--d:.8s"><a href="course.html" class="btn-primary"><span data-translate="sc_btn">ابدأ الكورس</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
           </div>
         </div>
@@ -242,15 +242,30 @@
     <!-- الكورس: يكمله course-home.js من course-data.js (أحدث درس، والموعد القادم، وأرقام الدروس) -->
     <section id="course">
       <div class="ch">
-        <a class="ch-v" id="chCover" href="course.html" tabindex="-1" aria-hidden="true"><img src="image/course/lesson-01.webp" alt="" width="640" height="360" loading="lazy" decoding="async" /></a>
+        <div class="cj">
+          <figure><img src="image/course/from.webp" alt="شريحة عنوان بيضاء بنص فقط" width="640" height="360" loading="lazy" decoding="async" /><figcaption data-translate="ch_from">شريحتك في الدرس 1</figcaption></figure>
+          <figure class="to"><img src="image/course/to.webp" alt="شريحة العنوان نفسها بصورة كاملة ونص واضح" width="640" height="360" loading="lazy" decoding="async" /><figcaption data-translate="ch_to">وهي نفسها في الدرس 12</figcaption></figure>
+          <p data-translate="ch_rest">وباقي شرائح مشروعك</p>
+          <img src="image/course/to-2.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+          <img src="image/course/to-3.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+          <img src="image/course/to-4.webp" alt="" width="420" height="236" loading="lazy" decoding="async" />
+        </div>
         <div class="ch-b">
-          <h2 class="section-title" data-translate="ch_title">تعلّم بوربوينت من الصفر، مجاناً</h2>
-          <p class="section-subtitle" data-translate="ch_sub">كورس «خط الانطلاق»: 12 درساً ومشروع واحد تكمله بيدك، وملفات تدريب لكل درس.</p>
+          <h2 class="section-title" data-translate="ch_title">خط الانطلاق في بوربوينت</h2>
+          <p class="section-subtitle" data-translate="ch_sub">كورس لمن يبدأ الآن ولا يعرف شيئاً عن البرنامج. لا تحتاج أي خبرة سابقة.</p>
+          <ul class="ch-f"><li data-translate="ch_f1">مجاني بالكامل</li><li data-translate="ch_f2">فيديوهات على يوتيوب</li><li data-translate="ch_f3">12 درساً بالعربية</li><li data-translate="ch_f4">ملفات تدريب</li></ul>
+          <h3 data-translate="ch_goal">أين تصل في نهاية الكورس؟</h3>
+          <ul class="ch-g">
+            <li data-translate="ch_g1">تصمم عرضاً كاملاً وحدك من الصفر</li>
+            <li data-translate="ch_g2">ترتب شرائحك وتحركها باحتراف</li>
+            <li data-translate="ch_g3">تفهم باقي دروس القناة وتطبقها</li>
+          </ul>
           <p class="ch-st" id="chState" hidden></p>
           <div class="ch-p" id="chPath"></div>
           <div class="ch-a"><a class="btn-primary" href="course.html" data-translate="ch_btn">افتح صفحة الكورس</a><a class="btn-outline" id="chYt" hidden href="https://www.youtube.com/playlist?list=PLZjtSgN_boeM" target="_blank" rel="noopener" data-translate="ch_yt">قائمة التشغيل</a></div>
         </div>
       </div>
+      <p class="ch-cr"><a href="course.html#credits" data-translate="ch_cr">أصحاب صور العُلا مذكورون في صفحة الكورس</a></p>
     </section>
 
     <!-- TEMPLATES SECTION: أحدث 6 قوالب (البيانات في templates-data.js) -->
